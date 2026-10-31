@@ -38,6 +38,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Dark/Light Mode Sync: All components must support seamless theme switching via `next-themes` (`defaultTheme="system"`, `enableSystem={true}`).
 - Unified Color Palette: One Notion ink per section (`text-[var(--notion-*-text)]`) — shape carries identity, color carries section. Content text is `text-foreground` / `text-muted-foreground`; structure is `border-border`.
 - No inline styles. Handle loading, empty and error states for every async call.
+- Specialist library skills (`C:\Users\kwakh\.agents\docs\SKILL-CATALOG.md`): `library/stack/vercel-react-best-practices` and `library/ui-and-polish/` (`frontend-ui-engineering`, `animate`, `review-animations`, `accessibility-engineering`).
 
 ## 5. Surfaces and verification
 - Screen or endpoint map: `/` (main portfolio), `/builds/[slug]` (case studies), `/artifacts`, `/api/contributions` (GitHub contributions).
@@ -45,7 +46,6 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Done check: `pnpm typecheck` + `pnpm test` + `pnpm build` all pass cleanly.
 
 ## 6. Project-specific stops
-- The phase checklist (Plan -> Scout -> Build -> Review -> Fix -> Verify -> Close) lives in TASKS.md, not here.
 - Do not introduce runtime backend dependencies or cloud database couplings unasked.
 
 ## 7. Folder map
