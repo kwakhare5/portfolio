@@ -8,7 +8,7 @@ describe("renderProfileReadme", () => {
       name: "Ada Lovelace",
       url: "https://ada.example.com",
       description: "Sample description",
-      bio: ["builds engines & compilers.", "writes notes in Pune."],
+      bio: ["builds engines & Next.js v0.1.1 apps. writes notes in Pune."],
       avatarUrl: "/me.png",
       featuredProjects: [
         {
@@ -62,7 +62,7 @@ describe("renderProfileReadme", () => {
     const output = renderProfileReadme(sample, "AI & Systems Engineer");
 
     expect(output).toContain("# Ada Lovelace");
-    expect(output).toContain("builds engines &amp; compilers.<br/>\nwrites notes in Pune.");
+    expect(output).toContain("builds engines &amp; Next.js v0.1.1 apps.<br/>\nwrites notes in Pune.");
     expect(output).toContain("<sub>ada &nbsp;·&nbsp; AI &amp; Systems Engineer</sub>");
     expect(output).toContain('<a href="https://ada.example.com"><img src="./me.webp"');
     expect(output).toContain('<a href="https://linkedin.com/in/ada"><img src="./linkedin.svg"');
@@ -83,7 +83,9 @@ describe("renderProfileReadme", () => {
 
     expect(output).toContain(`# ${DATA.name}`);
     for (const paragraph of DATA.bio) {
-      expect(output).toContain(paragraph);
+      for (const sentence of paragraph.split(/(?<=[.!?])\s+/)) {
+        expect(output).toContain(sentence);
+      }
     }
     for (const project of DATA.featuredProjects) {
       expect(output).toContain(`**[${project.title}]`);

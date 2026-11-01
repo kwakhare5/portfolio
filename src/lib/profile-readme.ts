@@ -42,6 +42,13 @@ function renderSocialLink(name: string, url: string, icon?: SocialIconSpec): str
   return `<a href="${safeUrl}"><img src="${icon.src}" width="${icon.width}" height="${icon.height}" align="absmiddle" alt="${safeName}" /> ${safeName}</a>`;
 }
 
+function splitBioLines(bio: readonly string[]): string[] {
+  return bio
+    .flatMap((paragraph) => paragraph.trim().split(/(?<=[.!?])\s+/))
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 /**
  * Generates the GitHub profile README from the portfolio's centralized resume data.
  */
@@ -50,7 +57,7 @@ export function renderProfileReadme(data: ResumeData, role: string): string {
   const subtitleParts = [handle, role].filter((part): part is string => Boolean(part));
   const subtitle = subtitleParts.map(escapeHtml).join(" &nbsp;·&nbsp; ");
 
-  const bioText = data.bio.map(escapeHtml).join("<br/>\n");
+  const bioText = splitBioLines(data.bio).map(escapeHtml).join("<br/>\n");
 
   const socialLinks = [
     renderSocialLink("Portfolio", data.url, { src: "./me.webp", width: 16, height: 16 }),
