@@ -3,12 +3,6 @@
 import { useCallback, useEffect } from "react";
 import Image from "next/image";
 import type { PhotoItem } from "@/data/resume";
-import {
-  SketchClose,
-  SketchChevronLeft,
-  SketchChevronRight,
-} from "@/components/stationery-icons";
-import { META, MICRO } from "@/lib/typography";
 
 interface PhotoLightboxProps {
   readonly photos: readonly PhotoItem[];
@@ -73,7 +67,7 @@ export function PhotoLightbox({
     >
       {/* Top Bar: Counter & Close */}
       <div className="absolute top-4 sm:top-6 pt-[env(safe-area-inset-top)] inset-x-4 sm:inset-x-8 flex items-center justify-between z-50">
-        <span className={`${MICRO} select-none`}>
+        <span className="font-mono text-xs leading-4 text-muted-foreground select-none">
           {activeIndex + 1} / {photos.length}
         </span>
 
@@ -83,7 +77,7 @@ export function PhotoLightbox({
           className="size-9 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
           aria-label="Close preview"
         >
-          <SketchClose className="size-4" />
+          <span aria-hidden="true" className="text-lg leading-none">×</span>
         </button>
       </div>
 
@@ -97,7 +91,7 @@ export function PhotoLightbox({
         className="absolute left-3 sm:left-6 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
         aria-label="Previous photo"
       >
-        <SketchChevronLeft className="size-4" />
+        <span aria-hidden="true" className="text-lg leading-none">‹</span>
       </button>
 
       <button
@@ -109,7 +103,7 @@ export function PhotoLightbox({
         className="absolute right-3 sm:right-6 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
         aria-label="Next photo"
       >
-        <SketchChevronRight className="size-4" />
+        <span aria-hidden="true" className="text-lg leading-none">›</span>
       </button>
 
       {/* Active Image Container */}
@@ -129,7 +123,7 @@ export function PhotoLightbox({
           />
         </div>
         {currentPhoto.caption && (
-          <p className={`text-center ${META}`}>
+          <p className="text-center text-sm leading-6 font-[450] text-muted-foreground">
             {currentPhoto.caption}
           </p>
         )}

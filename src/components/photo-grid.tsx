@@ -5,8 +5,6 @@ import Link from "next/link";
 import type { PhotoItem } from "@/data/resume";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { PhotoCard } from "@/components/photo-card";
-import { LINK_ACTION } from "@/lib/styles";
-import { META } from "@/lib/typography";
 
 const PREVIEW_COUNT = 4;
 
@@ -40,13 +38,13 @@ export function PhotoGrid({
       </div>
 
       {preview && (
-        <div className={`${META} flex flex-wrap items-center justify-between gap-2 pt-0.5`}>
+        <div className="text-sm leading-6 font-[450] text-muted-foreground flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <span>
             showing {PREVIEW_COUNT} of {photos.length} photos
           </span>
           <Link
             href="/artifacts"
-            className={LINK_ACTION}
+            className="relative inline-flex items-center gap-0.5 text-[var(--notion-blue-text)] underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>see all {photos.length} photos</span>
           </Link>

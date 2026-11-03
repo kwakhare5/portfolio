@@ -1,5 +1,3 @@
-export type ProjectIconKey = "tote" | "box" | "prompt" | "sound";
-
 export interface ProjectSpecs {
   readonly problem: string;
   readonly architecture: string;
@@ -10,13 +8,11 @@ export interface ProjectSpecs {
 export interface ProjectSpec {
   readonly title: string;
   readonly slug: string;
-  readonly icon: ProjectIconKey;
+  readonly summary: string;
   readonly oneLiner: string;
   readonly liveUrl?: string;
   readonly githubUrl?: string;
   readonly stack: readonly string[];
-  readonly schemaCategory: string;
-  readonly schemaPlatform: string;
   readonly specs: ProjectSpecs;
 }
 
@@ -53,7 +49,7 @@ export const DATA: ResumeData = {
   name: "Karan Wakhare",
   url: "https://karan30.vercel.app",
   description:
-    "Karan Wakhare is an AI engineer and full stack developer in Pune. He builds AI products and web apps. His work includes a WhatsApp grocery assistant and a tool for saving and comparing AI prompts.",
+    "Karan Wakhare is an AI engineer and full stack developer in Pune. He builds AI agents, developer tools, and desktop apps including Beam, Grocer, Git for Prompts, and Outpost.",
   bio: [
     "i build AI agents and full-stack apps with Python and TypeScript. Grocer is one of them, which got me into the Swiggy Builder Club.",
   ],
@@ -63,13 +59,11 @@ export const DATA: ResumeData = {
     {
       title: "Beam",
       slug: "beam",
-      icon: "sound",
+      summary: "Offline Windows 11 taskbar capsule",
       oneLiner: "A small pill above your Windows 11 taskbar for music, files, timers, and your calendar. It works offline, with no account.",
       liveUrl: "https://beamm.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/beam",
       stack: ["TypeScript", "Electron", "Vite", ".NET", "Windows SMTC"],
-      schemaCategory: "UtilitiesApplication",
-      schemaPlatform: "Windows 11",
       specs: {
         problem: "Windows 11 keeps media controls, timers, and quick file drops in different places. Reaching them breaks what you are doing.",
         architecture: "A small app sits above the taskbar and shows what is playing in Windows. It remembers where you put it, and a hotkey opens it. It never connects to the internet.",
@@ -86,13 +80,11 @@ export const DATA: ResumeData = {
     {
       title: "Grocer",
       slug: "grocer",
-      icon: "tote",
+      summary: "WhatsApp grocery agent for Instamart",
       oneLiner: "Send Grocer your grocery list on WhatsApp. It checks live Instamart stock, suggests swaps for anything missing, and waits for your tap before ordering.",
       liveUrl: "https://grocerr.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Grocer",
-      stack: ["Python", "FastAPI", "Swiggy Instamart MCP", "WhatsApp API", "Next.js 16"],
-      schemaCategory: "BusinessApplication",
-      schemaPlatform: "Web",
+      stack: ["Python", "FastAPI", "Swiggy Instamart MCP", "WhatsApp API", "Next.js"],
       specs: {
         problem: "Grocery apps make you start over when one item is out of stock or a pack size changes. Fixing one item should not mean rebuilding the cart.",
         architecture: "WhatsApp passes your message to a Python server. The server checks stock, prices, and checkout with live Instamart data. The AI only reads the message. Nothing is ordered until you tap the WhatsApp button.",
@@ -109,13 +101,11 @@ export const DATA: ResumeData = {
     {
       title: "Git for Prompts",
       slug: "git-for-prompts",
-      icon: "prompt",
+      summary: "Version control and evals for AI prompts",
       oneLiner: "Save every version of an AI prompt, compare changes, and test old versions offline from your terminal.",
       liveUrl: "https://gitforprompts.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Git-for-Prompts",
-      stack: ["Next.js 16", "TypeScript", "Drizzle ORM", "Monaco Editor", "PostgreSQL", "Tailwind CSS"],
-      schemaCategory: "DeveloperApplication",
-      schemaPlatform: "Web",
+      stack: ["Next.js", "TypeScript", "Drizzle", "Monaco Editor", "PostgreSQL", "Tailwind CSS"],
       specs: {
         problem: "Prompts live in loose text files. Old versions get lost, small edits can break the output, and the cost creeps up without anyone noticing.",
         architecture: "The command-line tool uses a local database, so it works offline. A web studio syncs your versions to Postgres when you want to share them.",
@@ -131,12 +121,10 @@ export const DATA: ResumeData = {
     {
       title: "Outpost",
       slug: "outpost",
-      icon: "box",
+      summary: "Quick-commerce inventory replenishment planner",
       oneLiner: "A planning tool for stores that deliver groceries in minutes. It spots likely stockouts and suggests stock moves or reorders. A person approves each one.",
       githubUrl: "https://github.com/kwakhare5/Outpost",
-      stack: ["Python", "FastAPI", "LangGraph", "Next.js 16", "TypeScript", "SQLite"],
-      schemaCategory: "BusinessApplication",
-      schemaPlatform: "Web",
+      stack: ["Python", "FastAPI", "LangGraph", "Next.js", "TypeScript", "SQLite"],
       specs: {
         problem: "These stores lose money when popular items run out or stock expires. Sales logs hide it because a sold-out item records zero sales.",
         architecture: "A Python server reads stock and sales and plans the next few days. It uses sample data from three Mumbai stores, so the same data always gives the same plan. Anything risky waits for a person to approve it.",
@@ -154,16 +142,20 @@ export const DATA: ResumeData = {
 
   coreStack: [
     {
-      category: "Languages & Frameworks",
-      items: ["TypeScript", "Python", "Next.js 16", "React 19", "FastAPI", "Node.js"],
+      category: "Languages",
+      items: ["Python", "TypeScript", "JavaScript"],
     },
     {
-      category: "AI, Agents & Workflows",
-      items: ["Groq LLMs", "Cloudflare Workers", "Ollama", "LangGraph", "Agents SDK"],
+      category: "Frameworks",
+      items: ["Next.js", "React", "FastAPI", "Node.js"],
     },
     {
-      category: "Infrastructure & Dev Tools",
-      items: ["Git", "PostgreSQL", "Supabase", "Drizzle ORM", "Docker", "Tailwind CSS v4"],
+      category: "AI",
+      items: ["Groq", "LangGraph", "Swiggy MCP"],
+    },
+    {
+      category: "Data",
+      items: ["PostgreSQL", "Supabase", "Drizzle"],
     },
   ],
 

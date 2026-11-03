@@ -42,6 +42,16 @@ At the end of a session with meaningful changes:
 
 ## Log entries
 
+### [Portfolio — Codebase purge, unvalley-inspired redesign, borderless GitHub heatmap] 2026-12-09
+
+#### Work card 1: Remove dead wrappers, all stationery icons, and align typography/rows
+- **Problem / tension:** The codebase carried 17 unused/decorative sketch SVGs, fragmented wrapper files, a runtime keyword regex parser, JSON-LD/SEO boilerplate, a live clock island, and multi-line build/stack blocks that felt heavier than the `unvalley.me` reference while losing the `# stack` / `# activity` parity.
+- **Change / decision:** Deleted `stationery-icons.tsx`, `keyword-text.tsx`, `local-clock.tsx`, `project-icon.tsx`, `project-row.tsx`, `section-label.tsx`, `page-bar.tsx`, `page-heading.tsx`, `styles.ts`, `typography.ts`, `utils.ts`, `utils.test.ts`, `public/llms.txt`, and dead `ProjectIconKey` fields. Kept `#fbfbfa` / `#171717`, `Geist` font, Notion `#` heading colors, inline `python`/`typescript`/`swiggy` marks, and all 14 photos. Switched `/` to `Karan Wakhare` with a `44px` avatar, `font-medium` (`500`) `#0a0a0a`/foreground links, sideways `16px` (`text-base leading-7 font-[450]`) dotted-leader rows for `# builds` and 4-row `# stack` (`Languages`, `Frameworks`, `AI`, `Data`), and restored a flat borderless GitHub heatmap with a `701`-wide `viewBox` so `Dec` does not clip.
+- **Proof:** `pnpm build` (12/12 routes), `pnpm typecheck` (0), `pnpm lint` (0), `pnpm test` (3/3), plus headless browser verification on `http://localhost:3000/` (desktop `1280x800` and mobile `390x844`), `/builds/grocer`, and `/artifacts` (all HTTP 200, `1,532` live contributions loaded, zero console errors).
+- **Still broken / unproven:** Uncommitted locally; production deployment on Vercel not pushed/run yet.
+- **Metric context:** Local Windows Next.js 16.3.2 Turbopack dev & production build.
+- **Engineering references:** `src/app/page.tsx`, `src/components/entry-row.tsx`, `src/components/github-calendar.tsx`, `src/app/api/contributions/route.ts`, `src/app/builds/[slug]/page.tsx`, `src/data/resume.ts`, `AGENTS.md`, `README.md`.
+
 ### [Portfolio — Avatar scale, brand marks, row lines] 2026-11-24
 
 #### Work card 1: Fit the avatar to the name block and give brands real marks
