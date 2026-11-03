@@ -151,7 +151,7 @@ export function GitHubCalendar() {
           href="https://github.com/kwakhare5"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           @kwakhare5
         </a>
@@ -202,7 +202,7 @@ export function GitHubCalendar() {
                           onMouseEnter={() => setHoveredDay(day)}
                           onMouseLeave={() => setHoveredDay(null)}
                           onClick={() => setHoveredDay(day)}
-                          className={`cursor-pointer ${LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0]}`}
+                          className={`cursor-pointer transition-[stroke] duration-100 ease-out hover:stroke-foreground/50 ${LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0]}`}
                         />
                       );
                     })
