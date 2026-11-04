@@ -42,6 +42,16 @@ At the end of a session with meaningful changes:
 
 ## Log entries
 
+### [Portfolio — Spacing rhythm, warm palette, hover polish, and codebase cleanup] 2026-12-10
+
+#### Work card 1: Unified 16px type scale, airy section rhythm, and dead-code purge
+- **Problem / tension:** Six different text sizes/line-heights and mixed 24/32/40px section gaps felt uneven compared to `rahazh.com`, case highlights used em-dashes (`—`), and duplicated link underline strings plus dead `showSummary` / gallery gap branches sat in `src/`.
+- **Change / decision:** Unified readable prose, nav, headings, and captions to `16px` (`text-base leading-[1.6] font-[450]`, `-0.005em` tracking) with `22px` reserved for subpage `h1`. Increased section spacing to `48px` mobile / `64px` `sm:`+ (`32px`/`40px` below the top bar). Adopted `#fdfdfc` light background, `#26241f`/`#4a463f` warm ink, `#b3ada2` `--rule` underlines, subtle `0.08` SVG paper grain, `•` highlight dots, sun/moon theme toggle, live `Pune HH:mm` clock, click-to-copy `email`, slide-in `→` arrows with crisp `xl:` floating preview cards, and a soft lightbox backdrop/reveal. Extracted `.link-rule` and `.focus-ring`, deleted dead `showSummary` and gallery gap branches, swapped `profile-readme.ts` em-dash to `·`, and synced `README.md`, `AGENTS.md`, and `D:\Github Profile\README.md`.
+- **Proof:** `pnpm lint` (0), `pnpm typecheck` (0), `pnpm test` (2 files, 3/3 passed), `pnpm build` (12/12 routes), and `pnpm sync:profile` (4 projects synced).
+- **Still broken / unproven:** Uncommitted locally; production deployment on Vercel not run yet.
+- **Metric context:** Local Windows Next.js 16.3.2 Turbopack production build.
+- **Engineering references:** `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/builds/[slug]/page.tsx`, `src/app/artifacts/page.tsx`, `src/components/entry-row.tsx`, `src/components/copy-email.tsx`, `src/components/local-clock.tsx`, `src/components/mode-toggle.tsx`, `src/components/photo-lightbox.tsx`, `src/data/resume.ts`, `src/lib/profile-readme.ts`.
+
 ### [Portfolio — Codebase purge, unvalley-inspired redesign, borderless GitHub heatmap] 2026-12-09
 
 #### Work card 1: Remove dead wrappers, all stationery icons, and align typography/rows

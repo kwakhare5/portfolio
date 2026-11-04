@@ -59,7 +59,7 @@ export const DATA: ResumeData = {
     {
       title: "Beam",
       slug: "beam",
-      summary: "Offline Windows 11 taskbar capsule",
+      summary: "Offline Windows 11 taskbar pill",
       oneLiner: "A small pill above your Windows 11 taskbar for music, files, timers, and your calendar. It works offline, with no account.",
       liveUrl: "https://beamm.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/beam",
@@ -121,7 +121,7 @@ export const DATA: ResumeData = {
     {
       title: "Outpost",
       slug: "outpost",
-      summary: "Quick-commerce inventory replenishment planner",
+      summary: "Restock planner for quick-commerce",
       oneLiner: "A planning tool for stores that deliver groceries in minutes. It spots likely stockouts and suggests stock moves or reorders. A person approves each one.",
       githubUrl: "https://github.com/kwakhare5/Outpost",
       stack: ["Python", "FastAPI", "LangGraph", "Next.js", "TypeScript", "SQLite"],

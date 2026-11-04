@@ -73,7 +73,7 @@ export function renderProfileReadme(data: ResumeData, role: string): string {
         .slice(0, 3)
         .map((item) => `\`${item}\``)
         .join(", ");
-      return `- **[${project.title}](${targetUrl})** (${topStack}) — ${project.oneLiner}`;
+      return `- **[${project.title}](${targetUrl})** (${topStack}) · ${project.oneLiner}`;
     })
     .join("\n");
 
