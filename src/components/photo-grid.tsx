@@ -38,7 +38,7 @@ export function PhotoGrid({
       </div>
 
       {preview && (
-        <div className="text-base leading-[1.6] font-[450] text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <div className="text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <span>
             showing {PREVIEW_COUNT} of {photos.length} photos
           </span>

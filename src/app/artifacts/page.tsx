@@ -36,7 +36,7 @@ export default function ArtifactsPage() {
 
   return (
     <section className="flex flex-col">
-      <div className="flex items-center justify-between text-base leading-[1.6] font-[450]">
+      <div className="flex items-center justify-between text-sm sm:text-base leading-[1.6] font-[450]">
         <Link
           href="/"
           className="link-rule focus-ring relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-[#0a0a0a] dark:hover:text-foreground after:absolute after:-inset-2 after:content-[''] touch-manipulation"
@@ -47,21 +47,21 @@ export default function ArtifactsPage() {
         <ModeToggle />
       </div>
 
-      <header className="mt-8 sm:mt-10 flex flex-col gap-3">
+      <header className="mt-6 sm:mt-10 flex flex-col gap-3">
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-[22px] leading-7 font-medium tracking-tight text-foreground">artifacts</h1>
-          <span className="text-base leading-[1.6] font-[450] text-muted-foreground">
+          <h1 className="text-lg sm:text-[22px] leading-7 font-medium tracking-tight text-foreground">artifacts</h1>
+          <span className="text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground">
             {photos.length} photos
           </span>
         </div>
-        <p className="text-base leading-[1.6] font-[450] text-body">{ARTIFACTS_DESCRIPTION}</p>
+        <p className="text-sm sm:text-base leading-[1.6] font-[450] text-body">{ARTIFACTS_DESCRIPTION}</p>
       </header>
 
-      <div className="mt-12 sm:mt-16">
+      <div className="mt-9 sm:mt-16">
         <PhotoGrid photos={photos} variant="gallery" />
       </div>
 
-      <SiteFooter className="mt-12 sm:mt-16" />
+      <SiteFooter className="mt-9 sm:mt-16" />
     </section>
   );
 }
