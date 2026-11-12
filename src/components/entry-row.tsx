@@ -6,15 +6,15 @@ export function ProjectRow({ project }: { readonly project: ProjectSpec }) {
     <div className="group relative transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
       <Link
         href={`/builds/${project.slug}`}
-        className="focus-ring flex min-w-0 flex-col gap-0.5 py-1.5 text-sm sm:text-base leading-[1.6] font-[450] transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        className="focus-ring flex min-w-0 flex-col gap-0.5 py-1.5 text-sm sm:text-base leading-[1.6] font-[450] transition-[opacity,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:opacity-70 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
       >
-        <span className="inline-flex items-center gap-1.5 text-body group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shrink-0">
+        <span className="inline-flex items-center gap-1 text-body group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shrink-0">
           <span>{project.title}</span>
           <span
             aria-hidden="true"
-            className="text-muted-foreground opacity-0 -translate-x-1 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+            className="text-[0.85em] text-muted-foreground opacity-0 -translate-x-0.5 translate-y-0.5 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:none)]:opacity-60 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0"
           >
-            →
+            ↗
           </span>
         </span>
         <span
