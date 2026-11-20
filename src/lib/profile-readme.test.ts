@@ -19,12 +19,8 @@ describe("renderProfileReadme", () => {
           liveUrl: "https://engine.example.com",
           githubUrl: "https://github.com/ada/engine",
           stack: ["Python", "TypeScript", "SQLite", "Docker"],
-          specs: {
-            problem: "p",
-            architecture: "a",
-            highlights: ["h"],
-            status: "s",
-          },
+          why: "w",
+          how: ["h"],
         },
         {
           title: "Notes",
@@ -33,12 +29,8 @@ describe("renderProfileReadme", () => {
           oneLiner: "Markdown notes.",
           githubUrl: "https://github.com/ada/notes",
           stack: ["Rust"],
-          specs: {
-            problem: "p",
-            architecture: "a",
-            highlights: ["h"],
-            status: "s",
-          },
+          why: "w",
+          how: ["h"],
         },
       ],
       coreStack: [

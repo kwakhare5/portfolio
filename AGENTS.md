@@ -19,7 +19,10 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 ## 3. Project rules
 - Data contract: `src/data/resume.ts` is the centralized portfolio data source (`Grocer`, `Outpost`, `Git for Prompts`, `Beam`). Sync via `pnpm sync:profile`.
 - Invariants and gotchas:
-  - Anti-AI Slop: Strict adherence to human writing standards. Zero decorative corporate buzzwords.
+  - Human Voice & No Slop (Strict): Everything must read cleanly and naturally—use plain first-person ("I") in About/bio (and personal origin stories like Beam), and direct everyday English about the product itself on project pages.
+    - No forced templates or robotic symmetry (do not pad builds into identical Problem / Architecture / 5-bullet Highlights blocks; use short natural `# why` and `# how` paragraphs and cut anything repetitive).
+    - No buzzwords, filler openers, em-dashes (`—`), or hype; state plainly what it does, why it works that way, and what is still rough or unfinished.
+    - Keep UI minimal: if a label, heading, or section adds no real value for the reader, remove it.
   - [2026-12-10] Light palette uses warm paper `#fdfdfc` with `#26241f` / `#4a463f` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#d4d4d4` ink and `#525252` `--rule`.
   - [2026-09-29] Solid `emerald-600` 10×10px SVG squares with gray borders looked twice as dark as 12px green text -> Use soft `emerald-500 dark:emerald-400` opacity steps (`/20`, `/40`, `/65`, `/85`) without gray outlines on heatmap squares.
   - [2026-12-10] Type scale: `14px` mobile / `16px` `sm:`+ (`text-sm sm:text-base leading-[1.6] font-[450]`, `-0.005em` tracking) across all readable prose, headings, nav, rows, and captions; `18px` mobile / `22px` `sm:`+ (`font-medium`) only for subpage `h1`; `12/16` mono for build status, heatmap legend, and lightbox counter. Nav and inline prose links use `font-medium` (`500`) with `.link-rule` underlines; action links (`live`, `GitHub`, `see all`, `return home`) use `text-[var(--notion-blue-text)]`.
@@ -27,7 +30,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - [2026-12-10] Section rhythm: `40px` mobile / `56px` `sm:` / `64px` `md:`+ between sections (`36px`/`48px`/`56px` below the top bar, `36px`/`48px`/`64px` top edge padding), `12px` heading to content -> Text column is `672px` (`720px` box, `px-5 sm:px-6`); `# builds`, `# stack`, and `other builds` use sideways dotted-leader rows on desktop with `.rows-spotlight` sibling text dimming, diagonal slide-in `↗` arrows (visible on touch screens), and crisp `xl:` floating preview cards; socials live inline in About with click-to-copy `email` (`CopyEmail`) and `Pune HH:mm` (`LocalClock`) in the top bar.
   - [2026-11-23] One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - [2026-11-24] Artifacts photos are bare images -> No border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
-  - [2026-12-10] Minimal icons -> Inline brand SVGs (`python.svg`, `typescript.svg`, `swiggy.svg`) in About prose, sun/moon SVG in `ModeToggle`, inline diagonal arrow SVG on build rows, `•` dots for build highlights, and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
+  - [2026-12-10] Minimal icons -> Inline brand SVGs (`python.svg`, `typescript.svg`, `swiggy.svg`) in About prose, sun/moon SVG in `ModeToggle`, inline diagonal arrow SVG on build rows and case actions (with green dot for `live` and GitHub mark for `GitHub`), and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
 - Strict types: No `any` or loose casts.
 - Never commit secrets, passwords or API keys. Keep them in an untracked `.env` or environment variables.
 - Security and privacy rules: Client-side static rendering where possible. No sensitive user data.
