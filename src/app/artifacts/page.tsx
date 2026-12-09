@@ -1,9 +1,8 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import { PageBar } from "@/components/page-bar";
-import { PageHeading } from "@/components/page-heading";
+import { ModeToggle } from "@/components/mode-toggle";
 import { PhotoGrid } from "@/components/photo-grid";
 import { DATA, SITE_NAME } from "@/data/resume";
-import { BODY } from "@/lib/typography";
 
 const ARTIFACTS_TITLE = "Artifacts & Photography | Karan Wakhare";
 const ARTIFACTS_DESCRIPTION =
@@ -12,9 +11,7 @@ const ARTIFACTS_DESCRIPTION =
 export const metadata: Metadata = {
   title: "Artifacts & Photography",
   description: ARTIFACTS_DESCRIPTION,
-  alternates: {
-    canonical: "/artifacts",
-  },
+  alternates: { canonical: "/artifacts" },
   openGraph: {
     title: ARTIFACTS_TITLE,
     description: ARTIFACTS_DESCRIPTION,
@@ -22,14 +19,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/me-og.png",
-        width: 1200,
-        height: 630,
-        alt: ARTIFACTS_TITLE,
-      },
-    ],
+    images: [{ url: "/me-og.png", width: 1200, height: 630, alt: ARTIFACTS_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
@@ -43,41 +33,27 @@ export const metadata: Metadata = {
 export default function ArtifactsPage() {
   const photos = DATA.photos;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    name: ARTIFACTS_TITLE,
-    description: ARTIFACTS_DESCRIPTION,
-    url: `${DATA.url}/artifacts`,
-    author: {
-      "@type": "Person",
-      name: DATA.name,
-      url: DATA.url,
-    },
-    associatedMedia: photos.map((photo) => ({
-      "@type": "ImageObject",
-      contentUrl: `${DATA.url}${photo.url}`,
-      caption: photo.caption,
-      name: photo.caption || "Photo by Karan Wakhare",
-      author: {
-        "@type": "Person",
-        name: DATA.name,
-      },
-    })),
-  };
-
   return (
     <section className="flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <div className="flex items-center justify-between text-sm leading-6 font-[450]">
+        <Link
+          href="/"
+          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span aria-hidden="true">←</span>
+          <span>back to home</span>
+        </Link>
+        <ModeToggle />
+      </div>
 
-      <PageBar href="/" label="back to home" />
-
-      <header className="mt-6 flex flex-col gap-3">
-        <PageHeading title="artifacts" meta={`${photos.length} photos`} />
-        <p className={BODY}>{ARTIFACTS_DESCRIPTION}</p>
+      <header className="mt-8 flex flex-col gap-3">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h1 className="text-[22px] leading-7 font-medium tracking-tight text-foreground">artifacts</h1>
+          <span className="text-sm leading-6 font-[450] text-muted-foreground">
+            {photos.length} photos
+          </span>
+        </div>
+        <p className="text-base leading-7 font-[450] text-body">{ARTIFACTS_DESCRIPTION}</p>
       </header>
 
       <div className="mt-6">

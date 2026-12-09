@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { PhotoItem } from "@/data/resume";
-import { META } from "@/lib/typography";
 
 interface PhotoCardProps {
   readonly photo: PhotoItem;
@@ -25,7 +24,7 @@ export function PhotoCard({ photo, index, onClick, sizes }: PhotoCardProps) {
           className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <p className={`min-w-0 ${META} group-hover:text-foreground transition-colors line-clamp-2`}>
+      <p className="min-w-0 text-sm leading-6 font-[450] text-muted-foreground group-hover:text-foreground transition-colors line-clamp-2">
         <span className="text-muted-foreground underline underline-offset-4 decoration-muted-foreground/40 group-hover:decoration-foreground transition-colors">
           {photo.caption}
         </span>

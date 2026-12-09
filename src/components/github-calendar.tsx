@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SketchGithub } from "@/components/stationery-icons";
-import { getComputedLevel } from "@/lib/utils";
-import { LINK_SOCIAL } from "@/lib/styles";
-import { META, MICRO_SIZE } from "@/lib/typography";
+import { getComputedLevel } from "@/lib/github";
 
 interface ContributionDay {
   date: string;
@@ -43,34 +40,32 @@ export function GitHubCalendar() {
   }, [loading]);
 
   useEffect(() => {
-    let isMounted = true;
+    let mounted = true;
 
-    const fetchContributions = async () => {
-      try {
-        const res = await fetch("/api/contributions");
+    fetch("/api/contributions")
+      .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch contributions");
-        const json: ApiResponse = await res.json();
-        if (isMounted && json.contributions?.length > 0) {
+        return res.json() as Promise<ApiResponse>;
+      })
+      .then((json) => {
+        if (mounted && json.contributions?.length > 0) {
           setData(json);
         }
-      } catch {
-        // Fallback handled gracefully by state
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
+      })
+      .catch(() => {
+        // Fallback handled gracefully by empty state
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
 
-    fetchContributions();
     return () => {
-      isMounted = false;
+      mounted = false;
     };
   }, []);
 
-  // Group contributions by weeks (7 days per column)
   const { weeks, monthLabels, totalCount } = useMemo(() => {
-    if (!data?.contributions || data.contributions.length === 0) {
+    if (!data?.contributions?.length) {
       return { weeks: [], monthLabels: [], totalCount: 0 };
     }
 
@@ -84,25 +79,18 @@ export function GitHubCalendar() {
     const weekColumns: ContributionDay[][] = [];
     let currentWeek: ContributionDay[] = [];
 
-    // First day day-of-week (0 = Sun, 1 = Mon, ..., 6 = Sat)
-    const firstDate = new Date(contributions[0].date);
-    const firstDayIndex = firstDate.getUTCDay();
-
-    // Pad beginning of first week if needed
+    const firstDayIndex = new Date(contributions[0].date).getUTCDay();
     for (let i = 0; i < firstDayIndex; i++) {
       currentWeek.push({ date: "", count: 0, level: -1 });
     }
 
-    contributions.forEach((day) => {
-      currentWeek.push({
-        ...day,
-        level: getComputedLevel(day.count),
-      });
+    for (const day of contributions) {
+      currentWeek.push({ ...day, level: getComputedLevel(day.count) });
       if (currentWeek.length === 7) {
         weekColumns.push(currentWeek);
         currentWeek = [];
       }
-    });
+    }
 
     if (currentWeek.length > 0) {
       while (currentWeek.length < 7) {
@@ -111,18 +99,16 @@ export function GitHubCalendar() {
       weekColumns.push(currentWeek);
     }
 
-    // Determine month label positions while preventing overlap on partial leading months
     const rawLabels: { month: string; xPos: number }[] = [];
     let lastMonth = -1;
 
     weekColumns.forEach((week, weekIdx) => {
       const validDay = week.find((d) => d.date !== "");
-      if (validDay) {
-        const month = new Date(validDay.date).getUTCMonth();
-        if (month !== lastMonth) {
-          rawLabels.push({ month: MONTHS[month], xPos: weekIdx * 13 });
-          lastMonth = month;
-        }
+      if (!validDay) return;
+      const month = new Date(validDay.date).getUTCMonth();
+      if (month !== lastMonth) {
+        rawLabels.push({ month: MONTHS[month], xPos: weekIdx * 13 });
+        lastMonth = month;
       }
     });
 
@@ -136,12 +122,9 @@ export function GitHubCalendar() {
     return { weeks: weekColumns, monthLabels: labels, totalCount: total };
   }, [data]);
 
-  const getLevelColor = (level: number) => LEVEL_COLORS[level] ?? LEVEL_COLORS[0];
-
   const formatDate = (dateStr: string) => {
     if (!dateStr) return "";
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", {
+    return new Date(dateStr).toLocaleDateString("en-US", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -149,16 +132,17 @@ export function GitHubCalendar() {
     });
   };
 
+  const viewWidth = Math.max(weeks.length * 13 + 12, 701);
+
   return (
     <div className="w-full flex flex-col gap-3">
-      {/* Header Info */}
-      <div className={`${META} flex items-center justify-between gap-2 pb-1 flex-wrap`}>
+      <div className="text-sm leading-6 font-[450] text-muted-foreground flex items-center justify-between gap-2 flex-wrap">
         <span>
           {loading ? (
             <span className="animate-pulse">loading GitHub activity...</span>
           ) : (
             <span>
-              <span className="text-foreground">{totalCount.toLocaleString()}</span> contributions in the last year
+              <span className="text-foreground tabular-nums">{totalCount.toLocaleString()}</span> contributions in the last year
             </span>
           )}
         </span>
@@ -167,50 +151,42 @@ export function GitHubCalendar() {
           href="https://github.com/kwakhare5"
           target="_blank"
           rel="noopener noreferrer"
-          className={LINK_SOCIAL}
+          className="font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <SketchGithub className="size-3.5" />
-          <span>@kwakhare5</span>
+          @kwakhare5
         </a>
       </div>
 
-      {/* Unified Non-Sliding Heatmap Container */}
-      <div className="relative w-full border border-border rounded-lg p-2.5 sm:p-4 bg-card">
-        {loading ? (
-          <div className={`min-h-[160px] w-full flex items-center justify-center ${META} animate-pulse`}>
-            fetching github activity...
-          </div>
-        ) : weeks.length > 0 ? (
-          <div className="w-full flex flex-col gap-2 select-none">
-            {/* Scrollable grid wrapper for mobile with full 10px crisp squares */}
-            <div className="relative w-full">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-card to-transparent sm:hidden z-10"
-              />
+      {loading ? (
+        <div className="min-h-[120px] w-full flex items-center justify-center text-sm leading-6 text-muted-foreground animate-pulse">
+          fetching GitHub activity...
+        </div>
+      ) : weeks.length > 0 ? (
+        <div className="w-full flex flex-col gap-2 select-none">
+          <div className="relative w-full">
             <div
-              ref={scrollRef}
-              className="w-full overflow-x-auto pb-1 -mb-1 scrollbar-none"
-            >
-              <div className="min-w-[690px] sm:min-w-0 w-full">
-                {/* Native Scalable SVG Grid */}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-background to-transparent sm:hidden z-10"
+            />
+            <div ref={scrollRef} className="w-full overflow-x-auto pb-1 -mb-1 scrollbar-none">
+              <div className="min-w-[701px] sm:min-w-0 w-full">
                 <svg
-                  viewBox={`0 0 ${Math.max(weeks.length * 13 + 5, 690)} 110`}
+                  viewBox={`0 0 ${viewWidth} 108`}
+                  role="img"
+                  aria-label="GitHub contributions over the last year"
                   className="w-full h-auto overflow-visible"
                 >
-                  {/* Month Labels */}
                   {monthLabels.map((lbl, i) => (
                     <text
                       key={i}
                       x={lbl.xPos}
                       y={10}
-                      className={`fill-muted-foreground ${MICRO_SIZE}`}
+                      className="fill-muted-foreground font-mono text-xs leading-4"
                     >
                       {lbl.month}
                     </text>
                   ))}
 
-                  {/* Day Rectangles */}
                   {weeks.map((week, wIdx) =>
                     week.map((day, dIdx) => {
                       if (day.level === -1) return null;
@@ -226,9 +202,7 @@ export function GitHubCalendar() {
                           onMouseEnter={() => setHoveredDay(day)}
                           onMouseLeave={() => setHoveredDay(null)}
                           onClick={() => setHoveredDay(day)}
-                          className={`cursor-pointer transition-[stroke] duration-100 ease-out hover:stroke-foreground/50 ${getLevelColor(
-                            day.level
-                          )}`}
+                          className={`cursor-pointer ${LEVEL_COLORS[day.level] ?? LEVEL_COLORS[0]}`}
                         />
                       );
                     })
@@ -236,39 +210,36 @@ export function GitHubCalendar() {
                 </svg>
               </div>
             </div>
+          </div>
 
+          <div className="text-xs leading-4 text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0 pt-1">
+            <div className="min-h-[16px]">
+              {hoveredDay ? (
+                <span className="text-foreground">
+                  <span className="tabular-nums">{hoveredDay.count}</span> contribution
+                  {hoveredDay.count === 1 ? "" : "s"} on {formatDate(hoveredDay.date)}
+                </span>
+              ) : (
+                <span>hover or tap a square for daily count</span>
+              )}
             </div>
 
-            {/* Footer with Legend & Tooltip detail */}
-            <div className={`${META} flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0 pt-1.5 border-t border-border`}>
-              <div className="min-h-[16px]">
-                {hoveredDay ? (
-                  <span className="text-foreground">
-                    <span className="text-foreground">{hoveredDay.count}</span> contribution
-                    {hoveredDay.count === 1 ? "" : "s"} on {formatDate(hoveredDay.date)}
-                  </span>
-                ) : (
-                  <span>tap or hover a square to see the day</span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1.5 self-end sm:self-auto">
-                <span>Less</span>
-                <div className="size-[9px] rounded-[2px] bg-muted dark:bg-muted/50" />
-                <div className="size-[9px] rounded-[2px] bg-emerald-500/20 dark:bg-emerald-400/20" />
-                <div className="size-[9px] rounded-[2px] bg-emerald-500/40 dark:bg-emerald-400/40" />
-                <div className="size-[9px] rounded-[2px] bg-emerald-500/65 dark:bg-emerald-400/65" />
-                <div className="size-[9px] rounded-[2px] bg-emerald-500/85 dark:bg-emerald-400/85" />
-                <span>More</span>
-              </div>
+            <div className="flex items-center gap-1.5 self-end sm:self-auto">
+              <span>Less</span>
+              <div className="size-[9px] rounded-[2px] bg-muted dark:bg-muted/50" />
+              <div className="size-[9px] rounded-[2px] bg-emerald-500/20 dark:bg-emerald-400/20" />
+              <div className="size-[9px] rounded-[2px] bg-emerald-500/40 dark:bg-emerald-400/40" />
+              <div className="size-[9px] rounded-[2px] bg-emerald-500/65 dark:bg-emerald-400/65" />
+              <div className="size-[9px] rounded-[2px] bg-emerald-500/85 dark:bg-emerald-400/85" />
+              <span>More</span>
             </div>
           </div>
-        ) : (
-          <div className={`h-[100px] w-full flex items-center justify-center ${META}`}>
-            GitHub activity is unavailable right now.
-          </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="h-[100px] w-full flex items-center justify-center text-sm leading-6 text-muted-foreground">
+          GitHub activity is unavailable right now.
+        </div>
+      )}
     </div>
   );
 }

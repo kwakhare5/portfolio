@@ -1,15 +1,9 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageBar } from "@/components/page-bar";
-import { PageHeading } from "@/components/page-heading";
-import { SectionLabel } from "@/components/section-label";
-import { ProjectRow } from "@/components/project-row";
+import { ModeToggle } from "@/components/mode-toggle";
+import { ProjectRow } from "@/components/entry-row";
 import { DATA, SITE_NAME } from "@/data/resume";
-import { ProjectIcon } from "@/components/project-icon";
-import { SketchGlobe, SketchGithub, SketchCheck } from "@/components/stationery-icons";
-import { KeywordText } from "@/components/keyword-text";
-import { LINK_ACTION } from "@/lib/styles";
-import { BODY, LABEL, META, MICRO, ROW_TEXT } from "@/lib/typography";
 
 function getProject(slug: string) {
   return DATA.featuredProjects.find((project) => project.slug === slug);
@@ -30,15 +24,12 @@ export async function generateMetadata({
   const project = getProject(slug);
   if (!project) return {};
 
-  const title = project.title;
   const fullTitle = `${project.title} | ${DATA.name}`;
 
   return {
-    title,
+    title: project.title,
     description: project.oneLiner,
-    alternates: {
-      canonical: `/builds/${project.slug}`,
-    },
+    alternates: { canonical: `/builds/${project.slug}` },
     openGraph: {
       title: fullTitle,
       description: project.oneLiner,
@@ -46,14 +37,7 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
-      images: [
-        {
-          url: "/me-og.png",
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
+      images: [{ url: "/me-og.png", width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
       card: "summary_large_image",
@@ -65,6 +49,9 @@ export async function generateMetadata({
   };
 }
 
+const LINK_ACTION =
+  "relative inline-flex items-center font-medium text-[var(--notion-blue-text)] underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
 export default async function ProjectPage({
   params,
 }: {
@@ -74,147 +61,88 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const projectUrl = `${DATA.url}/builds/${project.slug}`;
   const otherProjects = DATA.featuredProjects.filter((item) => item.slug !== project.slug);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: project.title,
-        description: project.oneLiner,
-        image: `${DATA.url}/me-og.png`,
-        url: project.liveUrl ?? projectUrl,
-        applicationCategory: project.schemaCategory,
-        operatingSystem: project.schemaPlatform,
-        author: {
-          "@type": "Person",
-          name: DATA.name,
-          url: DATA.url,
-        },
-        isPartOf: {
-          "@type": "WebSite",
-          name: `${DATA.name} Portfolio`,
-          url: DATA.url,
-        },
-        ...(project.githubUrl ? { sameAs: [project.githubUrl] } : {}),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "home",
-            item: DATA.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: project.title,
-            item: projectUrl,
-          },
-        ],
-      },
-    ],
-  };
 
   return (
     <section className="flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <div className="flex items-center justify-between text-sm leading-6 font-[450]">
+        <Link
+          href="/#builds"
+          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <span aria-hidden="true">←</span>
+          <span>back to builds</span>
+        </Link>
+        <ModeToggle />
+      </div>
 
-      <PageBar href="/#builds" label="back to builds" />
+      <header className="mt-8 flex flex-col gap-3">
+        <h1 className="text-[22px] leading-7 font-medium tracking-tight text-foreground">
+          {project.title}
+        </h1>
 
-      <header className="mt-6 flex flex-col gap-3">
-        <PageHeading
-          icon={<ProjectIcon project={project} className="size-6" />}
-          title={project.title}
-        />
+        <p className="text-base leading-7 font-[450] text-body">{project.oneLiner}</p>
 
-        <p className={BODY}>
-          <KeywordText text={project.oneLiner} />
-        </p>
-
-        <div className={`flex flex-wrap items-center gap-3 ${LABEL}`}>
+        <div className="flex flex-wrap items-center gap-4 text-sm leading-6 font-[450]">
           {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK_ACTION}
-            >
-              <SketchGlobe className="size-3.5" />
-              <span>live</span>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={LINK_ACTION}>
+              live
             </a>
           )}
           {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK_ACTION}
-            >
-              <SketchGithub className="size-3.5" />
-              <span>GitHub</span>
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={LINK_ACTION}>
+              GitHub
             </a>
           )}
         </div>
 
         <div className="space-y-1 pt-1">
-          <span className={`block ${META}`}>tools</span>
-          <p className={ROW_TEXT}>
-            {project.stack.map((tech, idx) => (
-              <span key={tech}>
-                {tech}
-                {idx < project.stack.length - 1 && (
-                  <span className="text-muted-foreground select-none">, </span>
-                )}
-              </span>
-            ))}
-          </p>
+          <span className="block text-sm leading-6 font-[450] text-muted-foreground">tools</span>
+          <p className="text-sm leading-6 font-[450] text-body">{project.stack.join(", ")}</p>
         </div>
       </header>
 
-      <div className="mt-6 space-y-10">
+      <div className="mt-8 space-y-10">
         <section className="space-y-2">
-          <SectionLabel ink="text-[var(--notion-red-text)]" title="the problem" />
-          <p className={BODY}>
-            <KeywordText text={project.specs.problem} />
-          </p>
+          <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-red-text)]">
+            <span className="font-mono select-none" aria-hidden="true">#</span>
+            <span>the problem</span>
+          </h2>
+          <p className="text-base leading-7 font-[450] text-body">{project.specs.problem}</p>
         </section>
 
         <section className="space-y-2">
-          <SectionLabel ink="text-[var(--notion-blue-text)]" title="how it works" />
-          <p className={BODY}>
-            <KeywordText text={project.specs.architecture} />
-          </p>
+          <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-blue-text)]">
+            <span className="font-mono select-none" aria-hidden="true">#</span>
+            <span>how it works</span>
+          </h2>
+          <p className="text-base leading-7 font-[450] text-body">{project.specs.architecture}</p>
         </section>
 
         <section className="space-y-2">
-          <SectionLabel ink="text-[var(--notion-green-text)]" title="highlights" />
-          <ul className={`space-y-2 ${BODY}`}>
+          <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-green-text)]">
+            <span className="font-mono select-none" aria-hidden="true">#</span>
+            <span>highlights</span>
+          </h2>
+          <ul className="space-y-2 text-base leading-7 font-[450] text-body">
             {project.specs.highlights.map((highlight, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <SketchCheck className="size-3.5 shrink-0 mt-1.5 text-[var(--notion-green-text)]" />
-                <span><KeywordText text={highlight} /></span>
+              <li key={idx} className="flex items-start gap-2.5">
+                <span aria-hidden="true" className="text-muted-foreground select-none">—</span>
+                <span>{highlight}</span>
               </li>
             ))}
           </ul>
-          <p className={`pt-1 ${MICRO}`}>
-            <KeywordText text={project.specs.status} />
+          <p className="pt-1 font-mono text-xs leading-4 text-muted-foreground">
+            {project.specs.status}
           </p>
         </section>
       </div>
 
       <nav className="mt-10 border-t border-border pt-6" aria-label="Other builds">
-        <p className={META}>other builds</p>
-        <div className="mt-2 flex flex-col">
+        <p className="text-sm leading-6 font-[450] text-muted-foreground">other builds</p>
+        <div className="mt-2 flex flex-col space-y-0.5">
           {otherProjects.map((other) => (
-            <ProjectRow key={other.slug} project={other} showDescription={false} />
+            <ProjectRow key={other.slug} project={other} />
           ))}
         </div>
       </nav>

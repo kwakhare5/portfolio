@@ -14,13 +14,11 @@ describe("renderProfileReadme", () => {
         {
           title: "Engine",
           slug: "engine",
-          icon: "box",
+          summary: "Analytical engine planner.",
           oneLiner: "Analytical engine planner.",
           liveUrl: "https://engine.example.com",
           githubUrl: "https://github.com/ada/engine",
           stack: ["Python", "TypeScript", "SQLite", "Docker"],
-          schemaCategory: "DeveloperApplication",
-          schemaPlatform: "Web",
           specs: {
             problem: "p",
             architecture: "a",
@@ -31,12 +29,10 @@ describe("renderProfileReadme", () => {
         {
           title: "Notes",
           slug: "notes",
-          icon: "prompt",
+          summary: "Markdown notes.",
           oneLiner: "Markdown notes.",
           githubUrl: "https://github.com/ada/notes",
           stack: ["Rust"],
-          schemaCategory: "DeveloperApplication",
-          schemaPlatform: "CLI",
           specs: {
             problem: "p",
             architecture: "a",

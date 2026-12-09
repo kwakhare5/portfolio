@@ -22,13 +22,13 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - Anti-AI Slop: Strict adherence to human writing standards. Zero decorative corporate buzzwords.
   - [2026-08-12] High contrast layout caused glare in light mode -> Calibrate light mode backgrounds to soft `#fbfbfa` off-white (`oklch(0.985 0.002 90)`).
   - [2026-09-29] Solid `emerald-600` 10×10px SVG squares with gray borders looked twice as dark as 12px green text -> Use soft `emerald-500 dark:emerald-400` opacity steps (`/20`, `/40`, `/65`, `/85`) without gray outlines on heatmap squares.
-  - [2026-11-23] Type scale: 22/28 page title, 16/28 body and row titles, 14/24 row text and meta, 12/16 mono micro (clock, stamps, status) -> One source `src/lib/typography.ts`; no ad-hoc sizes. Body and meta use the variable font at 450. Page and row titles use 500; company names and social links use 600. Tech brands get an inline logo but stay at body weight.
+  - [2026-12-09] Type scale: `16/28` (`text-base leading-7 font-[450]`) for About prose and `# builds` / `# stack` / `other builds` rows; `22/28` (`font-medium`) for subpage `h1`; `14/24` for `#` section headings and UI controls; `12/16` mono for status and heatmap legend. Nav and inline prose links use `font-medium` (`500`) in `#0a0a0a` light / `foreground` dark; action links (`live`, `GitHub`, `see all`, `return home`) use `text-[var(--notion-blue-text)]`.
   - [2026-11-24] Copy casing: official names keep their own spelling (TypeScript, Python, WhatsApp, Instamart, Swiggy Builder Club, Pune) even in lowercase prose.
-  - [2026-11-23] Section rhythm: 40px between sections, 8px heading to content, 24px between rows -> Text column is 672px (720px box, `px-4 sm:px-6`); stack rows mirror build rows with a 1px solid separator, no dotted leaders; socials live inline in About with identity icons, no socials footer.
+  - [2026-12-09] Section rhythm: 40px between sections, 8px heading to content -> Text column is 672px (720px box, `px-4 sm:px-6`); `# builds`, `# stack`, and `other builds` use sideways dotted-leader rows on desktop (collapsing cleanly on mobile); socials live inline in About as plain underlined links without icons.
   - [2026-11-23] One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - [2026-11-23] Dark mode is `#171717` with `#1f1f1f` cards, matching the inspiration site -> Light mode stays warm `#fbfbfa`.
   - [2026-11-24] Artifacts photos are bare images -> No border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
-  - [2026-11-24] Live links use the monoline globe; view keeps the sketch arrow -> No stack category icons (the category text names them), and the 404 has no "not found" badge (`SketchCode`, `SketchSparkle`, `SketchGear`, and `.ink-stamp` stay deleted).
+  - [2026-12-09] Icons removed -> `stationery-icons.tsx` stays deleted; keep only inline brand SVGs (`python.svg`, `typescript.svg`, `swiggy.svg`) in About prose and plain text controls (`light`/`dark`, `←`, `×`, `‹`, `›`) everywhere else.
 - Strict types: No `any` or loose casts.
 - Never commit secrets, passwords or API keys. Keep them in an untracked `.env` or environment variables.
 - Security and privacy rules: Client-side static rendering where possible. No sensitive user data.
@@ -52,7 +52,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - `src/app/`: Next.js 16 App Router pages (`/`, `builds/[slug]`, `artifacts`, `api/contributions`).
 - `src/components/`: Flat UI component files.
 - `src/data/`: Static data sources, including `resume.ts`.
-- `public/`: Photos, the single avatar (`me.png`), the share card (`me-og.png`), and `llms.txt`. The tab icon is `src/app/favicon.ico`.
+- `public/`: Photos, the single avatar (`me.png`), and the share card (`me-og.png`). The tab icon is `src/app/favicon.ico`.
 - `scripts/`: Maintenance scripts (e.g., `sync-profile.mjs`).
 
 ## 8. Open decisions
@@ -64,3 +64,13 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 ## 10. Doc map
 - `JOURNAL.md`: Work log and proof of runs.
 - `README.md`: Repository overview.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

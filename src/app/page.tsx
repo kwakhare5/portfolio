@@ -1,89 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
-import type { ReactNode } from "react";
-import { ProjectRow } from "@/components/project-row";
-import { EntryRow } from "@/components/entry-row";
+import { ProjectRow } from "@/components/entry-row";
 import { GitHubCalendar } from "@/components/github-calendar";
 import { PhotoGrid } from "@/components/photo-grid";
-import { LocalClock } from "@/components/local-clock";
 import { ModeToggle } from "@/components/mode-toggle";
-import { SectionLabel } from "@/components/section-label";
 import { DATA, ROLE } from "@/data/resume";
-import {
-  SketchGithub,
-  SketchX,
-  SketchLinkedin,
-  SketchMail,
-} from "@/components/stationery-icons";
-import { KeywordText } from "@/components/keyword-text";
-import { LINK_MUTED, LINK_SOCIAL } from "@/lib/styles";
-import { BODY, BODY_MUTED, LABEL, TITLE } from "@/lib/typography";
 
-const SOCIAL_ICON: Record<string, ReactNode> = {
-  X: <SketchX className="size-3.5 shrink-0 text-foreground" />,
-  GitHub: <SketchGithub className="size-3.5 shrink-0 text-foreground" />,
-  LinkedIn: <SketchLinkedin className="size-3.5 shrink-0 text-[var(--notion-blue-text)]" />,
-  Email: <SketchMail className="size-3.5 shrink-0 text-[var(--notion-red-text)]" />,
-};
+const BRAND_ICON = "mr-1 inline-block h-[0.875em] w-auto align-[-0.12em]";
 
-const INK = {
-  blue: "text-[var(--notion-blue-text)]",
-  amber: "text-[var(--notion-amber-text)]",
-  green: "text-[var(--notion-green-text)]",
-} as const;
+const LINK_NAV =
+  "relative inline-flex items-center font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-const profileJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "@id": `${DATA.url}/#profilepage`,
-  url: DATA.url,
-  name: `${DATA.name} | Personal Engineering Portfolio`,
-  mainEntity: { "@id": `${DATA.url}/#person` },
-};
+const LINK_PROSE =
+  "font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export default function Page() {
-  const { name, avatarUrl, featuredProjects, coreStack, bio, contact } = DATA;
-  const firstName = name.split(" ")[0];
+  const { name, avatarUrl, featuredProjects, coreStack, contact } = DATA;
 
   return (
     <main className="w-full flex flex-col space-y-10">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      {/* -- 1. Masthead & In-Page Navigation -------------------------------- */}
-      <section
-        className="reveal flex flex-col gap-6"
-        style={{ animationDelay: "0ms" }}
-      >
-        {/* Nav Bar */}
-        <div className={`flex items-center justify-between gap-2 border-b border-border pb-3 ${LABEL}`}>
-          <nav className="flex flex-wrap items-center gap-3 sm:gap-5">
-            <a href="#builds" className={LINK_MUTED}>
+      {/* -- 1. Header & Identity -------------------------------------------- */}
+      <section className="reveal flex flex-col gap-8" style={{ animationDelay: "0ms" }}>
+        <div className="flex items-center justify-between gap-2 text-sm leading-6 font-[450]">
+          <nav className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <a href="#builds" className={LINK_NAV}>
               builds
             </a>
-            <Link href="/artifacts" className={LINK_MUTED}>
+            <a href="#activity" className={LINK_NAV}>
+              activity
+            </a>
+            <Link href="/artifacts" className={LINK_NAV}>
               artifacts
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LocalClock />
-            <ModeToggle />
-          </div>
+          <ModeToggle />
         </div>
 
-        {/* Name, Role & Avatar */}
-        <div className="flex items-center justify-between gap-5">
-          <div className="space-y-1.5">
-            <h1 className={TITLE}>Hi, I&apos;m {firstName}</h1>
-            <p className={BODY_MUTED}>{ROLE}</p>
-          </div>
-
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-full border border-border bg-muted shadow-xs">
-            {/* One avatar file: the original me.png. */}
+        <div className="flex items-center gap-3">
+          <div className="relative size-11 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={avatarUrl}
@@ -95,13 +51,38 @@ export default function Page() {
               className="absolute inset-0 size-full object-cover"
             />
           </div>
+
+          <div className="min-w-0 leading-tight">
+            <h1 className="text-base leading-5 font-medium text-foreground">{name}</h1>
+            <p className="text-sm leading-5 font-[450] text-muted-foreground">{ROLE}</p>
+          </div>
         </div>
 
-        {/* About */}
-        <div className={`space-y-3 ${BODY}`}>
-          {bio.map((paragraph, idx) => (
-            <p key={idx}><KeywordText text={paragraph} /></p>
-          ))}
+        <div className="space-y-4 text-base leading-7 font-[450] text-body">
+          <p>
+            i build AI agents and full-stack apps with{" "}
+            <span className="whitespace-nowrap">
+              <Image src="/icons/python.svg" alt="" width={16} height={16} unoptimized className={BRAND_ICON} />
+              Python
+            </span>{" "}
+            and{" "}
+            <span className="whitespace-nowrap">
+              <Image src="/icons/typescript.svg" alt="" width={16} height={16} unoptimized className={BRAND_ICON} />
+              TypeScript
+            </span>
+            . Grocer is one of them, which got me into the{" "}
+            <a
+              href="https://mcp.swiggy.com/builders/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`whitespace-nowrap ${LINK_PROSE}`}
+            >
+              <Image src="/icons/swiggy.svg" alt="" width={16} height={16} unoptimized className={BRAND_ICON} />
+              Swiggy Builder Club
+            </a>
+            .
+          </p>
+
           <p>
             find me on{" "}
             {contact.socials.map((social, idx) => (
@@ -112,10 +93,9 @@ export default function Page() {
                   {...(social.url.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className={LINK_SOCIAL}
+                  className={LINK_PROSE}
                 >
-                  {SOCIAL_ICON[social.name] ?? null}
-                  <span>{social.name === "Email" ? "email" : social.name}</span>
+                  {social.name === "Email" ? "email" : social.name}
                 </a>
               </Fragment>
             ))}
@@ -125,71 +105,69 @@ export default function Page() {
       </section>
 
       {/* -- 2. Builds ------------------------------------------------------- */}
-      <section
-        id="builds"
-        className="reveal space-y-2"
-        style={{ animationDelay: "100ms" }}
-      >
-        <SectionLabel ink={INK.blue} title="builds" meta="projects" />
+      <section id="builds" className="reveal space-y-2" style={{ animationDelay: "100ms" }}>
+        <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-blue-text)]">
+          <span className="font-mono select-none" aria-hidden="true">#</span>
+          <span>builds</span>
+        </h2>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col space-y-1">
           {featuredProjects.map((project) => (
-            <ProjectRow key={project.title} project={project} />
+            <ProjectRow key={project.slug} project={project} />
           ))}
         </div>
       </section>
 
-      {/* -- 3. Tech Stack & Tooling ----------------------------------------- */}
-      <section
-        id="stack"
-        className="reveal space-y-2"
-        style={{ animationDelay: "200ms" }}
-      >
-        <SectionLabel ink={INK.amber} title="stack" meta="tools" />
+      {/* -- 3. Stack -------------------------------------------------------- */}
+      <section id="stack" className="reveal space-y-2" style={{ animationDelay: "200ms" }}>
+        <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-amber-text)]">
+          <span className="font-mono select-none" aria-hidden="true">#</span>
+          <span>stack</span>
+        </h2>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col space-y-1">
           {coreStack.map((group) => (
-            <EntryRow
+            <div
               key={group.category}
-              title={group.category}
-              description={
-                <>
-                  {group.items.map((item, idx) => (
-                    <span key={item}>
-                      {item}
-                      {idx < group.items.length - 1 && (
-                        <span className="text-muted-foreground select-none">, </span>
-                      )}
-                    </span>
-                  ))}
-                </>
-              }
-            />
+              className="flex min-w-0 flex-col gap-0.5 py-1 text-base leading-7 font-[450] sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <span className="text-body shrink-0">{group.category}</span>
+              <span
+                aria-hidden="true"
+                className="hidden min-w-6 flex-1 border-b border-dotted border-border sm:block"
+              />
+              <span className="text-muted-foreground sm:text-right">
+                {group.items.join(", ")}
+              </span>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* -- 4. GitHub Activity --------------------------------------------- */}
-      <section
-        id="activity"
-        className="reveal space-y-2"
-        style={{ animationDelay: "300ms" }}
-      >
-        <SectionLabel ink={INK.green} title="activity" meta="GitHub" />
+      {/* -- 4. Activity ----------------------------------------------------- */}
+      <section id="activity" className="reveal space-y-2" style={{ animationDelay: "300ms" }}>
+        <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-green-text)]">
+          <span className="font-mono select-none" aria-hidden="true">#</span>
+          <span>activity</span>
+        </h2>
 
         <GitHubCalendar />
       </section>
 
       {/* -- 5. Artifacts ---------------------------------------------------- */}
-      <section
-        id="artifacts"
-        className="reveal space-y-2"
-        style={{ animationDelay: "400ms" }}
-      >
-        <SectionLabel ink={INK.blue} title="artifacts" meta="gallery" />
+      <section id="artifacts" className="reveal space-y-2" style={{ animationDelay: "400ms" }}>
+        <h2 className="flex items-baseline gap-2 text-sm leading-6 font-[450] text-[var(--notion-blue-text)]">
+          <span className="font-mono select-none" aria-hidden="true">#</span>
+          <span>artifacts</span>
+        </h2>
 
         <PhotoGrid photos={DATA.photos} variant="preview" />
       </section>
+
+      {/* -- 6. Footer ------------------------------------------------------- */}
+      <footer className="pt-8 border-t border-border text-sm leading-6 font-[450] text-muted-foreground tabular-nums">
+        © {new Date().getFullYear()} {name}
+      </footer>
     </main>
   );
 }
