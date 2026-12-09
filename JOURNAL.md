@@ -52,6 +52,14 @@ At the end of a session with meaningful changes:
 - **Metric context:** Local Windows Next.js 16.3.2 Turbopack production build.
 - **Engineering references:** `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/builds/[slug]/page.tsx`, `src/app/artifacts/page.tsx`, `src/components/entry-row.tsx`, `src/components/copy-email.tsx`, `src/components/local-clock.tsx`, `src/components/mode-toggle.tsx`, `src/components/photo-lightbox.tsx`, `src/data/resume.ts`, `src/lib/profile-readme.ts`.
 
+#### Work card 2: Mobile scale, human # why / # how project pages, SSR preload, a11y, and Next 16.5.1
+- **Problem / tension:** Mobile 16px text and 48px gaps felt oversized, build pages still used a robotic Problem/Architecture/Highlights template, `me.png` loaded 4.2 MB raw, `# activity` waited on a client fetch waterfall, upstream contributions JSON was unvalidated, `PhotoLightbox` lacked a focus trap, and `next@16.3.2` carried 5 critical audit advisories.
+- **Change / decision:** Scaled mobile text to `14px` (`18px` subpage `h1`) with `36/48/64px` top and `40/56/64px` section rhythm, restored `.rows-spotlight` text dimming + left-side hover previews + inline arrow SVGs, simplified build pages to `# why` / `# how` (`live` dot + `GitHub` mark) and updated `AGENTS.md` Human Voice rules, pre-fetched & sanitized GitHub contributions on the server, switched the home avatar to `next/image` (`sizes="132px"`, `quality={95}`), tightened photo `sizes`, lightened SVG noise (`120×120`, `numOctaves=2`), added `/api/*` `nosniff`/`Referrer-Policy` headers, added `<main>` landmarks and lightbox focus trapping, and upgraded `next` + `eslint-config-next` to `16.5.1`.
+- **Proof:** `pnpm lint` (0), `pnpm typecheck` (0), `pnpm test` (2 files, 5/5 passed), `pnpm build` (`Next.js 16.5.1`, 12/12 routes), `pnpm audit --prod --audit-level=moderate` (0 critical / 0 `next` advisories; 4 build-time transitive highs), and browser check on `http://localhost:3005` (`/`, `/builds/grocer`, `/artifacts` on `1280×800` & `390×844`, `1,538` live contributions).
+- **Still broken / unproven:** Production deploy on Vercel pending push; local port 3000 dev process needs restart after Next.js upgrade.
+- **Metric context:** Local Windows `Next.js 16.5.1` Turbopack production build.
+- **Engineering references:** `package.json`, `next.config.mjs`, `src/lib/github.ts`, `src/lib/github.test.ts`, `src/app/api/contributions/route.ts`, `src/app/page.tsx`, `src/app/builds/[slug]/page.tsx`, `src/app/artifacts/page.tsx`, `src/components/github-calendar.tsx`, `src/components/photo-lightbox.tsx`, `src/components/photo-grid.tsx`, `src/data/resume.ts`, `AGENTS.md`.
+
 ### [Portfolio — Codebase purge, unvalley-inspired redesign, borderless GitHub heatmap] 2026-12-09
 
 #### Work card 1: Remove dead wrappers, all stationery icons, and align typography/rows

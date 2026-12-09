@@ -1,21 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getComputedLevel } from "@/lib/github";
-
-interface ContributionDay {
-  date: string;
-  count: number;
-  level: number;
-}
-
-interface ApiResponse {
-  total: {
-    lastYear?: number;
-    [year: string]: number | undefined;
-  };
-  contributions: ContributionDay[];
-}
+import {
+  getComputedLevel,
+  sanitizeContributionsResponse,
+  type ContributionDay,
+  type ContributionsData,
+} from "@/lib/github";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -27,9 +18,13 @@ const LEVEL_COLORS = [
   "fill-emerald-500/85 dark:fill-emerald-400/85",
 ] as const;
 
-export function GitHubCalendar() {
-  const [data, setData] = useState<ApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+export function GitHubCalendar({
+  initialData = null,
+}: {
+  readonly initialData?: ContributionsData | null;
+}) {
+  const [data, setData] = useState<ContributionsData | null>(initialData);
+  const [loading, setLoading] = useState(initialData === null);
   const [hoveredDay, setHoveredDay] = useState<ContributionDay | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -40,16 +35,18 @@ export function GitHubCalendar() {
   }, [loading]);
 
   useEffect(() => {
+    if (initialData !== null) return;
     let mounted = true;
 
     fetch("/api/contributions")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch contributions");
-        return res.json() as Promise<ApiResponse>;
+        return res.json() as Promise<unknown>;
       })
       .then((json) => {
-        if (mounted && json.contributions?.length > 0) {
-          setData(json);
+        const sanitized = sanitizeContributionsResponse(json);
+        if (mounted && sanitized) {
+          setData(sanitized);
         }
       })
       .catch(() => {
@@ -62,7 +59,7 @@ export function GitHubCalendar() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [initialData]);
 
   const { weeks, monthLabels, totalCount } = useMemo(() => {
     if (!data?.contributions?.length) {

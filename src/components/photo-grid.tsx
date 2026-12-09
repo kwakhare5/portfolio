@@ -32,7 +32,7 @@ export function PhotoGrid({
             photo={photo}
             index={index}
             onClick={() => setActivePhotoIndex(index)}
-            sizes={preview ? "(max-width: 640px) 50vw, 25vw" : "(max-width: 640px) 50vw, 33vw"}
+            sizes={preview ? "(max-width: 640px) 45vw, 160px" : "(max-width: 640px) 45vw, 220px"}
           />
         ))}
       </div>

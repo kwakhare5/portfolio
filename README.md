@@ -25,7 +25,7 @@ A high-performance, modern developer portfolio and project showcase built with N
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 16.3.2 (App Router + Turbopack)
+- **Framework**: Next.js 16.5.1 (App Router + Turbopack)
 - **UI Library**: React 19.2.8
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/postcss`)
 - **Animations**: CSS keyframes & transitions
