@@ -5,15 +5,16 @@ import { ProjectRow } from "@/components/entry-row";
 import { GitHubCalendar } from "@/components/github-calendar";
 import { PhotoGrid } from "@/components/photo-grid";
 import { ModeToggle } from "@/components/mode-toggle";
+import { SiteFooter } from "@/components/site-footer";
 import { DATA, ROLE } from "@/data/resume";
 
 const BRAND_ICON = "mr-1 inline-block h-[0.875em] w-auto align-[-0.12em]";
 
 const LINK_NAV =
-  "relative inline-flex items-center font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "relative inline-flex items-center font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const LINK_PROSE =
-  "font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export default function Page() {
   const { name, avatarUrl, featuredProjects, coreStack, contact } = DATA;
@@ -60,7 +61,7 @@ export default function Page() {
 
         <div className="space-y-4 text-base leading-7 font-[450] text-body">
           <p>
-            i build AI agents and full-stack apps with{" "}
+            I build AI agents and full-stack apps with{" "}
             <span className="whitespace-nowrap">
               <Image src="/icons/python.svg" alt="" width={16} height={16} unoptimized className={BRAND_ICON} />
               Python
@@ -84,7 +85,7 @@ export default function Page() {
           </p>
 
           <p>
-            find me on{" "}
+            Find me on{" "}
             {contact.socials.map((social, idx) => (
               <Fragment key={social.name}>
                 {idx > 0 && (idx === contact.socials.length - 1 ? ", or " : ", ")}
@@ -165,9 +166,7 @@ export default function Page() {
       </section>
 
       {/* -- 6. Footer ------------------------------------------------------- */}
-      <footer className="pt-8 border-t border-border text-sm leading-6 font-[450] text-muted-foreground tabular-nums">
-        © {new Date().getFullYear()} {name}
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

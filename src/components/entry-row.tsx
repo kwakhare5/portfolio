@@ -13,7 +13,7 @@ export function ProjectRow({
       href={`/builds/${project.slug}`}
       className="group flex min-w-0 flex-col gap-0.5 py-1 text-base leading-7 font-[450] sm:flex-row sm:items-center sm:justify-between sm:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <span className="text-body group-hover:text-foreground transition-colors shrink-0">
+      <span className="text-body group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors shrink-0">
         {project.title}
       </span>
       {showSummary && (

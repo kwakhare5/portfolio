@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ModeToggle } from "@/components/mode-toggle";
 import { PhotoGrid } from "@/components/photo-grid";
+import { SiteFooter } from "@/components/site-footer";
 import { DATA, SITE_NAME } from "@/data/resume";
 
 const ARTIFACTS_TITLE = "Artifacts & Photography | Karan Wakhare";
@@ -38,7 +39,7 @@ export default function ArtifactsPage() {
       <div className="flex items-center justify-between text-sm leading-6 font-[450]">
         <Link
           href="/"
-          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-[#0a0a0a] dark:hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <span aria-hidden="true">←</span>
           <span>back to home</span>
@@ -59,6 +60,8 @@ export default function ArtifactsPage() {
       <div className="mt-6">
         <PhotoGrid photos={photos} variant="gallery" />
       </div>
+
+      <SiteFooter className="mt-10" />
     </section>
   );
 }

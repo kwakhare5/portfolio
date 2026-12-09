@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ModeToggle } from "@/components/mode-toggle";
 import { ProjectRow } from "@/components/entry-row";
+import { SiteFooter } from "@/components/site-footer";
 import { DATA, SITE_NAME } from "@/data/resume";
 
 function getProject(slug: string) {
@@ -68,7 +69,7 @@ export default async function ProjectPage({
       <div className="flex items-center justify-between text-sm leading-6 font-[450]">
         <Link
           href="/#builds"
-          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-foreground transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="relative inline-flex items-center gap-1.5 text-muted-foreground hover:text-[#0a0a0a] dark:hover:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <span aria-hidden="true">←</span>
           <span>back to builds</span>
@@ -98,7 +99,7 @@ export default async function ProjectPage({
 
         <div className="space-y-1 pt-1">
           <span className="block text-sm leading-6 font-[450] text-muted-foreground">tools</span>
-          <p className="text-sm leading-6 font-[450] text-body">{project.stack.join(", ")}</p>
+          <p className="text-base leading-7 font-[450] text-body">{project.stack.join(", ")}</p>
         </div>
       </header>
 
@@ -140,12 +141,14 @@ export default async function ProjectPage({
 
       <nav className="mt-10 border-t border-border pt-6" aria-label="Other builds">
         <p className="text-sm leading-6 font-[450] text-muted-foreground">other builds</p>
-        <div className="mt-2 flex flex-col space-y-0.5">
+        <div className="mt-2 flex flex-col space-y-1">
           {otherProjects.map((other) => (
             <ProjectRow key={other.slug} project={other} />
           ))}
         </div>
       </nav>
+
+      <SiteFooter className="mt-10" />
     </section>
   );
 }

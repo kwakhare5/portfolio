@@ -44,7 +44,7 @@ export function PhotoGrid({
           </span>
           <Link
             href="/artifacts"
-            className="relative inline-flex items-center gap-0.5 text-[var(--notion-blue-text)] underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="relative inline-flex items-center gap-0.5 font-medium text-[var(--notion-blue-text)] underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>see all {photos.length} photos</span>
           </Link>
