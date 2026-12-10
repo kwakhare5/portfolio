@@ -85,7 +85,7 @@ export default async function ProjectPage({
   const otherProjects = DATA.featuredProjects.filter((item) => item.slug !== project.slug);
 
   return (
-    <section className="flex flex-col">
+    <main className="flex flex-col">
       <div className="flex items-center justify-between text-sm sm:text-base leading-[1.6] font-[450]">
         <Link
           href="/#builds"
@@ -167,6 +167,6 @@ export default async function ProjectPage({
       </nav>
 
       <SiteFooter className="mt-10 sm:mt-14 md:mt-16" />
-    </section>
+    </main>
   );
 }

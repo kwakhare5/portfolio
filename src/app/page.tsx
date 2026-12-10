@@ -9,6 +9,9 @@ import { PhotoGrid } from "@/components/photo-grid";
 import { ModeToggle } from "@/components/mode-toggle";
 import { SiteFooter } from "@/components/site-footer";
 import { DATA, ROLE } from "@/data/resume";
+import { fetchContributions } from "@/lib/github";
+
+export const revalidate = 3600;
 
 const BRAND_ICON = "mr-1 inline-block h-[0.875em] w-auto align-[-0.12em]";
 
@@ -18,8 +21,9 @@ const LINK_NAV =
 const LINK_PROSE =
   "link-rule focus-ring font-medium text-[#0a0a0a] dark:text-foreground";
 
-export default function Page() {
+export default async function Page() {
   const { name, avatarUrl, featuredProjects, coreStack, contact } = DATA;
+  const initialContributions = await fetchContributions(3000).catch(() => null);
 
   return (
     <main className="w-full flex flex-col space-y-10 sm:space-y-14 md:space-y-16">
@@ -47,15 +51,14 @@ export default function Page() {
         <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
           <div className="flex items-center gap-3">
             <div className="relative size-10 sm:size-11 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={avatarUrl}
                 alt={name}
-                width={1768}
-                height={1768}
-                fetchPriority="high"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover"
+                fill
+                sizes="132px"
+                quality={95}
+                priority
+                className="object-cover"
               />
             </div>
 
@@ -168,7 +171,7 @@ export default function Page() {
           <span>activity</span>
         </h2>
 
-        <GitHubCalendar />
+        <GitHubCalendar initialData={initialContributions} />
       </section>
 
       {/* -- 5. Artifacts ---------------------------------------------------- */}

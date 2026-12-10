@@ -7,7 +7,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - What is out of scope: Marketing fluff, heavy external backend architectures, unnecessary pass-through wrappers.
 
 ## 2. Stack and commands
-- Stack: Next.js 16.3.2 (Turbopack + App Router), React 19.2.8, TypeScript 5.9, Tailwind CSS v4 (`@tailwindcss/postcss` 4.3.3), Vercel Web Analytics, Vitest, Vercel Hosting.
+- Stack: Next.js 16.5.1 (Turbopack + App Router), React 19.2.8, TypeScript 5.9, Tailwind CSS v4 (`@tailwindcss/postcss` 4.3.3), Vercel Web Analytics, Vitest, Vercel Hosting.
 - Install: `pnpm install`
 - Dev server: `pnpm dev`
 - Test: `pnpm test`

@@ -35,7 +35,7 @@ export default function ArtifactsPage() {
   const photos = DATA.photos;
 
   return (
-    <section className="flex flex-col">
+    <main className="flex flex-col">
       <div className="flex items-center justify-between text-sm sm:text-base leading-[1.6] font-[450]">
         <Link
           href="/"
@@ -62,6 +62,6 @@ export default function ArtifactsPage() {
       </div>
 
       <SiteFooter className="mt-10 sm:mt-14 md:mt-16" />
-    </section>
+    </main>
   );
 }

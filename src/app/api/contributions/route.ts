@@ -1,23 +1,14 @@
 import { NextResponse } from "next/server";
+import { fetchContributions } from "@/lib/github";
 
 export const revalidate = 3600;
 
 export async function GET() {
   try {
-    const res = await fetch(
-      "https://github-contributions-api.jogruber.de/v4/kwakhare5?y=last",
-      {
-        headers: { "User-Agent": "Portfolio-App/1.0" },
-        next: { revalidate: 3600 },
-        signal: AbortSignal.timeout(5000),
-      }
-    );
-
-    if (!res.ok) {
-      throw new Error(`GitHub contributions API responded with ${res.status}`);
+    const data = await fetchContributions(5000);
+    if (!data) {
+      throw new Error("GitHub contributions API returned invalid or empty payload");
     }
-
-    const data = await res.json();
 
     return NextResponse.json(data, {
       headers: {
@@ -25,7 +16,8 @@ export async function GET() {
       },
     });
   } catch (error) {
-    console.error("Error fetching contributions:", error);
+    const message = error instanceof Error ? error.message : "unknown error";
+    console.error("Error fetching contributions:", message);
     return NextResponse.json(
       { total: {}, contributions: [] },
       {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import type { PhotoItem } from "@/data/resume";
 
@@ -17,6 +17,11 @@ export function PhotoLightbox({
   onClose,
   onIndexChange,
 }: PhotoLightboxProps) {
+  const isOpen = activeIndex !== null;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const prevRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+
   const handlePrev = useCallback(() => {
     if (activeIndex === null) return;
     onIndexChange(activeIndex === 0 ? photos.length - 1 : activeIndex - 1);
@@ -28,7 +33,18 @@ export function PhotoLightbox({
   }, [activeIndex, photos.length, onIndexChange]);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus();
+
+    return () => {
+      previouslyFocused?.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -37,21 +53,36 @@ export function PhotoLightbox({
         handlePrev();
       } else if (e.key === "ArrowRight") {
         handleNext();
+      } else if (e.key === "Tab") {
+        const focusables = [closeRef.current, prevRef.current, nextRef.current].filter(
+          (el): el is HTMLButtonElement => el !== null
+        );
+        if (focusables.length === 0) return;
+
+        const currentIndex = focusables.indexOf(document.activeElement as HTMLButtonElement);
+        e.preventDefault();
+        if (e.shiftKey) {
+          const prevIndex = currentIndex <= 0 ? focusables.length - 1 : currentIndex - 1;
+          focusables[prevIndex].focus();
+        } else {
+          const nextIndex = currentIndex === -1 || currentIndex >= focusables.length - 1 ? 0 : currentIndex + 1;
+          focusables[nextIndex].focus();
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex, onClose, handlePrev, handleNext]);
+  }, [isOpen, onClose, handlePrev, handleNext]);
 
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (!isOpen) return;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = originalOverflow;
     };
-  }, [activeIndex]);
+  }, [isOpen]);
 
   if (activeIndex === null) return null;
 
@@ -72,6 +103,7 @@ export function PhotoLightbox({
         </span>
 
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           className="size-9 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
@@ -87,6 +119,7 @@ export function PhotoLightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={prevRef}
           type="button"
           onClick={handlePrev}
           className="sm:absolute sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
@@ -96,6 +129,7 @@ export function PhotoLightbox({
         </button>
 
         <button
+          ref={nextRef}
           type="button"
           onClick={handleNext}
           className="sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
