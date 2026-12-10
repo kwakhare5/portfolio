@@ -253,7 +253,7 @@ function renderHomePage() {
 
       <!-- 2. Builds -->
       <section id="builds" class="section-block">
-        <h2 class="section-heading section-heading--blue">
+        <h2 class="section-heading section-heading--terracotta">
           <span class="heading-hash" aria-hidden="true">#</span>
           <span>builds<sup class="heading-sup">${DATA.featuredProjects.length}</sup></span>
         </h2>
@@ -292,7 +292,7 @@ function renderHomePage() {
 
       <!-- 5. Artifacts -->
       <section id="artifacts" class="section-block">
-        <h2 class="section-heading section-heading--blue">
+        <h2 class="section-heading section-heading--purple">
           <span class="heading-hash" aria-hidden="true">#</span>
           <span>artifacts<sup class="heading-sup">${DATA.photos.length}</sup></span>
         </h2>
@@ -394,7 +394,7 @@ function renderBuildPage(project) {
 
       <div class="stack-main section-gap-top">
         <section class="section-block">
-          <h2 class="section-heading section-heading--blue">
+          <h2 class="section-heading section-heading--terracotta">
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>why</span>
           </h2>
