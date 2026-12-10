@@ -1,10 +1,3 @@
-export interface ProjectSpecs {
-  readonly problem: string;
-  readonly architecture: string;
-  readonly highlights: readonly string[];
-  readonly status: string;
-}
-
 export interface ProjectSpec {
   readonly title: string;
   readonly slug: string;
@@ -13,7 +6,8 @@ export interface ProjectSpec {
   readonly liveUrl?: string;
   readonly githubUrl?: string;
   readonly stack: readonly string[];
-  readonly specs: ProjectSpecs;
+  readonly why: string;
+  readonly how: readonly string[];
 }
 
 export interface StackCategory {
@@ -60,83 +54,56 @@ export const DATA: ResumeData = {
       title: "Beam",
       slug: "beam",
       summary: "Offline Windows 11 taskbar pill",
-      oneLiner: "A small pill above your Windows 11 taskbar for music, files, timers, and your calendar. It works offline, with no account.",
+      oneLiner: "A small pill above the Windows 11 taskbar for music, quick file drops, timers, and my calendar.",
       liveUrl: "https://beamm.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/beam",
       stack: ["TypeScript", "Electron", "Vite", ".NET", "Windows SMTC"],
-      specs: {
-        problem: "Windows 11 keeps media controls, timers, and quick file drops in different places. Reaching them breaks what you are doing.",
-        architecture: "A small app sits above the taskbar and shows what is playing in Windows. It remembers where you put it, and a hotkey opens it. It never connects to the internet.",
-        highlights: [
-          "Play, pause, skip, and switch players without leaving your work.",
-          "Drag files out to Explorer, or copy them all with one click.",
-          "Press Alt+Space to open the panel. The pill hides itself in fullscreen.",
-          "A timer chimes and sends a Windows notification while the pill is hidden.",
-          "30 checks on the real app, about 90 MB of memory, and no network calls.",
-        ],
-        status: "v0.1.1 is out with a one-click installer. The browser demo runs the real app.",
-      },
+      why: "I got tired of switching apps just to pause music, start a timer, or grab a file I had just saved, so I built a tiny pill that stays above the taskbar and opens with Alt+Space.",
+      how: [
+        "It hooks into Windows SMTC for media playback, lets you drag files straight into Explorer, hides itself in fullscreen, and stays completely offline at around 90 MB of memory.",
+        "v0.1.1 is out with a Windows installer, and the live link runs an interactive demo in the browser.",
+      ],
     },
     {
       title: "Grocer",
       slug: "grocer",
       summary: "WhatsApp grocery agent for Instamart",
-      oneLiner: "Send Grocer your grocery list on WhatsApp. It checks live Instamart stock, suggests swaps for anything missing, and waits for your tap before ordering.",
+      oneLiner: "Text Grocer your grocery list on WhatsApp and it builds your Instamart cart after checking live stock.",
       liveUrl: "https://grocerr.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Grocer",
       stack: ["Python", "FastAPI", "Swiggy Instamart MCP", "WhatsApp API", "Next.js"],
-      specs: {
-        problem: "Grocery apps make you start over when one item is out of stock or a pack size changes. Fixing one item should not mean rebuilding the cart.",
-        architecture: "WhatsApp passes your message to a Python server. The server checks stock, prices, and checkout with live Instamart data. The AI only reads the message. Nothing is ordered until you tap the WhatsApp button.",
-        highlights: [
-          "Checks live stock and prices before it asks you to confirm.",
-          "Suggests a real replacement when an item is out of stock.",
-          "One WhatsApp tap approves the order. Nothing is ordered without it.",
-          "Caps the cart at ₹1,000, and applies a coupon only if the total drops.",
-          "Deletes addresses and basket data after 24 hours.",
-        ],
-        status: "293 tests pass. Checkout is built, but I have not placed a real order yet.",
-      },
+      why: "When one item goes out of stock or a pack size changes, grocery apps often force you to rebuild the cart. Grocer takes a plain WhatsApp list, checks live inventory, and suggests real swaps before checkout.",
+      how: [
+        "The AI only parses the message. A Python server checks live stock, prices, and coupons through Swiggy Instamart MCP, caps orders at ₹1,000, deletes cart and address data after 24 hours, and waits for your tap in WhatsApp before ordering.",
+        "Checkout is wired up and tested across 293 checks, though no real order has been placed with it yet.",
+      ],
     },
     {
       title: "Git for Prompts",
       slug: "git-for-prompts",
       summary: "Version control and evals for AI prompts",
-      oneLiner: "Save every version of an AI prompt, compare changes, and test old versions offline from your terminal.",
+      oneLiner: "Save every prompt edit, diff what changed, and run evals offline from your terminal.",
       liveUrl: "https://gitforprompts.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Git-for-Prompts",
       stack: ["Next.js", "TypeScript", "Drizzle", "Monaco Editor", "PostgreSQL", "Tailwind CSS"],
-      specs: {
-        problem: "Prompts live in loose text files. Old versions get lost, small edits can break the output, and the cost creeps up without anyone noticing.",
-        architecture: "The command-line tool uses a local database, so it works offline. A web studio syncs your versions to Postgres when you want to share them.",
-        highlights: [
-          "Each version keeps its template, variables, model settings, tools, and expected output.",
-          "Compare two versions side by side and see exactly what changed.",
-          "Run a batch of test prompts across Groq, OpenAI, Anthropic, and Ollama.",
-          "API keys are stored as one-way hashes, webhooks are signed, and Claude Desktop and Cursor can connect through MCP.",
-        ],
-        status: "v1.0.0, MIT licensed. The tests run against a real Postgres database.",
-      },
+      why: "Prompts usually end up in loose text files where a small edit quietly breaks the output or raises token cost. Git for Prompts brings version commits and side-by-side diffs to prompt templates, model settings, and expected outputs.",
+      how: [
+        "The CLI runs offline against a local database, executes batch evals across Groq, OpenAI, Anthropic, and Ollama, and connects to Claude Desktop or Cursor over MCP. To share versions, the web studio syncs to Postgres with hashed API keys and signed webhooks.",
+        "v1.0.0 is released under MIT, with tests running against a real Postgres database.",
+      ],
     },
     {
       title: "Outpost",
       slug: "outpost",
       summary: "Restock planner for quick-commerce",
-      oneLiner: "A planning tool for stores that deliver groceries in minutes. It spots likely stockouts and suggests stock moves or reorders. A person approves each one.",
+      oneLiner: "A restock and transfer planner for fast-delivery grocery stores that spots likely stockouts early.",
       githubUrl: "https://github.com/kwakhare5/Outpost",
       stack: ["Python", "FastAPI", "LangGraph", "Next.js", "TypeScript", "SQLite"],
-      specs: {
-        problem: "These stores lose money when popular items run out or stock expires. Sales logs hide it because a sold-out item records zero sales.",
-        architecture: "A Python server reads stock and sales and plans the next few days. It uses sample data from three Mumbai stores, so the same data always gives the same plan. Anything risky waits for a person to approve it.",
-        highlights: [
-          "Counts lost sales, not just fulfilled ones, so demand is not hidden.",
-          "Moves stock only after the crates are counted at the dock.",
-          "Checks that the sending store still has enough stock before a transfer.",
-          "Rejects an approval if the stock changed after the plan was made.",
-          "109 tests pass. Forecasts are checked against three days of held-back data.",
-        ],
-        status: "The live console uses sample data, not a real store network.",
-      },
+      why: "When a popular item sells out in quick commerce, raw sales logs record zero sales and hide the real demand. Outpost tracks lost demand too, so likely stockouts and expiring stock show up before stores lose money.",
+      how: [
+        "The planner replays deterministic data across three Mumbai stores, checks crate counts at the dock and source-store stock before suggesting a transfer, and blocks stale approvals if inventory changed after the plan was made.",
+        "Forecasts are checked against three days of held-back data across 109 tests; the console runs on sample store data rather than a live store network.",
+      ],
     },
   ],
 

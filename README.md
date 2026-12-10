@@ -15,7 +15,7 @@ A high-performance, modern developer portfolio and project showcase built with N
 - **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen hover preview cards linking to each case study.
 - **About & Socials**: AI engineer and full stack developer, inline Python, TypeScript, and Swiggy brand marks, click-to-copy email, plus GitHub, X, and LinkedIn links.
 - **Top Bar**: Anchor nav, live Pune 24-hour clock, and system-aware sun/moon theme toggle.
-- **Project Case Studies**: Indexable pages for each build with the problem, architecture, and engineering highlights.
+- **Project Pages**: Short build notes (`# why` and `# how`) with live and GitHub links, stack, and navigation between builds.
 - **Artifacts Gallery**: Interactive photo gallery with keyboard navigation and fullscreen lightbox.
 - **Stack & Tooling**: 4-row dotted-leader stack (`Languages`, `Frameworks`, `AI`, `Data`), rendered from `src/data/resume.ts`.
 - **SEO & Discoverability**: Dynamic XML sitemap (`/sitemap.xml`), `robots.txt`, and one share image (`me-og.png`).

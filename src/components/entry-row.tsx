@@ -12,13 +12,15 @@ export function ProjectRow({ project }: { readonly project: ProjectSpec }) {
           <span>{project.title}</span>
           <svg
             aria-hidden="true"
+            width={12}
+            height={12}
             viewBox="0 0 12 12"
             fill="none"
             stroke="currentColor"
             strokeWidth={1.5}
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-[0.78em] shrink-0 text-muted-foreground opacity-0 -translate-x-0.5 translate-y-0.5 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:none)]:opacity-60 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0"
+            className="w-3 h-3 shrink-0 text-muted-foreground opacity-0 -translate-x-0.5 translate-y-0.5 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:none)]:opacity-60 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0"
           >
             <path d="M3.5 8.5 8.5 3.5" />
             <path d="M4.5 3.5h4v4" />
@@ -35,10 +37,11 @@ export function ProjectRow({ project }: { readonly project: ProjectSpec }) {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute top-1/2 left-[calc(100%+24px)] 2xl:left-[calc(100%+32px)] z-20 w-56 2xl:w-64 -translate-y-1/2 rounded-md border border-border bg-background/95 p-3.5 opacity-0 scale-[0.98] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100"
+        className="pointer-events-none hidden xl:block absolute top-1/2 right-[calc(100%+24px)] 2xl:right-[calc(100%+32px)] z-20 w-64 2xl:w-72 -translate-y-1/2 -translate-x-2 scale-[0.98] rounded-md border border-rule/60 bg-background p-4 opacity-0 shadow-[0_6px_20px_rgba(38,36,31,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:scale-100 group-focus-within:opacity-100"
       >
-        <p className="text-xs leading-5 text-body">{project.oneLiner}</p>
-        <p className="mt-2 font-mono text-xs leading-4 text-muted-foreground">
+        <p className="text-sm leading-snug font-medium text-foreground">{project.title}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-body">{project.oneLiner}</p>
+        <p className="mt-2.5 font-mono text-xs leading-4 text-muted-foreground">
           {project.stack.slice(0, 3).join(" · ")}
         </p>
       </div>
