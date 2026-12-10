@@ -10,12 +10,19 @@ export function ProjectRow({ project }: { readonly project: ProjectSpec }) {
       >
         <span className="inline-flex items-center gap-1 text-body group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shrink-0">
           <span>{project.title}</span>
-          <span
+          <svg
             aria-hidden="true"
-            className="text-[0.85em] text-muted-foreground opacity-0 -translate-x-0.5 translate-y-0.5 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:none)]:opacity-60 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-[0.78em] shrink-0 text-muted-foreground opacity-0 -translate-x-0.5 translate-y-0.5 transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:none)]:opacity-60 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:translate-y-0 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0"
           >
-            ↗
-          </span>
+            <path d="M3.5 8.5 8.5 3.5" />
+            <path d="M4.5 3.5h4v4" />
+          </svg>
         </span>
         <span
           aria-hidden="true"
