@@ -22,9 +22,9 @@ export default function Page() {
   const { name, avatarUrl, featuredProjects, coreStack, contact } = DATA;
 
   return (
-    <main className="w-full flex flex-col space-y-9 sm:space-y-16">
+    <main className="w-full flex flex-col space-y-10 sm:space-y-14 md:space-y-16">
       {/* -- 1. Header & Identity -------------------------------------------- */}
-      <section className="flex flex-col gap-6 sm:gap-10">
+      <section className="flex flex-col gap-9 sm:gap-12 md:gap-14">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm sm:text-base leading-[1.6] font-[450]">
           <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a href="#builds" className={LINK_NAV}>
@@ -44,7 +44,7 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
           <div className="flex items-center gap-3">
             <div className="relative size-10 sm:size-11 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -65,7 +65,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="space-y-4 text-sm sm:text-base leading-[1.6] font-[450] text-body">
+          <div className="space-y-3 sm:space-y-4 text-sm sm:text-base leading-[1.6] font-[450] text-body">
             <p>
               I build AI agents and full-stack apps with{" "}
               <span className="whitespace-nowrap">

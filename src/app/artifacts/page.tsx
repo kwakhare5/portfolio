@@ -47,7 +47,7 @@ export default function ArtifactsPage() {
         <ModeToggle />
       </div>
 
-      <header className="mt-6 sm:mt-10 flex flex-col gap-3">
+      <header className="mt-9 sm:mt-12 md:mt-14 flex flex-col gap-3">
         <div className="flex items-center gap-3 flex-wrap">
           <h1 className="text-lg sm:text-[22px] leading-7 font-medium tracking-tight text-foreground">artifacts</h1>
           <span className="text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground">
@@ -57,11 +57,11 @@ export default function ArtifactsPage() {
         <p className="text-sm sm:text-base leading-[1.6] font-[450] text-body">{ARTIFACTS_DESCRIPTION}</p>
       </header>
 
-      <div className="mt-9 sm:mt-16">
+      <div className="mt-10 sm:mt-14 md:mt-16">
         <PhotoGrid photos={photos} variant="gallery" />
       </div>
 
-      <SiteFooter className="mt-9 sm:mt-16" />
+      <SiteFooter className="mt-10 sm:mt-14 md:mt-16" />
     </section>
   );
 }

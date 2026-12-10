@@ -77,7 +77,7 @@ export default async function ProjectPage({
         <ModeToggle />
       </div>
 
-      <header className="mt-6 sm:mt-10 flex flex-col gap-3">
+      <header className="mt-9 sm:mt-12 md:mt-14 flex flex-col gap-3">
         <h1 className="text-lg sm:text-[22px] leading-7 font-medium tracking-tight text-foreground">
           {project.title}
         </h1>
@@ -103,7 +103,7 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      <div className="mt-9 sm:mt-16 space-y-9 sm:space-y-16">
+      <div className="mt-10 sm:mt-14 md:mt-16 space-y-10 sm:space-y-14 md:space-y-16">
         <section className="space-y-3">
           <h2 className="flex items-baseline gap-2 text-sm sm:text-base leading-[1.6] font-medium text-[var(--notion-red-text)]">
             <span className="font-mono select-none" aria-hidden="true">#</span>
@@ -139,7 +139,7 @@ export default async function ProjectPage({
         </section>
       </div>
 
-      <nav className="mt-9 sm:mt-16 border-t border-border pt-6 sm:pt-8" aria-label="Other builds">
+      <nav className="mt-10 sm:mt-14 md:mt-16 border-t border-border pt-6 sm:pt-8" aria-label="Other builds">
         <p className="text-sm sm:text-base leading-[1.6] font-medium text-muted-foreground">other builds</p>
         <div className="rows-spotlight mt-3 flex flex-col">
           {otherProjects.map((other) => (
@@ -148,7 +148,7 @@ export default async function ProjectPage({
         </div>
       </nav>
 
-      <SiteFooter className="mt-9 sm:mt-16" />
+      <SiteFooter className="mt-10 sm:mt-14 md:mt-16" />
     </section>
   );
 }
