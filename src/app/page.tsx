@@ -22,10 +22,10 @@ export default function Page() {
   const { name, avatarUrl, featuredProjects, coreStack, contact } = DATA;
 
   return (
-    <main className="w-full flex flex-col space-y-12 sm:space-y-16">
+    <main className="w-full flex flex-col space-y-9 sm:space-y-16">
       {/* -- 1. Header & Identity -------------------------------------------- */}
-      <section className="flex flex-col gap-8 sm:gap-10">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-base leading-[1.6] font-[450]">
+      <section className="flex flex-col gap-6 sm:gap-10">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm sm:text-base leading-[1.6] font-[450]">
           <nav className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a href="#builds" className={LINK_NAV}>
               builds
@@ -44,9 +44,9 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 sm:gap-6">
+        <div className="flex flex-col gap-4 sm:gap-6">
           <div className="flex items-center gap-3">
-            <div className="relative size-11 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
+            <div className="relative size-10 sm:size-11 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={avatarUrl}
@@ -60,12 +60,12 @@ export default function Page() {
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-base leading-[1.6] font-medium text-foreground">{name}</h1>
-              <p className="text-base leading-[1.6] font-[450] text-muted-foreground">{ROLE}</p>
+              <h1 className="text-sm sm:text-base leading-[1.6] font-medium text-foreground">{name}</h1>
+              <p className="text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground">{ROLE}</p>
             </div>
           </div>
 
-          <div className="space-y-4 text-base leading-[1.6] font-[450] text-body">
+          <div className="space-y-4 text-sm sm:text-base leading-[1.6] font-[450] text-body">
             <p>
               I build AI agents and full-stack apps with{" "}
               <span className="whitespace-nowrap">
@@ -118,7 +118,7 @@ export default function Page() {
 
       {/* -- 2. Builds ------------------------------------------------------- */}
       <section id="builds" className="space-y-3">
-        <h2 className="flex items-baseline gap-2 text-base leading-[1.6] font-medium text-[var(--notion-blue-text)]">
+        <h2 className="flex items-baseline gap-2 text-sm sm:text-base leading-[1.6] font-medium text-[var(--notion-blue-text)]">
           <span className="font-mono select-none" aria-hidden="true">#</span>
           <span>
             builds
@@ -128,7 +128,7 @@ export default function Page() {
           </span>
         </h2>
 
-        <div className="flex flex-col">
+        <div className="rows-spotlight flex flex-col">
           {featuredProjects.map((project) => (
             <ProjectRow key={project.slug} project={project} />
           ))}
@@ -137,7 +137,7 @@ export default function Page() {
 
       {/* -- 3. Stack -------------------------------------------------------- */}
       <section id="stack" className="space-y-3">
-        <h2 className="flex items-baseline gap-2 text-base leading-[1.6] font-medium text-[var(--notion-amber-text)]">
+        <h2 className="flex items-baseline gap-2 text-sm sm:text-base leading-[1.6] font-medium text-[var(--notion-amber-text)]">
           <span className="font-mono select-none" aria-hidden="true">#</span>
           <span>stack</span>
         </h2>
@@ -146,7 +146,7 @@ export default function Page() {
           {coreStack.map((group) => (
             <div
               key={group.category}
-              className="flex min-w-0 flex-col gap-1 py-2.5 text-base leading-[1.6] font-[450] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-1.5"
+              className="flex min-w-0 flex-col gap-0.5 py-1.5 text-sm sm:text-base leading-[1.6] font-[450] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
               <span className="text-body shrink-0">{group.category}</span>
               <span
@@ -163,7 +163,7 @@ export default function Page() {
 
       {/* -- 4. Activity ----------------------------------------------------- */}
       <section id="activity" className="space-y-3">
-        <h2 className="flex items-baseline gap-2 text-base leading-[1.6] font-medium text-[var(--notion-green-text)]">
+        <h2 className="flex items-baseline gap-2 text-sm sm:text-base leading-[1.6] font-medium text-[var(--notion-green-text)]">
           <span className="font-mono select-none" aria-hidden="true">#</span>
           <span>activity</span>
         </h2>
@@ -173,7 +173,7 @@ export default function Page() {
 
       {/* -- 5. Artifacts ---------------------------------------------------- */}
       <section id="artifacts" className="space-y-3">
-        <h2 className="flex items-baseline gap-2 text-base leading-[1.6] font-medium text-[var(--notion-blue-text)]">
+        <h2 className="flex items-baseline gap-2 text-sm sm:text-base leading-[1.6] font-medium text-[var(--notion-blue-text)]">
           <span className="font-mono select-none" aria-hidden="true">#</span>
           <span>
             artifacts

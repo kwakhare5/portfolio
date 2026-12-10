@@ -136,7 +136,7 @@ export function GitHubCalendar() {
 
   return (
     <div className="w-full flex flex-col gap-3">
-      <div className="text-base leading-[1.6] font-[450] text-muted-foreground flex items-center justify-between gap-x-4 gap-y-1 flex-wrap">
+      <div className="text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground flex items-center justify-between gap-x-4 gap-y-1 flex-wrap">
         <span>
           {loading ? (
             <span className="animate-pulse">loading GitHub activity...</span>
@@ -158,7 +158,7 @@ export function GitHubCalendar() {
       </div>
 
       {loading ? (
-        <div className="min-h-[120px] w-full flex items-center justify-center text-base leading-[1.6] text-muted-foreground animate-pulse">
+        <div className="min-h-[120px] w-full flex items-center justify-center text-sm sm:text-base leading-[1.6] text-muted-foreground animate-pulse">
           fetching GitHub activity...
         </div>
       ) : weeks.length > 0 ? (
@@ -239,7 +239,7 @@ export function GitHubCalendar() {
           </div>
         </div>
       ) : (
-        <div className="h-[100px] w-full flex items-center justify-center text-base leading-[1.6] text-muted-foreground">
+        <div className="h-[100px] w-full flex items-center justify-center text-sm sm:text-base leading-[1.6] text-muted-foreground">
           GitHub activity is unavailable right now.
         </div>
       )}

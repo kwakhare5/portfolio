@@ -62,7 +62,7 @@ export default function RootLayout({
         className={`min-h-screen bg-background font-sans antialiased relative selection:bg-foreground selection:text-background ${geist.variable} ${geistMono.variable}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="max-w-[720px] mx-auto px-5 sm:px-6 pt-6 sm:pt-10 md:pt-12 pb-16 sm:pb-20 md:pb-24 w-full">
+          <div className="max-w-[720px] mx-auto px-5 sm:px-6 pt-6 sm:pt-10 md:pt-12 pb-12 sm:pb-20 md:pb-24 w-full">
             {children}
           </div>
         </ThemeProvider>

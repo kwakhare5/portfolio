@@ -38,7 +38,7 @@ export function LocalClock({ className = "" }: { readonly className?: string }) 
 
   return (
     <span
-      className={`inline-flex items-baseline gap-1.5 text-base leading-[1.6] font-[450] text-muted-foreground tabular-nums ${className}`.trim()}
+      className={`inline-flex items-baseline gap-1.5 text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground tabular-nums ${className}`.trim()}
     >
       <span>Pune</span>
       {time && <span aria-label={`Local time in Pune: ${time}`}>{time}</span>}

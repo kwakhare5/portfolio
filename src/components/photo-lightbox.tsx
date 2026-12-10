@@ -123,7 +123,7 @@ export function PhotoLightbox({
           />
         </div>
         {currentPhoto.caption && (
-          <p className="text-center text-base leading-[1.6] font-[450] text-muted-foreground">
+          <p className="text-center text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground">
             {currentPhoto.caption}
           </p>
         )}

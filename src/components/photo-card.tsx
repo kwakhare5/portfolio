@@ -26,7 +26,7 @@ export function PhotoCard({ photo, index, onClick, sizes }: PhotoCardProps) {
             className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
           />
         </div>
-        <p className="min-w-0 text-base leading-[1.6] font-[450] text-muted-foreground group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] line-clamp-2">
+        <p className="min-w-0 text-sm sm:text-base leading-[1.6] font-[450] text-muted-foreground group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] line-clamp-2">
           <span className="link-rule group-hover:decoration-current">
             {photo.caption}
           </span>

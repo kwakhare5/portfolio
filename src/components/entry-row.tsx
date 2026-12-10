@@ -6,7 +6,7 @@ export function ProjectRow({ project }: { readonly project: ProjectSpec }) {
     <div className="group relative transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
       <Link
         href={`/builds/${project.slug}`}
-        className="focus-ring flex min-w-0 flex-col gap-1 py-2.5 text-base leading-[1.6] font-[450] transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-1.5"
+        className="focus-ring flex min-w-0 flex-col gap-0.5 py-1.5 text-sm sm:text-base leading-[1.6] font-[450] transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
       >
         <span className="inline-flex items-center gap-1.5 text-body group-hover:text-[#0a0a0a] dark:group-hover:text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shrink-0">
           <span>{project.title}</span>

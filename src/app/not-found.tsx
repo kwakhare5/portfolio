@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-4 select-none">
-      <div className="flex flex-col items-center max-w-md gap-3 text-base leading-[1.6]">
-        <h1 className="text-[22px] leading-7 font-medium tracking-tight text-foreground">404</h1>
+      <div className="flex flex-col items-center max-w-md gap-3 text-sm sm:text-base leading-[1.6]">
+        <h1 className="text-lg sm:text-[22px] leading-7 font-medium tracking-tight text-foreground">404</h1>
 
         <h2 className="font-medium text-foreground">Page not found</h2>
 
