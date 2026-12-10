@@ -73,7 +73,7 @@
   --notion-blue-text: #85bbf0;
   --notion-amber-text: #e8c679;
 
-  --hm-0: rgb(38 38 38 / 0.5);
+  --hm-0: rgb(38 38 38 / 0.85);
   --hm-1: rgb(52 211 153 / 0.2);
   --hm-2: rgb(52 211 153 / 0.4);
   --hm-3: rgb(52 211 153 / 0.65);
@@ -187,25 +187,25 @@ section[id] {
   width: 100%;
   max-width: 720px;
   margin-inline: auto;
-  padding: 36px 20px 48px;
+  padding: 56px 16px 40px;
 }
 
 @media (min-width: 640px) {
   .page-shell {
-    padding: 48px 24px 64px;
+    padding: 72px 24px 48px;
   }
 }
 
 @media (min-width: 768px) {
   .page-shell {
-    padding: 64px 24px 96px;
+    padding: 88px 24px 48px;
   }
 }
 
 .stack-main {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
 }
 
 .stack-sub {
@@ -214,17 +214,17 @@ section[id] {
 }
 
 .section-gap-top {
-  margin-top: 40px;
+  margin-top: 48px;
 }
 
 .header-gap-top {
-  margin-top: 36px;
+  margin-top: 44px;
 }
 
 .hero-group {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 44px;
 }
 
 @media (min-width: 640px) {
@@ -234,12 +234,11 @@ section[id] {
   .section-gap-top {
     margin-top: 56px;
   }
-  .header-gap-top,
   .hero-group {
-    gap: 48px;
+    gap: 52px;
   }
   .header-gap-top {
-    margin-top: 48px;
+    margin-top: 52px;
   }
 }
 
@@ -251,10 +250,10 @@ section[id] {
     margin-top: 64px;
   }
   .hero-group {
-    gap: 56px;
+    gap: 64px;
   }
   .header-gap-top {
-    margin-top: 56px;
+    margin-top: 64px;
   }
 }
 
@@ -413,18 +412,18 @@ section[id] {
 .identity-block {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 @media (min-width: 640px) {
   .identity-block {
-    gap: 20px;
+    gap: 28px;
   }
 }
 
 @media (min-width: 768px) {
   .identity-block {
-    gap: 24px;
+    gap: 32px;
   }
 }
 
@@ -436,8 +435,8 @@ section[id] {
 
 .avatar-wrap {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 9999px;
@@ -447,8 +446,8 @@ section[id] {
 
 @media (min-width: 640px) {
   .avatar-wrap {
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
   }
 }
 
@@ -476,7 +475,7 @@ section[id] {
 .prose-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 @media (min-width: 640px) {
@@ -538,7 +537,7 @@ section[id] {
 .section-block {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .section-heading {
@@ -573,13 +572,13 @@ section[id] {
   line-height: 1;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
+  color: var(--muted-foreground);
 }
 
 .subpage-header {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .subpage-title-row {
@@ -623,6 +622,8 @@ section[id] {
 .rows-list {
   display: flex;
   flex-direction: column;
+  gap: 4px;
+  margin-block: -4px;
 }
 
 .row-item {
@@ -639,7 +640,7 @@ section[id] {
   min-width: 0;
   flex-direction: column;
   gap: 2px;
-  padding-block: 6px;
+  padding-block: 4px;
 }
 
 .row-link {
@@ -820,13 +821,15 @@ section[id] {
   transition: color 150ms var(--ease-out-quint), transform 150ms var(--ease-out-quint);
 }
 
-.action-link:hover .action-arrow {
-  color: var(--foreground);
-  transform: translate(2px, -2px);
-}
+@media (hover: hover) {
+  .action-link:hover .action-arrow {
+    color: var(--foreground);
+    transform: translate(2px, -2px);
+  }
 
-.action-link:hover .link-rule {
-  text-decoration-color: currentColor;
+  .action-link:hover .link-rule {
+    text-decoration-color: currentColor;
+  }
 }
 
 .build-stack-line {
@@ -851,7 +854,7 @@ section[id] {
 }
 
 .other-builds-list {
-  margin-top: 12px;
+  margin-top: 4px;
 }
 
 /* -- 11. GitHub Activity Calendar -------------------------------------------- */
@@ -867,18 +870,36 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 16px;
+  gap: 4px 8px;
   color: var(--muted-foreground);
 }
 
+@media (min-width: 640px) {
+  .heatmap-header {
+    gap: 4px 16px;
+  }
+}
+
 .heatmap-loading {
-  min-height: 120px;
+  min-height: 136px;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--muted-foreground);
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (min-width: 640px) {
+  .heatmap-loading {
+    min-height: 120px;
+  }
+}
+
+@media (min-width: 768px) {
+  .heatmap-loading {
+    min-height: 132px;
+  }
 }
 
 .heatmap-empty {
@@ -1056,10 +1077,6 @@ section[id] {
   transition: transform 200ms ease-out;
 }
 
-.photo-btn:hover {
-  transform: translateY(-2px);
-}
-
 .photo-btn:active {
   transform: scale(0.98);
 }
@@ -1078,27 +1095,32 @@ section[id] {
   transition: transform 200ms ease-out;
 }
 
-.photo-btn:hover .photo-img {
-  transform: scale(1.03);
-}
-
 .photo-caption {
   margin-top: 12px;
   min-width: 0;
   color: var(--muted-foreground);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 150ms var(--ease-out-quint);
 }
 
-.photo-btn:hover .photo-caption {
-  color: var(--ink-hover);
-}
+@media (hover: hover) {
+  .photo-btn:hover {
+    transform: translateY(-2px);
+  }
 
-.photo-btn:hover .photo-caption .link-rule {
-  text-decoration-color: currentColor;
+  .photo-btn:hover .photo-img {
+    transform: scale(1.03);
+  }
+
+  .photo-btn:hover .photo-caption {
+    color: var(--ink-hover);
+  }
+
+  .photo-btn:hover .photo-caption .link-rule {
+    text-decoration-color: currentColor;
+  }
 }
 
 .photo-more-row {
