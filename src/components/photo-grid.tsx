@@ -20,10 +20,10 @@ export function PhotoGrid({
   const gridPhotos = preview ? photos.slice(0, PREVIEW_COUNT) : photos;
 
   return (
-    <div className={`w-full flex flex-col ${preview ? "gap-3" : "gap-6"}`}>
+    <div className="w-full flex flex-col gap-4">
       <div
         className={`grid grid-cols-2 w-full ${
-          preview ? "sm:grid-cols-4 gap-3 sm:gap-3.5" : "sm:grid-cols-3 gap-3.5 sm:gap-4"
+          preview ? "sm:grid-cols-4 gap-x-3.5 gap-y-5 sm:gap-4" : "sm:grid-cols-3 gap-x-3.5 gap-y-5 sm:gap-5"
         }`}
       >
         {gridPhotos.map((photo, index) => (
@@ -38,13 +38,13 @@ export function PhotoGrid({
       </div>
 
       {preview && (
-        <div className="text-sm leading-6 font-[450] text-muted-foreground flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div className="text-base leading-[1.6] font-[450] text-muted-foreground flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <span>
             showing {PREVIEW_COUNT} of {photos.length} photos
           </span>
           <Link
             href="/artifacts"
-            className="relative inline-flex items-center gap-0.5 font-medium text-[var(--notion-blue-text)] underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors after:absolute after:-inset-2 after:content-[''] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="link-rule focus-ring relative inline-flex items-center gap-0.5 font-medium text-[var(--notion-blue-text)] after:absolute after:-inset-2 after:content-[''] touch-manipulation"
           >
             <span>see all {photos.length} photos</span>
           </Link>

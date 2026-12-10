@@ -8,17 +8,18 @@ A high-performance, modern developer portfolio and project showcase built with N
 
 - **GitHub Activity Heatmap**: Flat, borderless SVG contribution heatmap rendering rolling 365-day activity from GitHub via `/api/contributions`.
 - **Showcase of AI & Engineering Builds (2026)**:
-  - **Beam**: Windows 11 capsule for live music controls, a file shelf, a countdown, and a calendar, working offline.
+  - **Beam**: Offline Windows 11 taskbar pill for music, files, timers, and your calendar.
   - **Grocer**: WhatsApp grocery assistant verifying orders against live Swiggy Instamart inventory via MCP and suggesting swaps for out-of-stock items.
-  - **Git for Prompts**: Git-style version control for AI prompts with commit histories, token diffing, and multi-model evals.
-  - **Outpost**: Quick-commerce inventory replenishment decision engine forecasting stockouts and routing inter-store transfers with human-in-the-loop approval.
-- **Builds List**: Sideways dotted-leader rows on desktop linking to each case study.
-- **About & Socials**: AI engineer and full stack developer, inline TypeScript, Python, and Swiggy brand marks, plus GitHub, X, LinkedIn, and email links.
+  - **Git for Prompts**: Version control and offline evals for AI prompts with diffs and multi-model test runs.
+  - **Outpost**: Restock planner for quick-commerce stores with human-in-the-loop approval.
+- **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen hover preview cards linking to each case study.
+- **About & Socials**: AI engineer and full stack developer, inline Python, TypeScript, and Swiggy brand marks, click-to-copy email, plus GitHub, X, and LinkedIn links.
+- **Top Bar**: Anchor nav, live Pune 24-hour clock, and system-aware sun/moon theme toggle.
 - **Project Case Studies**: Indexable pages for each build with the problem, architecture, and engineering highlights.
 - **Artifacts Gallery**: Interactive photo gallery with keyboard navigation and fullscreen lightbox.
 - **Stack & Tooling**: 4-row dotted-leader stack (`Languages`, `Frameworks`, `AI`, `Data`), rendered from `src/data/resume.ts`.
 - **SEO & Discoverability**: Dynamic XML sitemap (`/sitemap.xml`), `robots.txt`, and one share image (`me-og.png`).
-- **Theme Switching**: System-aware dark/light mode with manual override.
+- **Theme Switching**: System-aware dark/light mode via a sun/moon icon toggle.
 
 ---
 

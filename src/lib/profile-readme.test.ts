@@ -66,10 +66,10 @@ describe("renderProfileReadme", () => {
     expect(output).toContain('<a href="mailto:ada@example.com"><img src="./gmail.svg"');
     expect(output).not.toContain('href="https://github.com/ada"');
     expect(output).toContain(
-      "- **[Engine](https://engine.example.com)** (`Python`, `TypeScript`, `SQLite`) — Analytical engine planner.",
+      "- **[Engine](https://engine.example.com)** (`Python`, `TypeScript`, `SQLite`) · Analytical engine planner.",
     );
     expect(output).toContain(
-      "- **[Notes](https://github.com/ada/notes)** (`Rust`) — Markdown notes.",
+      "- **[Notes](https://github.com/ada/notes)** (`Rust`) · Markdown notes.",
     );
     expect(output).toContain("- **Languages:** Python, TypeScript");
   });

@@ -63,7 +63,7 @@ export function PhotoLightbox({
       aria-modal="true"
       aria-label="Enlarged photo preview"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background p-3 sm:p-8 cursor-zoom-out"
+      className="lightbox-backdrop fixed inset-0 z-50 flex items-center justify-center bg-background/90 backdrop-blur-md p-3 sm:p-8 cursor-zoom-out"
     >
       {/* Top Bar: Counter & Close */}
       <div className="absolute top-4 sm:top-6 pt-[env(safe-area-inset-top)] inset-x-4 sm:inset-x-8 flex items-center justify-between z-50">
@@ -82,36 +82,36 @@ export function PhotoLightbox({
       </div>
 
       {/* Navigation Arrows */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          handlePrev();
-        }}
-        className="absolute left-3 sm:left-6 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
-        aria-label="Previous photo"
+      <div
+        className="absolute bottom-5 pb-[env(safe-area-inset-bottom)] inset-x-0 flex items-center justify-center gap-6 sm:contents z-50"
+        onClick={(e) => e.stopPropagation()}
       >
-        <span aria-hidden="true" className="text-lg leading-none">‹</span>
-      </button>
+        <button
+          type="button"
+          onClick={handlePrev}
+          className="sm:absolute sm:left-6 sm:top-1/2 sm:-translate-y-1/2 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
+          aria-label="Previous photo"
+        >
+          <span aria-hidden="true" className="text-lg leading-none">‹</span>
+        </button>
 
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          handleNext();
-        }}
-        className="absolute right-3 sm:right-6 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
-        aria-label="Next photo"
-      >
-        <span aria-hidden="true" className="text-lg leading-none">›</span>
-      </button>
+        <button
+          type="button"
+          onClick={handleNext}
+          className="sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2 z-50 size-10 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-[transform,background-color] duration-150 ease-out cursor-pointer active:scale-[0.96]"
+          aria-label="Next photo"
+        >
+          <span aria-hidden="true" className="text-lg leading-none">›</span>
+        </button>
+      </div>
 
       {/* Active Image Container */}
       <div
-        className="relative max-h-[90dvh] max-w-[95vw] sm:max-w-[90vw] flex flex-col items-center gap-3 select-none"
+        key={currentPhoto.url}
+        className="lightbox-media relative max-h-[90dvh] max-w-[95vw] sm:max-w-[min(85vw,calc(100vw-9rem))] flex flex-col items-center gap-3 select-none"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative max-h-[75dvh] sm:max-h-[82dvh] max-w-[92vw] sm:max-w-[85vw] overflow-hidden">
+        <div className="relative max-h-[68dvh] sm:max-h-[82dvh] max-w-[92vw] sm:max-w-[min(85vw,calc(100vw-9rem))] overflow-hidden">
           <Image
             src={currentPhoto.url}
             alt={currentPhoto.caption || "Photo"}
@@ -119,11 +119,11 @@ export function PhotoLightbox({
             height={2000}
             unoptimized
             priority
-            className="h-auto max-h-[75dvh] sm:max-h-[80dvh] w-auto max-w-[92vw] sm:max-w-[85vw] object-contain"
+            className="h-auto max-h-[68dvh] sm:max-h-[80dvh] w-auto max-w-[92vw] sm:max-w-[min(85vw,calc(100vw-9rem))] object-contain"
           />
         </div>
         {currentPhoto.caption && (
-          <p className="text-center text-sm leading-6 font-[450] text-muted-foreground">
+          <p className="text-center text-base leading-[1.6] font-[450] text-muted-foreground">
             {currentPhoto.caption}
           </p>
         )}

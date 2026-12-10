@@ -136,7 +136,7 @@ export function GitHubCalendar() {
 
   return (
     <div className="w-full flex flex-col gap-3">
-      <div className="text-sm leading-6 font-[450] text-muted-foreground flex items-center justify-between gap-2 flex-wrap">
+      <div className="text-base leading-[1.6] font-[450] text-muted-foreground flex items-center justify-between gap-x-4 gap-y-1 flex-wrap">
         <span>
           {loading ? (
             <span className="animate-pulse">loading GitHub activity...</span>
@@ -151,14 +151,14 @@ export function GitHubCalendar() {
           href="https://github.com/kwakhare5"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-[#0a0a0a] dark:text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-current transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="link-rule focus-ring font-medium text-[#0a0a0a] dark:text-foreground"
         >
           @kwakhare5
         </a>
       </div>
 
       {loading ? (
-        <div className="min-h-[120px] w-full flex items-center justify-center text-sm leading-6 text-muted-foreground animate-pulse">
+        <div className="min-h-[120px] w-full flex items-center justify-center text-base leading-[1.6] text-muted-foreground animate-pulse">
           fetching GitHub activity...
         </div>
       ) : weeks.length > 0 ? (
@@ -212,7 +212,7 @@ export function GitHubCalendar() {
             </div>
           </div>
 
-          <div className="text-xs leading-4 text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-0 pt-1">
+          <div className="text-xs leading-4 text-muted-foreground flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="min-h-[16px]">
               {hoveredDay ? (
                 <span className="text-foreground">
@@ -220,11 +220,14 @@ export function GitHubCalendar() {
                   {hoveredDay.count === 1 ? "" : "s"} on {formatDate(hoveredDay.date)}
                 </span>
               ) : (
-                <span>hover or tap a square for daily count</span>
+                <>
+                  <span className="sm:hidden">tap a square</span>
+                  <span className="hidden sm:inline">hover or tap a square for daily count</span>
+                </>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 self-end sm:self-auto">
+            <div className="flex items-center gap-1.5">
               <span>Less</span>
               <div className="size-[9px] rounded-[2px] bg-muted dark:bg-muted/50" />
               <div className="size-[9px] rounded-[2px] bg-emerald-500/20 dark:bg-emerald-400/20" />
@@ -236,7 +239,7 @@ export function GitHubCalendar() {
           </div>
         </div>
       ) : (
-        <div className="h-[100px] w-full flex items-center justify-center text-sm leading-6 text-muted-foreground">
+        <div className="h-[100px] w-full flex items-center justify-center text-base leading-[1.6] text-muted-foreground">
           GitHub activity is unavailable right now.
         </div>
       )}
