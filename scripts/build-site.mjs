@@ -1,0 +1,515 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { DATA, ROLE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "../data/resume.mjs";
+import { escapeHtml as esc } from "./profile-readme.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+const PUBLIC_DIR = path.join(ROOT, "public");
+
+export const THEME_INIT_SCRIPT =
+  '(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}})();';
+
+export const THEME_INIT_HASH = crypto
+  .createHash("sha256")
+  .update(THEME_INIT_SCRIPT, "utf8")
+  .digest("base64");
+
+function renderDiagonalArrow(cls) {
+  return `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="${cls}"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>`;
+}
+
+function renderModeToggle() {
+  return `<button type="button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme" class="theme-toggle focus-ring">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" /><path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" /><path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-moon">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>`;
+}
+
+function renderFooter(extraClass = "") {
+  const year = new Date().getFullYear();
+  const cls = extraClass ? `site-footer ${extraClass}` : "site-footer";
+  return `<footer class="${cls}">
+      © <span data-footer-year>${year}</span> ${esc(DATA.name)}
+    </footer>`;
+}
+
+function renderProjectRow(project) {
+  return `<div class="row-item">
+          <a href="/builds/${esc(project.slug)}" class="row-link focus-ring">
+            <span class="row-title-wrap">
+              <span>${esc(project.title)}</span>
+              ${renderDiagonalArrow("row-arrow")}
+            </span>
+            <span aria-hidden="true" class="row-dots"></span>
+            <span class="row-summary">${esc(project.summary)}</span>
+          </a>
+          <div aria-hidden="true" class="row-preview">
+            <p class="row-preview-desc">${esc(project.oneLiner)}</p>
+          </div>
+        </div>`;
+}
+
+function renderPhotoGrid(photos, variant) {
+  const preview = variant === "preview";
+  const previewCount = 4;
+  const gridPhotos = preview ? photos.slice(0, previewCount) : photos;
+  const gridClass = preview ? "photo-grid photo-grid--preview" : "photo-grid photo-grid--gallery";
+
+  const cards = gridPhotos
+    .map(
+      (photo, index) => `<figure>
+          <button type="button" data-photo-trigger data-photo-index="${index}" data-full-src="${esc(photo.url)}" data-caption="${esc(photo.caption)}" class="photo-btn focus-ring">
+            <div class="photo-frame">
+              <img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption || `Photo ${index + 1}`)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async" class="photo-img" />
+            </div>
+            <p class="photo-caption">
+              <span class="link-rule">${esc(photo.caption)}</span>
+            </p>
+          </button>
+        </figure>`,
+    )
+    .join("\n        ");
+
+  const moreRow = preview
+    ? `\n      <div class="photo-more-row">
+        <span>showing ${previewCount} of ${photos.length} photos</span>
+        <a href="/artifacts" class="link-rule focus-ring touch-hit link-blue">
+          <span>see all ${photos.length} photos</span>
+        </a>
+      </div>`
+    : "";
+
+  const lightboxPhotosJson = esc(
+    JSON.stringify(photos.map((p) => ({ url: p.url, caption: p.caption }))),
+  );
+
+  return `<div class="photo-section">
+      <div class="${gridClass}">
+        ${cards}
+      </div>${moreRow}
+      <div hidden role="dialog" aria-modal="true" aria-label="Enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
+        <div class="lightbox-topbar">
+          <span data-lightbox-counter class="lightbox-counter">1 / ${photos.length}</span>
+          <button type="button" data-lightbox-close class="lightbox-nav-btn lightbox-close focus-ring" aria-label="Close preview">
+            <span aria-hidden="true" class="lightbox-glyph">×</span>
+          </button>
+        </div>
+        <div class="lightbox-arrows">
+          <button type="button" data-lightbox-prev class="lightbox-nav-btn lightbox-arrow-btn lightbox-prev focus-ring" aria-label="Previous photo">
+            <span aria-hidden="true" class="lightbox-glyph">‹</span>
+          </button>
+          <button type="button" data-lightbox-next class="lightbox-nav-btn lightbox-arrow-btn lightbox-next focus-ring" aria-label="Next photo">
+            <span aria-hidden="true" class="lightbox-glyph">›</span>
+          </button>
+        </div>
+        <div data-lightbox-media class="lightbox-media">
+          <div class="lightbox-frame">
+            <img data-lightbox-img alt="" class="lightbox-img" />
+          </div>
+          <p data-lightbox-caption class="lightbox-caption"></p>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderDocument({
+  title,
+  ogTitle = title,
+  description,
+  canonicalPath,
+  body,
+  scripts = [],
+  includeNoIndex = false,
+}) {
+  const canonicalUrl = `${DATA.url}${canonicalPath}`;
+  const ogImageUrl = `${DATA.url}/me-og.png`;
+  const scriptTags = [
+    '<script defer src="/js/site.js"></script>',
+    ...scripts.map((src) => `<script type="module" src="${src}"></script>`),
+    '<script defer src="/_vercel/insights/script.js"></script>',
+  ].join("\n  ");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />${includeNoIndex ? '\n  <meta name="robots" content="noindex" />' : ""}
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
+  <meta name="theme-color" content="#fdfdfc" />
+  <meta property="og:title" content="${esc(ogTitle)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />
+  <meta property="og:site_name" content="${esc(SITE_NAME)}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="${esc(ogImageUrl)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(ogTitle)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(ogTitle)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImageUrl)}" />
+  <meta name="twitter:creator" content="@kwakhare5" />
+  <meta name="twitter:site" content="@kwakhare5" />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>${THEME_INIT_SCRIPT}</script>
+  <link rel="stylesheet" href="/css/main.css" />
+  ${scriptTags}
+</head>
+<body>
+  <div class="page-shell">
+    ${body}
+  </div>
+</body>
+</html>
+`;
+}
+
+function renderHomePage() {
+  const socialsMarkup = DATA.contact.socials
+    .map((social, idx) => {
+      const prefix = idx > 0 ? (idx === DATA.contact.socials.length - 1 ? ", or " : ", ") : "";
+      if (social.name === "Email") {
+        const email = social.url.replace(/^mailto:/, "");
+        return `${prefix}<button type="button" data-copy-email="${esc(email)}" title="${esc(email)}" class="copy-email focus-ring link-prose"><span class="copy-email-label link-rule">email</span><span aria-hidden="true" class="copy-email-copied">copied</span><span aria-live="polite" data-copy-live class="sr-only"></span></button>`;
+      }
+      const extAttrs = social.url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return `${prefix}<a href="${esc(social.url)}"${extAttrs} class="link-rule focus-ring link-prose">${esc(social.name)}</a>`;
+    })
+    .join("");
+
+  const buildsMarkup = DATA.featuredProjects.map(renderProjectRow).join("\n        ");
+
+  const stackMarkup = DATA.coreStack
+    .map(
+      (group) => `<div class="stack-row">
+          <span class="text-body">${esc(group.category)}</span>
+          <span aria-hidden="true" class="row-dots"></span>
+          <span class="stack-items text-muted">${esc(group.items.join(", "))}</span>
+        </div>`,
+    )
+    .join("\n        ");
+
+  const body = `<main class="stack-main">
+      <!-- 1. Header & Identity -->
+      <section class="hero-group">
+        <div class="topbar">
+          <nav class="topnav">
+            <a href="#builds" class="link-rule focus-ring touch-hit link-nav">builds</a>
+            <a href="#activity" class="link-rule focus-ring touch-hit link-nav">activity</a>
+            <a href="/artifacts" class="link-rule focus-ring touch-hit link-nav">artifacts</a>
+          </nav>
+          <div class="topbar-right">
+            <span class="local-clock">
+              <span>Pune</span>
+              <span data-pune-time></span>
+            </span>
+            ${renderModeToggle()}
+          </div>
+        </div>
+
+        <div class="identity-block">
+          <div class="identity-row">
+            <div class="avatar-wrap">
+              <img src="${esc(DATA.avatarUrl)}" alt="${esc(DATA.name)}" width="256" height="256" decoding="async" class="avatar-img" />
+            </div>
+            <div class="identity-meta">
+              <h1 class="identity-name">${esc(DATA.name)}</h1>
+              <p class="identity-role">${esc(ROLE)}</p>
+            </div>
+          </div>
+
+          <div class="prose-stack text-body">
+            <p>
+              I build AI agents and full-stack apps with
+              <span class="brand-inline"><img src="/icons/python.svg" alt="" width="16" height="16" class="brand-icon" />Python</span>
+              and
+              <span class="brand-inline"><img src="/icons/typescript.svg" alt="" width="16" height="16" class="brand-icon" />TypeScript</span>.
+              Grocer is one of them, which got me into the
+              <a href="https://mcp.swiggy.com/builders/" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />Swiggy Builder Club</a>.
+            </p>
+            <p>
+              Find me on ${socialsMarkup}.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Builds -->
+      <section id="builds" class="section-block">
+        <h2 class="section-heading section-heading--blue">
+          <span class="heading-hash" aria-hidden="true">#</span>
+          <span>builds<sup class="heading-sup">${DATA.featuredProjects.length}</sup></span>
+        </h2>
+        <div class="rows-spotlight rows-list">
+          ${buildsMarkup}
+        </div>
+      </section>
+
+      <!-- 3. Stack -->
+      <section id="stack" class="section-block">
+        <h2 class="section-heading section-heading--amber">
+          <span class="heading-hash" aria-hidden="true">#</span>
+          <span>stack</span>
+        </h2>
+        <div class="rows-list">
+          ${stackMarkup}
+        </div>
+      </section>
+
+      <!-- 4. Activity -->
+      <section id="activity" class="section-block">
+        <h2 class="section-heading section-heading--green">
+          <span class="heading-hash" aria-hidden="true">#</span>
+          <span>activity</span>
+        </h2>
+        <div class="heatmap-wrap" data-github-heatmap>
+          <div class="heatmap-header">
+            <span data-heatmap-summary>loading GitHub activity...</span>
+            <a href="https://github.com/kwakhare5" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">@kwakhare5</a>
+          </div>
+          <div data-heatmap-mount>
+            <div class="heatmap-loading">fetching GitHub activity...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Artifacts -->
+      <section id="artifacts" class="section-block">
+        <h2 class="section-heading section-heading--blue">
+          <span class="heading-hash" aria-hidden="true">#</span>
+          <span>artifacts<sup class="heading-sup">${DATA.photos.length}</sup></span>
+        </h2>
+        ${renderPhotoGrid(DATA.photos, "preview")}
+      </section>
+
+      <!-- 6. Footer -->
+      ${renderFooter()}
+    </main>`;
+
+  return renderDocument({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    canonicalPath: "/",
+    body,
+    scripts: ["/js/heatmap.js", "/js/lightbox.js"],
+  });
+}
+
+function renderArtifactsPage() {
+  const description = "Photos from my trips to Dubai, Singapore, Abu Dhabi, Udaipur, and Pune.";
+  const title = `Artifacts & Photography | ${DATA.name}`;
+
+  const body = `<main class="stack-sub">
+      <div class="topbar">
+        <a href="/" class="link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>back to home</span>
+        </a>
+        ${renderModeToggle()}
+      </div>
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">artifacts</h1>
+          <span class="text-muted">${DATA.photos.length} photos</span>
+        </div>
+        <p class="text-body">${esc(description)}</p>
+      </header>
+
+      <div class="section-gap-top">
+        ${renderPhotoGrid(DATA.photos, "gallery")}
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title,
+    description,
+    canonicalPath: "/artifacts",
+    body,
+    scripts: ["/js/lightbox.js"],
+  });
+}
+
+function renderBuildPage(project) {
+  const fullTitle = `${project.title} | ${DATA.name}`;
+  const otherProjects = DATA.featuredProjects.filter((item) => item.slug !== project.slug);
+
+  const liveLink = project.liveUrl
+    ? `<a href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="action-link touch-hit focus-ring">
+            <span aria-hidden="true" class="action-dot"></span>
+            <span class="link-rule">live</span>
+            ${renderDiagonalArrow("action-arrow")}
+          </a>`
+    : "";
+
+  const githubLink = project.githubUrl
+    ? `<a href="${esc(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="action-link touch-hit focus-ring">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="action-github">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span class="link-rule">GitHub</span>
+            ${renderDiagonalArrow("action-arrow")}
+          </a>`
+    : "";
+
+  const howParagraphs = project.how.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+  const otherRows = otherProjects.map(renderProjectRow).join("\n          ");
+
+  const body = `<main class="stack-sub">
+      <div class="topbar">
+        <a href="/#builds" class="link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>back to builds</span>
+        </a>
+        ${renderModeToggle()}
+      </div>
+
+      <header class="subpage-header header-gap-top">
+        <h1 class="subpage-h1">${esc(project.title)}</h1>
+        <p class="text-body">${esc(project.oneLiner)}</p>
+        <div class="build-actions">
+          ${liveLink}
+          ${githubLink}
+        </div>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--blue">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>why</span>
+          </h2>
+          <p class="text-body">${esc(project.why)}</p>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--green">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>how</span>
+          </h2>
+          <div class="prose-stack text-body">
+            ${howParagraphs}
+            <p class="build-stack-line">
+              <span class="text-body">built with</span> ${esc(project.stack.join(", "))}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <nav class="other-builds section-gap-top" aria-label="Other builds">
+        <p class="other-builds-label">other builds</p>
+        <div class="rows-spotlight rows-list other-builds-list">
+          ${otherRows}
+        </div>
+      </nav>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: fullTitle,
+    description: project.oneLiner,
+    canonicalPath: `/builds/${project.slug}`,
+    body,
+  });
+}
+
+function renderNotFoundPage() {
+  const body = `<main class="not-found">
+      <div class="not-found-inner">
+        <h1 class="subpage-h1">404</h1>
+        <h2 class="not-found-subtitle">Page not found</h2>
+        <p class="not-found-copy">This page does not exist or has moved.</p>
+        <div class="not-found-cta">
+          <a href="/" class="link-rule focus-ring touch-hit link-blue">
+            <span aria-hidden="true">←</span>
+            <span>return home</span>
+          </a>
+        </div>
+      </div>
+    </main>`;
+
+  return renderDocument({
+    title: `404 | Page Not Found | ${DATA.name}`,
+    description: "The page you are looking for does not exist.",
+    canonicalPath: "/404",
+    body,
+    includeNoIndex: true,
+  });
+}
+
+function renderRobotsTxt() {
+  return `User-Agent: *\nAllow: /\n\nSitemap: ${DATA.url}/sitemap.xml\n`;
+}
+
+function renderSitemapXml() {
+  const lastMod = new Date().toISOString().slice(0, 10);
+  const urls = [
+    "",
+    "/artifacts",
+    ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
+  ];
+
+  const entries = urls
+    .map(
+      (route) => `  <url>
+    <loc>${esc(`${DATA.url}${route}`)}</loc>
+    <lastmod>${lastMod}</lastmod>
+  </url>`,
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+}
+
+export function buildAllOutputs() {
+  const outputs = new Map();
+  outputs.set("index.html", renderHomePage());
+  outputs.set("artifacts.html", renderArtifactsPage());
+  outputs.set("404.html", renderNotFoundPage());
+  for (const project of DATA.featuredProjects) {
+    outputs.set(`builds/${project.slug}.html`, renderBuildPage(project));
+  }
+  outputs.set("robots.txt", renderRobotsTxt());
+  outputs.set("sitemap.xml", renderSitemapXml());
+  return outputs;
+}
+
+function main() {
+  const outputs = buildAllOutputs();
+  for (const [relPath, content] of outputs) {
+    const absPath = path.join(PUBLIC_DIR, relPath);
+    fs.mkdirSync(path.dirname(absPath), { recursive: true });
+    fs.writeFileSync(absPath, content, "utf-8");
+  }
+  console.log(`[build:site] Wrote ${outputs.size} static files to public/ (CSP sha256-${THEME_INIT_HASH})`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main();
+}

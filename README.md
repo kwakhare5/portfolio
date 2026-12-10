@@ -1,80 +1,66 @@
 # Karan Wakhare — Portfolio & Projects Showcase
 
-A high-performance, modern developer portfolio and project showcase built with Next.js 16 (App Router + Turbopack), React 19, Tailwind CSS v4, and TypeScript.
+A lightweight, zero-dependency portfolio and project showcase built with plain HTML, CSS, and vanilla JavaScript, deployed statically on Vercel at [karan30.vercel.app](https://karan30.vercel.app).
 
 ---
 
-## 🚀 Key Features
+## Features
 
-- **GitHub Activity Heatmap**: Flat, borderless SVG contribution heatmap rendering rolling 365-day activity from GitHub via `/api/contributions`.
-- **Showcase of AI & Engineering Builds (2026)**:
+- **GitHub Activity Heatmap**: Flat, borderless SVG contribution heatmap fetching rolling 365-day activity from `github-contributions-api.jogruber.de` with response sanitization and 15-minute `sessionStorage` caching.
+- **Showcase of AI & Engineering Builds**:
   - **Beam**: Offline Windows 11 taskbar pill for music, files, timers, and your calendar.
-  - **Grocer**: WhatsApp grocery assistant verifying orders against live Swiggy Instamart inventory via MCP and suggesting swaps for out-of-stock items.
+  - **Grocer**: WhatsApp grocery agent verifying orders against live Swiggy Instamart inventory via MCP and suggesting swaps for out-of-stock items.
   - **Git for Prompts**: Version control and offline evals for AI prompts with diffs and multi-model test runs.
-  - **Outpost**: Restock planner for quick-commerce stores with human-in-the-loop approval.
-- **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen hover preview cards linking to each case study.
+  - **Outpost**: Restock planner for quick-commerce stores that tracks lost demand early.
+- **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen (`>=1280px`) floating preview cards linking to each case study (`/builds/<slug>`).
 - **About & Socials**: AI engineer and full stack developer, inline Python, TypeScript, and Swiggy brand marks, click-to-copy email, plus GitHub, X, and LinkedIn links.
-- **Top Bar**: Anchor nav, live Pune 24-hour clock, and system-aware sun/moon theme toggle.
+- **Top Bar**: Anchor nav, live Pune 24-hour clock, and system-aware sun/moon theme toggle without flash on load.
 - **Project Pages**: Short build notes (`# why` and `# how`) with live and GitHub links, stack, and navigation between builds.
-- **Artifacts Gallery**: Interactive photo gallery with keyboard navigation and fullscreen lightbox.
-- **Stack & Tooling**: 4-row dotted-leader stack (`Languages`, `Frameworks`, `AI`, `Data`), rendered from `src/data/resume.ts`.
-- **SEO & Discoverability**: Dynamic XML sitemap (`/sitemap.xml`), `robots.txt`, and one share image (`me-og.png`).
-- **Theme Switching**: System-aware dark/light mode via a sun/moon icon toggle.
+- **Artifacts Gallery**: Pre-sized WebP grid thumbnails with original full-res photos in a keyboard-accessible fullscreen lightbox (`/artifacts`).
+- **Stack & Tooling**: 4-row dotted-leader stack (`Languages`, `Frameworks`, `AI`, `Data`), rendered from `data/resume.mjs`.
+- **Self-Hosted Fonts & Static SEO**: Local Geist `.woff2` subsets, `robots.txt`, `sitemap.xml`, custom `404.html`, and strict CSP/security headers in `vercel.json`.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Framework**: Next.js 16.5.1 (App Router + Turbopack)
-- **UI Library**: React 19.2.8
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/postcss`)
-- **Animations**: CSS keyframes & transitions
-- **Analytics**: Vercel Web Analytics (`@vercel/analytics`)
-- **Testing**: Vitest
-- **Language**: TypeScript 5.9
+- **Markup & Styling**: Plain HTML5 + custom CSS (`public/css/main.css`)
+- **Interactivity**: Vanilla ES modules (`public/js/site.js`, `heatmap.js`, `lightbox.js`)
+- **Fonts**: Self-hosted `Geist` `.woff2` (`public/fonts/`)
+- **Hosting & Analytics**: Vercel static hosting (`vercel.json`) + Vercel Web Analytics
+- **Tooling**: Node.js `>=22.6` (`node --test` + zero-dep generator/dev server) and Python Pillow (`prep-assets.py`)
 
 ---
 
-## 💻 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - Node.js >= 22.6.0
-- pnpm
+- pnpm (or run the `node scripts/...` commands directly)
 
-### 1. Clone & Install Dependencies
-
-```bash
-git clone https://github.com/kwakhare5/portfolio.git
-cd portfolio
-pnpm install
-```
-
-### 2. Run Development Server
+### Run Local Dev Server
 
 ```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser.
 
 ---
 
-## 📜 Available Scripts
+## Available Scripts
 
 | Script | Description |
 |---|---|
-| `pnpm dev` | Start Next.js development server with Turbopack |
-| `pnpm build` | Build optimized production bundle & static pages |
-| `pnpm start` | Start production server |
-| `pnpm test` | Run Vitest once |
-| `pnpm typecheck` | Type-check with TypeScript |
-| `pnpm lint` | Run ESLint |
-| `pnpm lint:fix` | Run ESLint with autofix |
+| `pnpm dev` | Start zero-dependency local static server with clean URLs |
+| `pnpm build` | Regenerate static HTML pages and `sitemap.xml` from `data/resume.mjs` |
+| `pnpm test` | Run `node --test tests/*.test.mjs` |
+| `pnpm prep:assets` | Regenerate `photos/thumbs/*.webp` via Pillow |
 | `pnpm sync:profile` | Sync project data into the local GitHub profile README |
 
 ---
 
-## 📄 License
+## License
 
 MIT License © 2026 Karan Wakhare
