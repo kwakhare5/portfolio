@@ -29,7 +29,7 @@ function syncThemeUi() {
     toggle.setAttribute("title", label);
   }
 
-  const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
     meta.setAttribute("content", dark ? THEME_META_COLORS.dark : THEME_META_COLORS.light);
   }

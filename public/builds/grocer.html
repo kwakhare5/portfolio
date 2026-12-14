@@ -7,8 +7,6 @@
   <meta name="description" content="Text Grocer your grocery list on WhatsApp and it builds your Instamart cart after checking live stock." />
   <link rel="canonical" href="https://karan30.vercel.app/builds/grocer" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="Grocer | Karan Wakhare" />
   <meta property="og:description" content="Text Grocer your grocery list on WhatsApp and it builds your Instamart cart after checking live stock." />
@@ -27,7 +25,7 @@
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
   <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script>(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}})();</script>
+  <script>(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#171717");}}catch(e){}})();</script>
   <link rel="stylesheet" href="/css/main.css" />
   <script defer src="/js/site.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>

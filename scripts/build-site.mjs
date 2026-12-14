@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
 
 export const THEME_INIT_SCRIPT =
-  '(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}})();';
+  '(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content","#171717");}}catch(e){}})();';
 
 export const THEME_INIT_HASH = crypto
   .createHash("sha256")
@@ -150,8 +150,6 @@ function renderDocument({
   <meta name="description" content="${esc(description)}" />${includeNoIndex ? '\n  <meta name="robots" content="noindex" />' : ""}
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="${esc(ogTitle)}" />
   <meta property="og:description" content="${esc(description)}" />
