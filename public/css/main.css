@@ -187,18 +187,12 @@ section[id] {
   width: 100%;
   max-width: 720px;
   margin-inline: auto;
-  padding: 56px 16px 40px;
+  padding: 44px 16px 40px;
 }
 
 @media (min-width: 640px) {
   .page-shell {
     padding: 72px 24px 48px;
-  }
-}
-
-@media (min-width: 768px) {
-  .page-shell {
-    padding: 88px 24px 48px;
   }
 }
 
@@ -218,42 +212,27 @@ section[id] {
 }
 
 .header-gap-top {
-  margin-top: 44px;
+  margin-top: 36px;
 }
 
 .hero-group {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 36px;
 }
 
 @media (min-width: 640px) {
   .stack-main {
-    gap: 56px;
+    gap: 64px;
   }
   .section-gap-top {
-    margin-top: 56px;
+    margin-top: 64px;
   }
   .hero-group {
     gap: 52px;
   }
   .header-gap-top {
     margin-top: 52px;
-  }
-}
-
-@media (min-width: 768px) {
-  .stack-main {
-    gap: 64px;
-  }
-  .section-gap-top {
-    margin-top: 64px;
-  }
-  .hero-group {
-    gap: 64px;
-  }
-  .header-gap-top {
-    margin-top: 64px;
   }
 }
 
@@ -416,12 +395,6 @@ section[id] {
 }
 
 @media (min-width: 640px) {
-  .identity-block {
-    gap: 28px;
-  }
-}
-
-@media (min-width: 768px) {
   .identity-block {
     gap: 32px;
   }
@@ -892,13 +865,7 @@ section[id] {
 
 @media (min-width: 640px) {
   .heatmap-loading {
-    min-height: 120px;
-  }
-}
-
-@media (min-width: 768px) {
-  .heatmap-loading {
-    min-height: 132px;
+    min-height: 124px;
   }
 }
 
