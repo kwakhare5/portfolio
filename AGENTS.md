@@ -38,7 +38,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 ## 4. UI rules (only for projects with a UI)
 - Design source of truth: Follow clean anti-slop guidelines with minimal architecture. YAGNI.
 - Dark/Light Mode Sync: Inline `<head>` theme init + `public/js/site.js` (`localStorage` + `prefers-color-scheme`).
-- Unified Color Palette: One Notion ink per section (`--notion-*-text`). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
+- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`, `--notion-amber-text` for `# stack`, `--notion-green-text` for `# activity`/`# how`, `--notion-purple-text` for `# artifacts`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
 - No inline styles. Handle loading, empty and error states for every async call.
 
 ## 5. Surfaces and verification

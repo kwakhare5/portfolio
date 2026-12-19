@@ -44,7 +44,9 @@
 
   --notion-green-text: #2c6e49;
   --notion-blue-text: #205493;
-  --notion-amber-text: #8f6213;
+  --notion-amber-text: #996b00;
+  --notion-purple-text: #6940a5;
+  --notion-terracotta-text: #b54d2b;
 
   --hm-0: var(--muted);
   --hm-1: rgb(16 185 129 / 0.2);
@@ -71,7 +73,9 @@
 
   --notion-green-text: #7ce38b;
   --notion-blue-text: #85bbf0;
-  --notion-amber-text: #e8c679;
+  --notion-amber-text: #f5d061;
+  --notion-purple-text: #c4a7f5;
+  --notion-terracotta-text: #f29b7c;
 
   --hm-0: rgb(38 38 38 / 0.85);
   --hm-1: rgb(52 211 153 / 0.2);
@@ -516,14 +520,14 @@ section[id] {
 .section-heading {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 4px;
   font-size: inherit;
   line-height: 1.6;
   font-weight: 500;
 }
 
-.section-heading--blue {
-  color: var(--notion-blue-text);
+.section-heading--terracotta {
+  color: var(--notion-terracotta-text);
 }
 
 .section-heading--amber {
@@ -532,6 +536,10 @@ section[id] {
 
 .section-heading--green {
   color: var(--notion-green-text);
+}
+
+.section-heading--purple {
+  color: var(--notion-purple-text);
 }
 
 .heading-hash {
