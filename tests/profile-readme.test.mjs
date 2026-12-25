@@ -62,7 +62,8 @@ describe("renderProfileReadme", () => {
       ),
     );
     assert.ok(output.includes("- **[Notes](https://github.com/ada/notes)** (`Rust`) · Markdown notes."));
-    assert.ok(output.includes("- **Languages:** Python, TypeScript"));
+    assert.ok(output.includes("- **Languages:** ![Python]("));
+    assert.ok(output.includes("![TypeScript]("));
   });
 
   it("syncs the real portfolio DATA and ROLE cleanly", () => {
@@ -79,7 +80,10 @@ describe("renderProfileReadme", () => {
       assert.ok(output.includes(project.oneLiner));
     }
     for (const group of DATA.coreStack) {
-      assert.ok(output.includes(`- **${group.category}:** ${group.items.join(", ")}`));
+      assert.ok(output.includes(`- **${group.category}:**`));
+      for (const item of group.items) {
+        assert.ok(output.includes(`![${item}](`));
+      }
     }
   });
 });
