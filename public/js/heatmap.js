@@ -1,5 +1,5 @@
 const CONTRIBUTIONS_URL = "https://github-contributions-api.jogruber.de/v4/kwakhare5?y=last";
-const CACHE_KEY = "gh_contributions_v1";
+const CACHE_KEY = "gh_contributions_v2";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_CONTRIBUTION_DAYS = 400;
@@ -285,6 +285,7 @@ async function initHeatmap() {
 
   try {
     const res = await fetch(CONTRIBUTIONS_URL, {
+      cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
