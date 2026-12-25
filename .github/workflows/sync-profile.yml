@@ -1,0 +1,48 @@
+name: Sync GitHub Profile README
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/resume.mjs"
+      - "scripts/profile-readme.mjs"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+        with:
+          path: portfolio
+
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+        with:
+          repository: kwakhare5/kwakhare5
+          token: ${{ secrets.PROFILE_REPO_TOKEN }}
+          path: profile
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate README.md
+        working-directory: portfolio
+        run: node --input-type=module -e 'import { writeFileSync } from "node:fs"; import { DATA, ROLE } from "./data/resume.mjs"; import { renderProfileReadme } from "./scripts/profile-readme.mjs"; writeFileSync("../profile/README.md", renderProfileReadme(DATA, ROLE), "utf8");'
+
+      - name: Commit and push if changed
+        working-directory: profile
+        run: |
+          if git diff --quiet README.md; then
+            echo "No changes to README.md"
+            exit 0
+          fi
+          git config user.name "Karan Wakhare"
+          git config user.email "kwakhare5@gmail.com"
+          git add README.md
+          git commit -m "Sync profile README from portfolio"
+          git push

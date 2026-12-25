@@ -12,21 +12,6 @@ export const DATA = {
 
   featuredProjects: [
     {
-      title: "Beam",
-      slug: "beam",
-      summary: "Offline Windows 11 taskbar pill",
-      oneLiner:
-        "A small pill above the Windows 11 taskbar for music, quick file drops, timers, and my calendar.",
-      liveUrl: "https://beamm.vercel.app/",
-      githubUrl: "https://github.com/kwakhare5/beam",
-      stack: ["TypeScript", "Electron", "Vite", ".NET", "Windows SMTC"],
-      why: "I got tired of switching apps just to pause music, start a timer, or grab a file I had just saved, so I built a tiny pill that stays above the taskbar and opens with Alt+Space.",
-      how: [
-        "It hooks into Windows SMTC for media playback, lets you drag files straight into Explorer, hides itself in fullscreen, and stays completely offline at around 90 MB of memory.",
-        "v0.1.1 is out with a Windows installer, and the live link runs an interactive demo in the browser.",
-      ],
-    },
-    {
       title: "Grocer",
       slug: "grocer",
       summary: "Telegram grocery agent for Instamart",
@@ -42,6 +27,35 @@ export const DATA = {
       ],
     },
     {
+      title: "Recall",
+      slug: "recall",
+      summary: "Memory layer for teams and AI agents",
+      oneLiner:
+        "A memory layer for teams and AI agents that tracks what is true right now from messy threads.",
+      liveUrl: "https://recal1.vercel.app/",
+      githubUrl: "https://github.com/kwakhare5/recall",
+      stack: ["TypeScript"],
+      why: "Important decisions get buried across long chat threads and documents, leaving both teammates and AI agents acting on outdated context. Recall extracts and tracks what is currently true.",
+      how: [
+        "It ingests messy threads and surfaces up-to-date facts so teams and agents can query current state instead of re-reading entire conversations.",
+      ],
+    },
+    {
+      title: "Beam",
+      slug: "beam",
+      summary: "Offline Windows 11 taskbar pill",
+      oneLiner:
+        "A small pill above the Windows 11 taskbar for music, quick file drops, timers, and my calendar.",
+      liveUrl: "https://beamm.vercel.app/",
+      githubUrl: "https://github.com/kwakhare5/beam",
+      stack: ["TypeScript", "Electron", "Vite", ".NET", "Windows SMTC"],
+      why: "I got tired of switching apps just to pause music, start a timer, or grab a file I had just saved, so I built a tiny pill that stays above the taskbar and opens with Alt+Space.",
+      how: [
+        "It hooks into Windows SMTC for media playback, lets you drag files straight into Explorer, hides itself in fullscreen, and stays completely offline at around 90 MB of memory.",
+        "v0.1.1 is out with a Windows installer, and the live link runs an interactive demo in the browser.",
+      ],
+    },
+    {
       title: "Git for Prompts",
       slug: "git-for-prompts",
       summary: "Version control and evals for AI prompts",
@@ -54,20 +68,6 @@ export const DATA = {
       how: [
         "The CLI runs offline against a local database, executes repeat evaluations across Groq, OpenAI, Anthropic, and Ollama, calibrates judge scoring, and lets you bisect regressions to the exact commit. To share versions, the web studio syncs to Postgres with hashed API keys and signed webhooks.",
         "It also connects to Claude Desktop or Cursor over MCP, with tests running against a real Postgres database.",
-      ],
-    },
-    {
-      title: "Recall",
-      slug: "recall",
-      summary: "Memory layer for teams and AI agents",
-      oneLiner:
-        "A memory layer for teams and AI agents that tracks what is true right now from messy threads.",
-      liveUrl: "https://recal1.vercel.app/",
-      githubUrl: "https://github.com/kwakhare5/recall",
-      stack: ["TypeScript"],
-      why: "Important decisions get buried across long chat threads and documents, leaving both teammates and AI agents acting on outdated context. Recall extracts and tracks what is currently true.",
-      how: [
-        "It ingests messy threads and surfaces up-to-date facts so teams and agents can query current state instead of re-reading entire conversations.",
       ],
     },
   ],
