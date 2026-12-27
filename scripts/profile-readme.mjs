@@ -1,3 +1,6 @@
+const PROFILE_BIO_HTML =
+  'I build things I wish existed. Grocer is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
+
 const SOCIAL_ICONS = {
   LinkedIn: { src: "./linkedin.svg", width: 16, height: 16 },
   X: { src: "./x.svg", width: 16, height: 16 },
@@ -21,19 +24,10 @@ function renderSocialLink(name, url, icon) {
   return `<a href="${safeUrl}"><img src="${icon.src}" width="${icon.width}" height="${icon.height}" align="absmiddle" alt="${safeName}" /> ${safeName}</a>`;
 }
 
-function splitBioLines(bio) {
-  return bio
-    .flatMap((paragraph) => paragraph.trim().split(/(?<=[.!?])\s+/))
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
-
 /**
  * Generates the GitHub profile README from the portfolio's centralized resume data.
  */
 export function renderProfileReadme(data) {
-  const bioText = splitBioLines(data.bio).map(escapeHtml).join("<br/>\n");
-
   const socialLinks = [
     renderSocialLink("Portfolio", data.url, { src: "./me.webp", width: 16, height: 16 }),
     ...data.contact.socials
@@ -41,31 +35,14 @@ export function renderProfileReadme(data) {
       .map((item) => renderSocialLink(item.name, item.url, SOCIAL_ICONS[item.name])),
   ].join(" &nbsp;•&nbsp;\n");
 
-  const selectedWorkMarkdown = data.featuredProjects
-    .map((project) => {
-      const targetUrl = project.liveUrl || project.githubUrl || data.url;
-      const topStack = project.stack
-        .slice(0, 3)
-        .map((item) => `\`${item}\``)
-        .join(", ");
-      return `- **[${project.title}](${targetUrl})** (${topStack}) · ${project.oneLiner}`;
-    })
-    .join("\n");
-
   return `<div align="center">
 
 # ${escapeHtml(data.name)}
 
-<p>${bioText}</p>
+<p>${PROFILE_BIO_HTML}</p>
 
 ${socialLinks}
 
 </div>
-
----
-
-## builds
-
-${selectedWorkMarkdown}
 `;
 }

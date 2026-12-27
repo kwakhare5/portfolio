@@ -237,11 +237,7 @@ function renderHomePage() {
 
           <div class="prose-stack text-body">
             <p>
-              I build AI agents and full-stack apps with
-              <span class="brand-inline"><img src="/icons/python.svg" alt="" width="16" height="16" class="brand-icon" />Python</span>
-              and
-              <span class="brand-inline"><img src="/icons/typescript.svg" alt="" width="16" height="16" class="brand-icon" />TypeScript</span>.
-              Grocer is one of them, which got me into the
+              I build things I wish existed. Grocer is one of them, which got me into the
               <a href="https://mcp.swiggy.com/builders/" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />Swiggy Builder Club</a>.
             </p>
             <p>

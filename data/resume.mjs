@@ -6,7 +6,7 @@ export const DATA = {
   description:
     "Karan Wakhare is an AI engineer and full stack developer in Pune. He builds AI agents, developer tools, and desktop apps including Beam, Grocer, Git for Prompts, and Recall.",
   bio: [
-    "I build AI agents and full-stack apps with Python and TypeScript. Grocer is one of them, which got me into the Swiggy Builder Club.",
+    "I build things I wish existed. Grocer is one of them, which got me into the Swiggy Builder Club.",
   ],
   avatarUrl: "/me-avatar.webp",
 
