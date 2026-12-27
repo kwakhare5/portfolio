@@ -6,7 +6,7 @@ export const DATA = {
   description:
     "Karan Wakhare builds things he wishes existed, including Grocer, Recall, Beam, and Git for Prompts.",
   bio: [
-    "I build things I wish existed. Grocer got me into the Swiggy Builder Club.",
+    "I build things I wish existed. Grocer is one of them, which got me into the Swiggy Builder Club.",
   ],
   avatarUrl: "/me-avatar.webp",
 

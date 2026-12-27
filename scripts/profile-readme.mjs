@@ -1,5 +1,5 @@
 const PROFILE_BIO_HTML =
-  'I build things I wish existed. <a href="https://grocerr.vercel.app/">Grocer</a> got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
+  'I build things I wish existed. <a href="https://grocerr.vercel.app/">Grocer</a> is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
 
 const SOCIAL_ICONS = {
   LinkedIn: { src: "./linkedin.svg", width: 16, height: 16 },
