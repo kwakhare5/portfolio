@@ -1,11 +1,5 @@
 const PROFILE_BIO_HTML =
-  'I build things I wish existed. Grocer is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
-
-const SOCIAL_ICONS = {
-  LinkedIn: { src: "./linkedin.svg", width: 16, height: 16 },
-  X: { src: "./x.svg", width: 16, height: 16 },
-  Email: { src: "./gmail.svg", width: 18, height: 14 },
-};
+  'I build things I wish existed.<br/>\n<a href="https://grocerr.vercel.app/">Grocer</a> got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
 
 export function escapeHtml(value) {
   return String(value)
@@ -15,13 +9,8 @@ export function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function renderSocialLink(name, url, icon) {
-  const safeUrl = escapeHtml(url);
-  const safeName = escapeHtml(name);
-  if (!icon) {
-    return `<a href="${safeUrl}">${safeName}</a>`;
-  }
-  return `<a href="${safeUrl}"><img src="${icon.src}" width="${icon.width}" height="${icon.height}" align="absmiddle" alt="${safeName}" /> ${safeName}</a>`;
+function renderSocialLink(name, url) {
+  return `<a href="${escapeHtml(url)}">${escapeHtml(name)}</a>`;
 }
 
 /**
@@ -29,11 +18,11 @@ function renderSocialLink(name, url, icon) {
  */
 export function renderProfileReadme(data) {
   const socialLinks = [
-    renderSocialLink("Portfolio", data.url, { src: "./me.webp", width: 16, height: 16 }),
+    renderSocialLink("Portfolio", data.url),
     ...data.contact.socials
       .filter((item) => item.name.toLowerCase() !== "github")
-      .map((item) => renderSocialLink(item.name, item.url, SOCIAL_ICONS[item.name])),
-  ].join(" &nbsp;•&nbsp;\n");
+      .map((item) => renderSocialLink(item.name, item.url)),
+  ].join(" &nbsp;·&nbsp;\n");
 
   return `<div align="center">
 

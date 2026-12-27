@@ -4,7 +4,7 @@ export const DATA = {
   name: "Karan Wakhare",
   url: "https://karan30.vercel.app",
   description:
-    "Karan Wakhare is an AI engineer and full stack developer in Pune. He builds AI agents, developer tools, and desktop apps including Beam, Grocer, Git for Prompts, and Recall.",
+    "Karan Wakhare builds things he wishes existed, including Grocer, Recall, Beam, and Git for Prompts.",
   bio: [
     "I build things I wish existed. Grocer is one of them, which got me into the Swiggy Builder Club.",
   ],
@@ -16,7 +16,7 @@ export const DATA = {
       slug: "grocer",
       summary: "Telegram grocery agent for Instamart",
       oneLiner:
-        "Text Grocer your grocery list on Telegram and it builds your Instamart cart after checking live stock.",
+        "Swiggy Instamart on Telegram. Everyday grocery shopping by text.",
       liveUrl: "https://grocerr.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Grocer",
       stack: ["Python", "FastAPI", "Swiggy Instamart MCP", "Telegram API", "Next.js"],
@@ -31,7 +31,7 @@ export const DATA = {
       slug: "recall",
       summary: "Memory layer for teams and AI agents",
       oneLiner:
-        "A memory layer for teams and AI agents that tracks what is true right now from messy threads.",
+        "A memory layer for teams and AI agents that keeps up-to-date facts from messy threads.",
       liveUrl: "https://recal1.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/recall",
       stack: ["TypeScript"],
@@ -45,7 +45,7 @@ export const DATA = {
       slug: "beam",
       summary: "Offline Windows 11 taskbar pill",
       oneLiner:
-        "A small pill above the Windows 11 taskbar for music, quick file drops, timers, and my calendar.",
+        "A small Windows 11 taskbar pill for music, file drops, timers, and calendar.",
       liveUrl: "https://beamm.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/beam",
       stack: ["TypeScript", "Electron", "Vite", ".NET", "Windows SMTC"],
@@ -60,7 +60,7 @@ export const DATA = {
       slug: "git-for-prompts",
       summary: "Version control and evals for AI prompts",
       oneLiner:
-        "Save every prompt edit, run repeat evaluations, calibrate judges, and bisect regressions.",
+        "Version control and evals for AI prompts.",
       liveUrl: "https://gitforprompts.vercel.app/",
       githubUrl: "https://github.com/kwakhare5/Git-for-Prompts",
       stack: ["Next.js", "TypeScript", "Drizzle", "Monaco Editor", "PostgreSQL", "Tailwind CSS"],

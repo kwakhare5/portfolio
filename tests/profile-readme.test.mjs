@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import { DATA, ROLE } from "../data/resume.mjs";
 import { renderProfileReadme } from "../scripts/profile-readme.mjs";
 
+const EXPECTED_BIO_HTML =
+  '<p>I build things I wish existed.<br/>\n<a href="https://grocerr.vercel.app/">Grocer</a> got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.</p>';
+
 describe("renderProfileReadme", () => {
-  it("renders name, profile bio, and socials without projects or stack", () => {
+  it("renders name, profile bio, and plain-text socials without icons, projects, or stack", () => {
     const sample = {
       name: "Ada Lovelace",
       url: "https://ada.example.com",
@@ -39,18 +42,14 @@ describe("renderProfileReadme", () => {
     const output = renderProfileReadme(sample, "AI & Systems Engineer");
 
     assert.ok(output.includes("# Ada Lovelace"));
-    assert.ok(
-      output.includes(
-        '<p>I build things I wish existed. Grocer is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.</p>',
-      ),
-    );
+    assert.ok(output.includes(EXPECTED_BIO_HTML));
     assert.ok(!output.includes("<sub>"));
-    assert.ok(output.includes('<a href="https://ada.example.com"><img src="./me.webp"'));
-    assert.ok(output.includes('<a href="https://linkedin.com/in/ada"><img src="./linkedin.svg"'));
-    assert.ok(output.includes('<a href="https://x.com/ada"><img src="./x.svg"'));
-    assert.ok(output.includes('<a href="mailto:ada@example.com"><img src="./gmail.svg"'));
+    assert.ok(output.includes('<a href="https://ada.example.com">Portfolio</a>'));
+    assert.ok(output.includes('<a href="https://linkedin.com/in/ada">LinkedIn</a>'));
+    assert.ok(output.includes('<a href="https://x.com/ada">X</a>'));
+    assert.ok(output.includes('<a href="mailto:ada@example.com">Email</a>'));
+    assert.ok(!output.includes("<img "));
     assert.ok(!output.includes('href="https://github.com/ada"'));
-    assert.ok(!output.includes('width="96" height="96"'));
     assert.ok(!output.includes("## builds"));
     assert.ok(!output.includes("## Stack & Tooling"));
     assert.ok(!output.includes("Engine"));
@@ -60,12 +59,8 @@ describe("renderProfileReadme", () => {
     const output = renderProfileReadme(DATA, ROLE);
 
     assert.ok(output.includes(`# ${DATA.name}`));
-    assert.ok(
-      output.includes(
-        '<p>I build things I wish existed. Grocer is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.</p>',
-      ),
-    );
-    assert.ok(!output.includes('width="96" height="96"'));
+    assert.ok(output.includes(EXPECTED_BIO_HTML));
+    assert.ok(!output.includes("<img "));
     assert.ok(!output.includes("## builds"));
     assert.ok(!output.includes("## Stack & Tooling"));
   });
