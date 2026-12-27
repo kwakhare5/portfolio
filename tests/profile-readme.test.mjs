@@ -4,7 +4,7 @@ import { DATA, ROLE } from "../data/resume.mjs";
 import { renderProfileReadme } from "../scripts/profile-readme.mjs";
 
 describe("renderProfileReadme", () => {
-  it("renders bio, role, socials, projects, and stack from resume data", () => {
+  it("renders bio, role, socials, and projects from resume data", () => {
     const sample = {
       name: "Ada Lovelace",
       url: "https://ada.example.com",
@@ -61,9 +61,10 @@ describe("renderProfileReadme", () => {
         "- **[Engine](https://engine.example.com)** (`Python`, `TypeScript`, `SQLite`) · Analytical engine planner.",
       ),
     );
+    assert.ok(output.includes("## builds"));
     assert.ok(output.includes("- **[Notes](https://github.com/ada/notes)** (`Rust`) · Markdown notes."));
-    assert.ok(output.includes("- **Languages:** ![Python]("));
-    assert.ok(output.includes("![TypeScript]("));
+    assert.ok(!output.includes('width="96" height="96"'));
+    assert.ok(!output.includes("## Stack & Tooling"));
   });
 
   it("syncs the real portfolio DATA and ROLE cleanly", () => {
@@ -79,11 +80,7 @@ describe("renderProfileReadme", () => {
       assert.ok(output.includes(`**[${project.title}]`));
       assert.ok(output.includes(project.oneLiner));
     }
-    for (const group of DATA.coreStack) {
-      assert.ok(output.includes(`- **${group.category}:**`));
-      for (const item of group.items) {
-        assert.ok(output.includes(`![${item}](`));
-      }
-    }
+    assert.ok(!output.includes('width="96" height="96"'));
+    assert.ok(!output.includes("## Stack & Tooling"));
   });
 });
