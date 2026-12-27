@@ -215,6 +215,6 @@ export const DATA = {
 };
 
 export const ROLE = "AI Engineer & Full Stack Developer";
-export const SITE_NAME = `${DATA.name} Portfolio`;
-export const SITE_TITLE = `${DATA.name} | ${ROLE}`;
+export const SITE_NAME = DATA.name;
+export const SITE_TITLE = DATA.name;
 export const SITE_DESCRIPTION = DATA.description;
