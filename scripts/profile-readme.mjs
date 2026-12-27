@@ -12,19 +12,6 @@ export function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function extractGitHubHandle(socials) {
-  const github = socials.find((item) => item.name.toLowerCase() === "github");
-  if (!github) return null;
-
-  try {
-    const parsed = new URL(github.url);
-    const segment = parsed.pathname.split("/").filter(Boolean)[0];
-    return segment ?? null;
-  } catch {
-    return null;
-  }
-}
-
 function renderSocialLink(name, url, icon) {
   const safeUrl = escapeHtml(url);
   const safeName = escapeHtml(name);
@@ -44,11 +31,7 @@ function splitBioLines(bio) {
 /**
  * Generates the GitHub profile README from the portfolio's centralized resume data.
  */
-export function renderProfileReadme(data, role) {
-  const handle = extractGitHubHandle(data.contact.socials);
-  const subtitleParts = [handle, role].filter(Boolean);
-  const subtitle = subtitleParts.map(escapeHtml).join(" &nbsp;·&nbsp; ");
-
+export function renderProfileReadme(data) {
   const bioText = splitBioLines(data.bio).map(escapeHtml).join("<br/>\n");
 
   const socialLinks = [
@@ -73,8 +56,7 @@ export function renderProfileReadme(data, role) {
 
 # ${escapeHtml(data.name)}
 
-<p>${bioText}<br/>
-<sub>${subtitle}</sub></p>
+<p>${bioText}</p>
 
 ${socialLinks}
 

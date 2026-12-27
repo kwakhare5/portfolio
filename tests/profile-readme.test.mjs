@@ -50,7 +50,7 @@ describe("renderProfileReadme", () => {
 
     assert.ok(output.includes("# Ada Lovelace"));
     assert.ok(output.includes("builds engines &amp; FastAPI v0.1.1 apps.<br/>\nwrites notes in Pune."));
-    assert.ok(output.includes("<sub>ada &nbsp;·&nbsp; AI &amp; Systems Engineer</sub>"));
+    assert.ok(!output.includes("<sub>"));
     assert.ok(output.includes('<a href="https://ada.example.com"><img src="./me.webp"'));
     assert.ok(output.includes('<a href="https://linkedin.com/in/ada"><img src="./linkedin.svg"'));
     assert.ok(output.includes('<a href="https://x.com/ada"><img src="./x.svg"'));
