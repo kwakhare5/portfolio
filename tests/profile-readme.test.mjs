@@ -41,7 +41,7 @@ describe("renderProfileReadme", () => {
 
     const output = renderProfileReadme(sample, "AI & Systems Engineer");
 
-    assert.ok(output.includes("### Ada Lovelace"));
+    assert.ok(output.includes("## Ada Lovelace"));
     assert.ok(output.includes(EXPECTED_BIO_HTML));
     assert.ok(!output.includes("<sub>"));
     assert.ok(output.includes('<a href="https://ada.example.com"><img src="./me.webp"'));
@@ -58,7 +58,7 @@ describe("renderProfileReadme", () => {
   it("syncs the real portfolio DATA and ROLE cleanly", () => {
     const output = renderProfileReadme(DATA, ROLE);
 
-    assert.ok(output.includes(`### ${DATA.name}`));
+    assert.ok(output.includes(`## ${DATA.name}`));
     assert.ok(output.includes(EXPECTED_BIO_HTML));
     assert.ok(output.includes('src="./me.webp"'));
     assert.ok(output.includes('src="./x.svg"'));

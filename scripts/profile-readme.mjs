@@ -37,7 +37,7 @@ export function renderProfileReadme(data) {
 
   return `<div align="center">
 
-### ${escapeHtml(data.name)}
+## ${escapeHtml(data.name)}
 
 <p>${PROFILE_BIO_HTML}</p>
 
