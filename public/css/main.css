@@ -807,6 +807,26 @@ section[id] {
   }
 }
 
+.build-example {
+  color: var(--muted-foreground);
+}
+
+.build-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.build-list li {
+  padding-left: 2px;
+}
+
+.build-list li::marker {
+  color: var(--muted-foreground);
+}
+
 .build-stack-line {
   padding-top: 4px;
   color: var(--muted-foreground);

@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Grocer | Karan Wakhare</title>
-  <meta name="description" content="Swiggy Instamart on Telegram. Everyday grocery shopping by text." />
+  <meta name="description" content="Order Swiggy Instamart groceries by sending a text on Telegram." />
   <link rel="canonical" href="https://karan30.vercel.app/builds/grocer" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="Grocer | Karan Wakhare" />
-  <meta property="og:description" content="Swiggy Instamart on Telegram. Everyday grocery shopping by text." />
+  <meta property="og:description" content="Order Swiggy Instamart groceries by sending a text on Telegram." />
   <meta property="og:url" content="https://karan30.vercel.app/builds/grocer" />
   <meta property="og:site_name" content="Karan Wakhare" />
   <meta property="og:locale" content="en_US" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Grocer | Karan Wakhare" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Grocer | Karan Wakhare" />
-  <meta name="twitter:description" content="Swiggy Instamart on Telegram. Everyday grocery shopping by text." />
+  <meta name="twitter:description" content="Order Swiggy Instamart groceries by sending a text on Telegram." />
   <meta name="twitter:image" content="https://karan30.vercel.app/me-og.png" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
@@ -54,7 +54,8 @@
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">Grocer</h1>
-        <p class="text-body">Swiggy Instamart on Telegram. Everyday grocery shopping by text.</p>
+        <p class="text-body">Order Swiggy Instamart groceries by sending a text on Telegram.</p>
+        <p class="build-example">Text &quot;milk and bread&quot; → see live Swiggy prices → tap to add.</p>
         <div class="build-actions">
           <a href="https://grocerr.vercel.app/" target="_blank" rel="noopener noreferrer" class="action-link touch-hit focus-ring">
             <span aria-hidden="true" class="action-dot"></span>
@@ -77,7 +78,20 @@
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>why</span>
           </h2>
-          <p class="text-body">When one item goes out of stock or a pack size changes, grocery apps often force you to rebuild the cart. Grocer takes a plain Telegram list, checks live inventory, and suggests real swaps before checkout.</p>
+          <p class="text-body">Grocery apps take too many taps when you already know what you want. Grocer lets you shop Swiggy Instamart over a quick chat.</p>
+        </section>
+        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>what it does</span>
+          </h2>
+          <ul class="build-list text-body">
+            <li>Search in English or Hinglish, even with typos.</li>
+            <li>Add, remove, or clear cart items with quick buttons.</li>
+            <li>Pick a saved delivery address.</li>
+            <li>Check past orders, track delivery, or reorder in a tap.</li>
+            <li>Review your full Swiggy bill with a ₹1,000 order cap.</li>
+          </ul>
         </section>
 
         <section class="section-block">
@@ -86,10 +100,13 @@
             <span>how</span>
           </h2>
           <div class="prose-stack text-body">
-            <p>The AI only parses the message. A Python server checks live stock, prices, and coupons through Swiggy Instamart MCP, caps orders at ₹1,000, deletes cart and address data after 24 hours, and waits for your tap in Telegram before ordering.</p>
-            <p>Checkout is wired up and tested across 293 checks, though no real order has been placed with it yet.</p>
+            <ul class="build-list text-body">
+            <li>AI only understands your message. All prices, stock, and orders come straight from Swiggy.</li>
+            <li>Simple actions like cart and orders skip AI for faster replies.</li>
+            <li>Your login stays encrypted, and phone numbers or emails are never sent to AI.</li>
+          </ul>
             <p class="build-stack-line">
-              <span class="text-body">built with</span> Python, FastAPI, Swiggy Instamart MCP, Telegram API, Next.js
+              <span class="text-body">built with</span> Python, FastAPI, PostgreSQL, Swiggy MCP, Telegram, Groq
             </p>
           </div>
         </section>
@@ -105,10 +122,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Memory layer for teams and AI agents</span>
+            <span class="row-summary">Tracks current decisions from messy threads</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">A memory layer for teams and AI agents that keeps up-to-date facts from messy threads.</p>
+            <p class="row-preview-desc">Turns messy team chats and issues into a clear list of what is true right now.</p>
           </div>
         </div>
           <div class="row-item">
@@ -118,10 +135,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Offline Windows 11 taskbar pill</span>
+            <span class="row-summary">Windows 11 floating pill for daily tools</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">A small Windows 11 taskbar pill for music, file drops, timers, and calendar.</p>
+            <p class="row-preview-desc">A small Windows 11 pill for music, files, clipboard, timers, and calendar.</p>
           </div>
         </div>
           <div class="row-item">
@@ -131,10 +148,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Version control and evals for AI prompts</span>
+            <span class="row-summary">Version control and tests for AI prompts</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">Version control and evals for AI prompts.</p>
+            <p class="row-preview-desc">Save versions of AI prompts and test if edits actually make them better.</p>
           </div>
         </div>
         </div>

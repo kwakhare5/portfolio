@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Git for Prompts | Karan Wakhare</title>
-  <meta name="description" content="Version control and evals for AI prompts." />
+  <meta name="description" content="Save versions of AI prompts and test if edits actually make them better." />
   <link rel="canonical" href="https://karan30.vercel.app/builds/git-for-prompts" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="Git for Prompts | Karan Wakhare" />
-  <meta property="og:description" content="Version control and evals for AI prompts." />
+  <meta property="og:description" content="Save versions of AI prompts and test if edits actually make them better." />
   <meta property="og:url" content="https://karan30.vercel.app/builds/git-for-prompts" />
   <meta property="og:site_name" content="Karan Wakhare" />
   <meta property="og:locale" content="en_US" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Git for Prompts | Karan Wakhare" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Git for Prompts | Karan Wakhare" />
-  <meta name="twitter:description" content="Version control and evals for AI prompts." />
+  <meta name="twitter:description" content="Save versions of AI prompts and test if edits actually make them better." />
   <meta name="twitter:image" content="https://karan30.vercel.app/me-og.png" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
@@ -54,7 +54,8 @@
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">Git for Prompts</h1>
-        <p class="text-body">Version control and evals for AI prompts.</p>
+        <p class="text-body">Save versions of AI prompts and test if edits actually make them better.</p>
+        <p class="build-example">Save a prompt change → test it on past cases → see if it improved or broke.</p>
         <div class="build-actions">
           <a href="https://gitforprompts.vercel.app/" target="_blank" rel="noopener noreferrer" class="action-link touch-hit focus-ring">
             <span aria-hidden="true" class="action-dot"></span>
@@ -77,7 +78,20 @@
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>why</span>
           </h2>
-          <p class="text-body">Prompts usually end up in loose text files where a small edit quietly breaks the output or raises token cost. Git for Prompts brings version commits and side-by-side diffs to prompt templates, model settings, and expected outputs.</p>
+          <p class="text-body">Small prompt edits can quietly break an AI app or raise costs. Git for Prompts helps you track every change and prove whether it helped.</p>
+        </section>
+        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>what it does</span>
+          </h2>
+          <ul class="build-list text-body">
+            <li>Save prompt, model, and output settings together with side-by-side diffs.</li>
+            <li>Run each test multiple times to catch flaky results and provider errors.</li>
+            <li>Compare two versions to see if the new one is better, worse, or unclear.</li>
+            <li>Check if an AI grader actually agrees with human labels.</li>
+            <li>Find the exact prompt change that caused a drop, plus cost and speed.</li>
+          </ul>
         </section>
 
         <section class="section-block">
@@ -86,10 +100,13 @@
             <span>how</span>
           </h2>
           <div class="prose-stack text-body">
-            <p>The CLI runs offline against a local database, executes repeat evaluations across Groq, OpenAI, Anthropic, and Ollama, calibrates judge scoring, and lets you bisect regressions to the exact commit. To share versions, the web studio syncs to Postgres with hashed API keys and signed webhooks.</p>
-            <p>It also connects to Claude Desktop or Cursor over MCP, with tests running against a real Postgres database.</p>
+            <ul class="build-list text-body">
+            <li>CLI runs locally on your machine; the web app syncs versions for sharing.</li>
+            <li>Tested on real prompt history from Grocer across 36 test cases.</li>
+            <li>Works with Groq and OpenRouter models.</li>
+          </ul>
             <p class="build-stack-line">
-              <span class="text-body">built with</span> Next.js, TypeScript, Drizzle, Monaco Editor, PostgreSQL, Tailwind CSS
+              <span class="text-body">built with</span> Next.js, TypeScript, Drizzle, PostgreSQL, SQLite, Groq, OpenRouter
             </p>
           </div>
         </section>
@@ -105,10 +122,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Telegram grocery agent for Instamart</span>
+            <span class="row-summary">Swiggy Instamart on Telegram</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">Swiggy Instamart on Telegram. Everyday grocery shopping by text.</p>
+            <p class="row-preview-desc">Order Swiggy Instamart groceries by sending a text on Telegram.</p>
           </div>
         </div>
           <div class="row-item">
@@ -118,10 +135,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Memory layer for teams and AI agents</span>
+            <span class="row-summary">Tracks current decisions from messy threads</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">A memory layer for teams and AI agents that keeps up-to-date facts from messy threads.</p>
+            <p class="row-preview-desc">Turns messy team chats and issues into a clear list of what is true right now.</p>
           </div>
         </div>
           <div class="row-item">
@@ -131,10 +148,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Offline Windows 11 taskbar pill</span>
+            <span class="row-summary">Windows 11 floating pill for daily tools</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">A small Windows 11 taskbar pill for music, file drops, timers, and calendar.</p>
+            <p class="row-preview-desc">A small Windows 11 pill for music, files, clipboard, timers, and calendar.</p>
           </div>
         </div>
         </div>

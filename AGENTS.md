@@ -17,10 +17,11 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Environment variable names: None required.
 
 ## 3. Project rules
-- Data contract: `data/resume.mjs` is the centralized portfolio data source (`Grocer`, `Outpost`, `Git for Prompts`, `Beam`). Run `pnpm build` after edits to update `public/*.html` and `public/sitemap.xml`, and `pnpm sync:profile` to update the GitHub profile README.
+- Data contract: `data/resume.mjs` is the centralized portfolio data source (`Grocer`, `Recall`, `Beam`, `Git for Prompts`). Run `pnpm build` after edits to update `public/*.html` and `public/sitemap.xml`, and `pnpm sync:profile` to update the GitHub profile README.
 - Invariants and gotchas:
   - Human Voice & No Slop (Strict): Everything must read cleanly and naturally—use plain first-person ("I") in About/bio (and personal origin stories like Beam), and direct everyday English about the product itself on project pages.
-    - No forced templates or robotic symmetry (do not pad builds into identical Problem / Architecture / 5-bullet Highlights blocks; use short natural `# why` and `# how` paragraphs and cut anything repetitive).
+    - Simple, YC-style copy everywhere (all pages, whole project): use short, plain sentences and limited words so any visitor understands it in seconds. No unnecessary jargon, model names, internal flags, or dense technical terms unless essential (save stack names for `built with`).
+    - Keep build pages scannable and natural: a 1-line `example` flow in the header, short `# why`, and tight bullet points under `# what it does` and `# how`. Cut anything repetitive.
     - No buzzwords, filler openers, em-dashes (`—`), or hype; state plainly what it does, why it works that way, and what is still rough or unfinished.
     - Keep UI minimal: if a label, heading, or section adds no real value for the reader, remove it.
   - [2026-12-10] Light palette uses warm paper `#fdfdfc` with `#26241f` / `#4a463f` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#d4d4d4` ink and `#525252` `--rule`.

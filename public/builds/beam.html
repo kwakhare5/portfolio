@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Beam | Karan Wakhare</title>
-  <meta name="description" content="A small Windows 11 taskbar pill for music, file drops, timers, and calendar." />
+  <meta name="description" content="A small Windows 11 pill for music, files, clipboard, timers, and calendar." />
   <link rel="canonical" href="https://karan30.vercel.app/builds/beam" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="Beam | Karan Wakhare" />
-  <meta property="og:description" content="A small Windows 11 taskbar pill for music, file drops, timers, and calendar." />
+  <meta property="og:description" content="A small Windows 11 pill for music, files, clipboard, timers, and calendar." />
   <meta property="og:url" content="https://karan30.vercel.app/builds/beam" />
   <meta property="og:site_name" content="Karan Wakhare" />
   <meta property="og:locale" content="en_US" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Beam | Karan Wakhare" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Beam | Karan Wakhare" />
-  <meta name="twitter:description" content="A small Windows 11 taskbar pill for music, file drops, timers, and calendar." />
+  <meta name="twitter:description" content="A small Windows 11 pill for music, files, clipboard, timers, and calendar." />
   <meta name="twitter:image" content="https://karan30.vercel.app/me-og.png" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
@@ -54,7 +54,8 @@
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">Beam</h1>
-        <p class="text-body">A small Windows 11 taskbar pill for music, file drops, timers, and calendar.</p>
+        <p class="text-body">A small Windows 11 pill for music, files, clipboard, timers, and calendar.</p>
+        <p class="build-example">Press Alt+Space → check your next meeting, pause music, or grab a recent clip.</p>
         <div class="build-actions">
           <a href="https://beamm.vercel.app/" target="_blank" rel="noopener noreferrer" class="action-link touch-hit focus-ring">
             <span aria-hidden="true" class="action-dot"></span>
@@ -77,7 +78,20 @@
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>why</span>
           </h2>
-          <p class="text-body">I got tired of switching apps just to pause music, start a timer, or grab a file I had just saved, so I built a tiny pill that stays above the taskbar and opens with Alt+Space.</p>
+          <p class="text-body">I got tired of switching apps just to pause music, start a timer, or grab an old copy-paste. Beam puts all of it one shortcut away.</p>
+        </section>
+        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>what it does</span>
+          </h2>
+          <ul class="build-list text-body">
+            <li>Today view with your next event, focus timer, music, and recent clip.</li>
+            <li>Calendar reminders and one-click meeting join links.</li>
+            <li>File shelf and recent downloads in one place.</li>
+            <li>Searchable clipboard history with pins and ignored apps.</li>
+            <li>Media controls and quick search across everything.</li>
+          </ul>
         </section>
 
         <section class="section-block">
@@ -86,10 +100,13 @@
             <span>how</span>
           </h2>
           <div class="prose-stack text-body">
-            <p>It hooks into Windows SMTC for media playback, lets you drag files straight into Explorer, hides itself in fullscreen, and stays completely offline at around 90 MB of memory.</p>
-            <p>v0.1.1 is out with a Windows installer, and the live link runs an interactive demo in the browser.</p>
+            <ul class="build-list text-body">
+            <li>Runs on Windows 11 with a small helper for system media controls.</li>
+            <li>Clipboard, files, and cached events stay on your PC.</li>
+            <li>Works from the keyboard with Alt+Space, /, and Ctrl+1 to 5.</li>
+          </ul>
             <p class="build-stack-line">
-              <span class="text-body">built with</span> TypeScript, Electron, Vite, .NET, Windows SMTC
+              <span class="text-body">built with</span> TypeScript, Electron, C#, .NET 10, SQLite
             </p>
           </div>
         </section>
@@ -105,10 +122,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Telegram grocery agent for Instamart</span>
+            <span class="row-summary">Swiggy Instamart on Telegram</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">Swiggy Instamart on Telegram. Everyday grocery shopping by text.</p>
+            <p class="row-preview-desc">Order Swiggy Instamart groceries by sending a text on Telegram.</p>
           </div>
         </div>
           <div class="row-item">
@@ -118,10 +135,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Memory layer for teams and AI agents</span>
+            <span class="row-summary">Tracks current decisions from messy threads</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">A memory layer for teams and AI agents that keeps up-to-date facts from messy threads.</p>
+            <p class="row-preview-desc">Turns messy team chats and issues into a clear list of what is true right now.</p>
           </div>
         </div>
           <div class="row-item">
@@ -131,10 +148,10 @@
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="row-arrow"><path d="M3.5 8.5 8.5 3.5" /><path d="M4.5 3.5h4v4" /></svg>
             </span>
             <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">Version control and evals for AI prompts</span>
+            <span class="row-summary">Version control and tests for AI prompts</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">Version control and evals for AI prompts.</p>
+            <p class="row-preview-desc">Save versions of AI prompts and test if edits actually make them better.</p>
           </div>
         </div>
         </div>

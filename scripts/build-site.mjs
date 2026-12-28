@@ -347,6 +347,13 @@ function renderArtifactsPage() {
   });
 }
 
+function renderBulletList(items) {
+  const rows = items.map((item) => `<li>${esc(item)}</li>`).join("\n            ");
+  return `<ul class="build-list text-body">
+            ${rows}
+          </ul>`;
+}
+
 function renderBuildPage(project) {
   const fullTitle = `${project.title} | ${DATA.name}`;
   const otherProjects = DATA.featuredProjects.filter((item) => item.slug !== project.slug);
@@ -369,7 +376,20 @@ function renderBuildPage(project) {
           </a>`
     : "";
 
-  const howParagraphs = project.how.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+  const exampleLine = project.example
+    ? `<p class="build-example">${esc(project.example)}</p>`
+    : "";
+
+  const whatItDoesSection = project.whatItDoes?.length
+    ? `\n        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>what it does</span>
+          </h2>
+          ${renderBulletList(project.whatItDoes)}
+        </section>`
+    : "";
+
   const otherRows = otherProjects.map(renderProjectRow).join("\n          ");
 
   const body = `<main class="stack-sub">
@@ -384,6 +404,7 @@ function renderBuildPage(project) {
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(project.title)}</h1>
         <p class="text-body">${esc(project.oneLiner)}</p>
+        ${exampleLine}
         <div class="build-actions">
           ${liveLink}
           ${githubLink}
@@ -397,7 +418,7 @@ function renderBuildPage(project) {
             <span>why</span>
           </h2>
           <p class="text-body">${esc(project.why)}</p>
-        </section>
+        </section>${whatItDoesSection}
 
         <section class="section-block">
           <h2 class="section-heading section-heading--green">
@@ -405,7 +426,7 @@ function renderBuildPage(project) {
             <span>how</span>
           </h2>
           <div class="prose-stack text-body">
-            ${howParagraphs}
+            ${renderBulletList(project.how)}
             <p class="build-stack-line">
               <span class="text-body">built with</span> ${esc(project.stack.join(", "))}
             </p>
