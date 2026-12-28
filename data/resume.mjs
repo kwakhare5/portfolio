@@ -62,6 +62,31 @@ export const DATA = {
       ],
     },
     {
+      title: "Latch",
+      slug: "latch",
+      summary: "Stops AI agents from double-booking",
+      oneLiner:
+        "Stops AI agents and slow networks from double-booking tables or losing your receipt.",
+      example:
+        'Tap "Book" twice or hit a timeout → only 1 booking goes through → receipt saved forever.',
+      liveUrl: "https://latchh.vercel.app/",
+      githubUrl: "https://github.com/kwakhare5/Latch",
+      stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Gemini", "Swiggy Dineout MCP"],
+      why: "Swiggy Dineout lets AI agents double-book if a request retries, and has no way to list past bookings if you lose the order ID. Latch sits in front to make every booking safe and traceable.",
+      whatItDoes: [
+        "Blocks double-taps and retries so one request makes at most one booking.",
+        "Saves every booking attempt and receipt in a permanent history.",
+        "Works with both buttons and AI chat through the same safety layer.",
+        "Checks unclear bookings safely instead of booking again.",
+        "Includes a test demo for double-taps, timeouts, and crashes.",
+      ],
+      how: [
+        "Saves each booking attempt to the database before calling Swiggy.",
+        "Marks timed-out or crashed bookings as unclear and never retries them blindly.",
+        "Checks booking status directly when a response is missed.",
+      ],
+    },
+    {
       title: "Beam",
       slug: "beam",
       summary: "Windows 11 floating pill for daily tools",
