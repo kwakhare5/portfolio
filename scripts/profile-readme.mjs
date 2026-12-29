@@ -1,11 +1,10 @@
-const SWIGGY_BUILDERS_URL = "https://mcp.swiggy.com/builders/";
-const DEFAULT_GROCER_URL = "https://grocerr.vercel.app/";
-
 function renderBioHtml(data) {
-  const grocerUrl =
-    data.featuredProjects?.find((project) => project.slug === "grocer")?.liveUrl ||
-    DEFAULT_GROCER_URL;
-  return `i build things i wish existed. mostly AI that does the boring stuff so i don't have to,<br />like <a href="${escapeHtml(grocerUrl)}">Grocer</a>, which got me into the <a href="${SWIGGY_BUILDERS_URL}">Swiggy Builder Club</a>.`;
+  const { lead, featuredSlug, clubName, clubUrl } = data.bio;
+  const featured = data.featuredProjects?.find((project) => project.slug === featuredSlug);
+  const featuredLink = featured
+    ? `<a href="${escapeHtml(featured.liveUrl)}">${escapeHtml(featured.title)}</a>`
+    : escapeHtml(featuredSlug);
+  return `${escapeHtml(lead)}<br />like ${featuredLink}, which got me into the <a href="${escapeHtml(clubUrl)}">${escapeHtml(clubName)}</a>.`;
 }
 
 const SOCIAL_ICONS = {

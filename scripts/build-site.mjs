@@ -201,9 +201,11 @@ function renderHomePage() {
 
   const buildsMarkup = DATA.featuredProjects.map(renderProjectRow).join("\n        ");
 
-  const grocerUrl =
-    DATA.featuredProjects.find((project) => project.slug === "grocer")?.liveUrl ||
-    "https://grocerr.vercel.app/";
+  const { lead, featuredSlug, clubName, clubUrl } = DATA.bio;
+  const featured = DATA.featuredProjects.find((project) => project.slug === featuredSlug);
+  const featuredLink = featured
+    ? `<a href="${esc(featured.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">${esc(featured.title)}</a>`
+    : esc(featuredSlug);
 
   const body = `<main class="stack-main">
       <!-- 1. Header & Identity -->
@@ -234,10 +236,10 @@ function renderHomePage() {
 
           <div class="prose-stack text-body">
             <p>
-              i build things i wish existed. mostly AI that does the boring stuff so i don't have to, like
-              <a href="${esc(grocerUrl)}" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">Grocer</a>,
+              ${esc(lead)} like
+              ${featuredLink},
               which got me into the
-              <a href="https://mcp.swiggy.com/builders/" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />Swiggy Builder Club</a>.
+              <a href="${esc(clubUrl)}" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />${esc(clubName)}</a>.
             </p>
             <p>
               find me on ${socialsMarkup}.
@@ -318,7 +320,7 @@ function renderHomePage() {
 }
 
 function renderArtifactsPage() {
-  const description = "photos from my trips to Dubai, Singapore, Abu Dhabi, Udaipur, and Pune.";
+  const description = DATA.artifactsDescription;
   const title = `artifacts | ${DATA.name}`;
 
   const body = `<main class="stack-sub">

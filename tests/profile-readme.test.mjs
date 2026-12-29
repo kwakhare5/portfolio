@@ -12,6 +12,12 @@ describe("renderProfileReadme", () => {
       name: "Ada Lovelace",
       url: "https://ada.example.com",
       description: "Sample description",
+      bio: {
+        lead: "i build things i wish existed.",
+        featuredSlug: "grocer",
+        clubName: "Swiggy Builder Club",
+        clubUrl: "https://mcp.swiggy.com/builders/",
+      },
       avatarUrl: "/me-avatar.webp",
       featuredProjects: [
         {

@@ -1,9 +1,18 @@
 /** Centralized portfolio data source (also synced to GitHub profile README). */
 
+export const ROLE = "AI Engineer";
+
 export const DATA = {
   name: "Karan Wakhare",
   url: "https://karan30.vercel.app",
-  description: "Karan Wakhare, AI Engineer.",
+  bio: {
+    lead: "i build things i wish existed. mostly AI that does the boring stuff so i don't have to,",
+    featuredSlug: "grocer",
+    clubName: "Swiggy Builder Club",
+    clubUrl: "https://mcp.swiggy.com/builders/",
+  },
+  artifactsDescription:
+    "photos from my trips to Dubai, Singapore, Abu Dhabi, Udaipur, and Pune.",
   avatarUrl: "/me-avatar.webp",
 
   featuredProjects: [
@@ -257,7 +266,6 @@ export const DATA = {
   },
 };
 
-export const ROLE = "AI Engineer";
 export const SITE_NAME = DATA.name;
 export const SITE_TITLE = `${DATA.name} | ${ROLE}`;
-export const SITE_DESCRIPTION = DATA.description;
+export const SITE_DESCRIPTION = `${DATA.name}, ${ROLE}.`;
