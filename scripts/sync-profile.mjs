@@ -9,7 +9,7 @@ const rootDir = path.resolve(__dirname, "..");
 const resumePath = path.join(rootDir, "data/resume.mjs");
 const rendererPath = path.join(rootDir, "scripts/profile-readme.mjs");
 
-const [{ DATA, ROLE }, { renderProfileReadme }] = await Promise.all([
+const [{ DATA }, { renderProfileReadme }] = await Promise.all([
   import(pathToFileURL(resumePath).href),
   import(pathToFileURL(rendererPath).href),
 ]);
@@ -23,8 +23,6 @@ if (!fs.existsSync(profileReadmePath)) {
   process.exit(0);
 }
 
-const content = renderProfileReadme(DATA, ROLE);
+const content = renderProfileReadme(DATA);
 fs.writeFileSync(profileReadmePath, content, "utf-8");
-console.log(
-  `[sync:profile] Successfully synced ${DATA.featuredProjects.length} projects and stack to ${profileReadmePath}`,
-);
+console.log(`[sync:profile] Successfully synced name, bio, and socials to ${profileReadmePath}`);

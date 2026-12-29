@@ -23,7 +23,7 @@ function renderDiagonalArrow(cls) {
 }
 
 function renderModeToggle() {
-  return `<button type="button" data-theme-toggle aria-label="Toggle theme" title="Toggle theme" class="theme-toggle focus-ring">
+  return `<button type="button" data-theme-toggle aria-label="toggle theme" title="toggle theme" class="theme-toggle focus-ring">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-sun">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2" /><path d="M12 20v2" />
@@ -72,7 +72,7 @@ function renderPhotoGrid(photos, variant) {
       (photo, index) => `<figure>
           <button type="button" data-photo-trigger data-photo-index="${index}" data-full-src="${esc(photo.url)}" data-caption="${esc(photo.caption)}" class="photo-btn focus-ring">
             <div class="photo-frame">
-              <img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption || `Photo ${index + 1}`)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async" class="photo-img" />
+              <img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption || `photo ${index + 1}`)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async" class="photo-img" />
             </div>
             <p class="photo-caption">
               <span class="link-rule">${esc(photo.caption)}</span>
@@ -99,18 +99,18 @@ function renderPhotoGrid(photos, variant) {
       <div class="${gridClass}">
         ${cards}
       </div>${moreRow}
-      <div hidden role="dialog" aria-modal="true" aria-label="Enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
+      <div hidden role="dialog" aria-modal="true" aria-label="enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
         <div class="lightbox-topbar">
           <span data-lightbox-counter class="lightbox-counter">1 / ${photos.length}</span>
-          <button type="button" data-lightbox-close class="lightbox-nav-btn lightbox-close focus-ring" aria-label="Close preview">
+          <button type="button" data-lightbox-close class="lightbox-nav-btn lightbox-close focus-ring" aria-label="close preview">
             <span aria-hidden="true" class="lightbox-glyph">×</span>
           </button>
         </div>
         <div class="lightbox-arrows">
-          <button type="button" data-lightbox-prev class="lightbox-nav-btn lightbox-arrow-btn lightbox-prev focus-ring" aria-label="Previous photo">
+          <button type="button" data-lightbox-prev class="lightbox-nav-btn lightbox-arrow-btn lightbox-prev focus-ring" aria-label="previous photo">
             <span aria-hidden="true" class="lightbox-glyph">‹</span>
           </button>
-          <button type="button" data-lightbox-next class="lightbox-nav-btn lightbox-arrow-btn lightbox-next focus-ring" aria-label="Next photo">
+          <button type="button" data-lightbox-next class="lightbox-nav-btn lightbox-arrow-btn lightbox-next focus-ring" aria-label="next photo">
             <span aria-hidden="true" class="lightbox-glyph">›</span>
           </button>
         </div>
@@ -201,6 +201,10 @@ function renderHomePage() {
 
   const buildsMarkup = DATA.featuredProjects.map(renderProjectRow).join("\n        ");
 
+  const grocerUrl =
+    DATA.featuredProjects.find((project) => project.slug === "grocer")?.liveUrl ||
+    "https://grocerr.vercel.app/";
+
   const body = `<main class="stack-main">
       <!-- 1. Header & Identity -->
       <section class="hero-group">
@@ -231,7 +235,7 @@ function renderHomePage() {
           <div class="prose-stack text-body">
             <p>
               i build things i wish existed. mostly AI that does the boring stuff so i don't have to, like
-              <a href="https://grocerr.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">Grocer</a>,
+              <a href="${esc(grocerUrl)}" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">Grocer</a>,
               which got me into the
               <a href="https://mcp.swiggy.com/builders/" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />Swiggy Builder Club</a>.
             </p>
@@ -437,7 +441,7 @@ function renderBuildPage(project) {
         </section>
       </div>
 
-      <nav class="other-builds section-gap-top" aria-label="Other builds">
+      <nav class="other-builds section-gap-top" aria-label="other builds">
         <p class="other-builds-label">other builds</p>
         <div class="rows-spotlight rows-list other-builds-list">
           ${otherRows}

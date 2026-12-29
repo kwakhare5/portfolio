@@ -24,7 +24,7 @@ function syncThemeUi() {
   const dark = isDarkActive();
   const toggle = document.querySelector("[data-theme-toggle]");
   if (toggle) {
-    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    const label = dark ? "switch to light mode" : "switch to dark mode";
     toggle.setAttribute("aria-label", label);
     toggle.setAttribute("title", label);
   }
@@ -83,7 +83,7 @@ function initLocalClock() {
     if (now !== last) {
       last = now;
       timeEl.textContent = now;
-      timeEl.setAttribute("aria-label", `Local time in Pune: ${now}`);
+      timeEl.setAttribute("aria-label", `local time in Pune: ${now}`);
     }
   };
 
@@ -104,7 +104,7 @@ function initCopyEmail() {
     try {
       await navigator.clipboard.writeText(email);
       btn.setAttribute("data-copied", "true");
-      if (live) live.textContent = `Copied ${email}`;
+      if (live) live.textContent = `copied ${email}`;
 
       if (timerId !== null) window.clearTimeout(timerId);
       timerId = window.setTimeout(() => {

@@ -50,7 +50,7 @@ function initLightbox() {
     mediaEl.classList.add("lightbox-media");
 
     imgEl.src = photo.url;
-    imgEl.alt = photo.caption || `Photo ${idx + 1}`;
+    imgEl.alt = photo.caption || `photo ${idx + 1}`;
     counterEl.textContent = `${idx + 1} / ${photos.length}`;
 
     if (photo.caption) {

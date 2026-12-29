@@ -1,4 +1,4 @@
-<h1 align="center">Karan Wakhare — Portfolio</h1>
+<h1 align="center">Karan Wakhare | Portfolio</h1>
 
 <p align="center"><b>A lightweight, zero-dependency portfolio and project showcase built with plain HTML, CSS, and vanilla JavaScript.</b></p>
 
@@ -22,7 +22,7 @@
   - **Latch**: Stops AI agents from double-booking.
   - **Beam**: Windows 11 floating pill for daily tools.
   - **Git for Prompts**: Version control and tests for AI prompts.
-- **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen (`>=1280px`) floating preview cards linking to each case study (`/builds/<slug>`).
+- **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen (`>=1280px`) left-gutter text previews linking to each case study (`/builds/<slug>`).
 - **About & Socials**: AI Engineer, inline Swiggy mark, click-to-copy email, plus GitHub, X, and LinkedIn links.
 - **Top Bar**: `artifacts` link on the left, live Pune 24-hour clock, and system-aware sun/moon theme toggle without flash on load.
 - **Project Pages**: 1-line `example` flow, `# why`, `# what it does`, and `# how` with live and GitHub links, `built with` stack, and navigation between builds.
@@ -37,7 +37,7 @@
 - **Interactivity**: Vanilla ES modules (`public/js/site.js`, `heatmap.js`, `lightbox.js`)
 - **Fonts**: Self-hosted `Geist` `.woff2` (`public/fonts/`)
 - **Hosting & Analytics**: Vercel static hosting (`vercel.json`) + Vercel Web Analytics
-- **Tooling**: Node.js `>=22.6` (`node --test` + zero-dep generator/dev server) and Python Pillow (`prep-assets.py`)
+- **Tooling**: Node.js `>=22.6.0` (`node --test` + zero-dep generator/dev server) and Python Pillow (`prep-assets.py`)
 
 ---
 
@@ -66,7 +66,7 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser.
 | `pnpm build` | Regenerate static HTML pages and `sitemap.xml` from `data/resume.mjs` |
 | `pnpm test` | Run `node --test tests/*.test.mjs` |
 | `pnpm prep:assets` | Regenerate `photos/thumbs/*.webp` via Pillow |
-| `pnpm sync:profile` | Sync project data into the local GitHub profile README |
+| `pnpm sync:profile` | Sync name, bio, and socials into the local GitHub profile README |
 
 ---
 

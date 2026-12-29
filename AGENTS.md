@@ -17,7 +17,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Environment variable names: None required.
 
 ## 3. Project rules
-- Data contract: `data/resume.mjs` is the centralized portfolio data source (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`). Run `pnpm build` after edits to update `public/*.html` and `public/sitemap.xml`, and `pnpm sync:profile` to update the GitHub profile README.
+- Data contract: `data/resume.mjs` is the centralized portfolio data source (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`). Run `pnpm build` after edits to update `public/*.html` and `public/sitemap.xml`, and `pnpm sync:profile` to sync name, bio, and socials to the GitHub profile README.
 - Invariants and gotchas:
   - Human Voice & No Slop (Strict): Use plain first-person (`i`) in About/bio (and personal origin stories like Beam), and direct everyday English on project pages.
     - Lowercase copy everywhere (prose, headings, nav, summaries, captions, 404). Keep your name (`Karan Wakhare`), role (`AI Engineer`), and official names/acronyms normal case (`TypeScript`, `Python`, `Swiggy`, `Swiggy Builder Club`, `Telegram`, `Windows 11`, `GitHub`, `X`, `LinkedIn`, `Pune`, `AI`, `API`, `CLI`, project titles).

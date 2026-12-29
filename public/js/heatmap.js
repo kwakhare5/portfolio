@@ -175,11 +175,11 @@ function buildReadoutController(readout) {
 
 function renderHeatmapLegend() {
   const legend = el("div", "heatmap-legend");
-  legend.appendChild(el("span", "", "Less"));
+  legend.appendChild(el("span", "", "less"));
   for (let i = 0; i <= 4; i++) {
     legend.appendChild(el("div", `legend-box legend-l${i}`));
   }
-  legend.appendChild(el("span", "", "More"));
+  legend.appendChild(el("span", "", "more"));
   return legend;
 }
 
