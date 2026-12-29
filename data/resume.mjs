@@ -4,9 +4,6 @@ export const DATA = {
   name: "Karan Wakhare",
   url: "https://karan30.vercel.app",
   description: "Karan Wakhare, AI Engineer.",
-  bio: [
-    "i build things i wish existed. mostly AI that does the boring stuff so i don't have to, like Grocer, which got me into the Swiggy Builder Club.",
-  ],
   avatarUrl: "/me-avatar.webp",
 
   featuredProjects: [

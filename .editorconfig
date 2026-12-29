@@ -1,7 +1,6 @@
 # .editorconfig - Enforces code style at the TOOL level, not the AI prompt level.
 # Editors (VS Code, WebStorm, etc.) and formatters (Prettier) read this automatically.
 # This file fixes: CRLF vs LF, indent size, quote style - without asking the AI.
-# Copy this to EVERY project root.
 
 root = true
 
@@ -18,6 +17,3 @@ trim_trailing_whitespace = false
 
 [*.{json,yml,yaml}]
 indent_size = 2
-
-[Makefile]
-indent_style = tab
