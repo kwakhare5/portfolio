@@ -1,0 +1,6 @@
+#!/bin/sh
+if git diff --cached --name-only | grep -qx "data/resume.mjs"; then
+  node scripts/build-site.mjs || exit 1
+  node scripts/sync-profile.mjs || exit 1
+  git add public/
+fi
