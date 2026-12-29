@@ -283,15 +283,24 @@ function renderHomePage() {
       ${renderFooter()}
     </main>`;
 
-  const personSchema = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: DATA.name,
-    jobTitle: ROLE,
-    url: DATA.url,
-    sameAs: DATA.contact.socials
-      .map((social) => social.url)
-      .filter((url) => url.startsWith("https://")),
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: DATA.name,
+        url: DATA.url,
+      },
+      {
+        "@type": "Person",
+        name: DATA.name,
+        jobTitle: ROLE,
+        url: DATA.url,
+        sameAs: DATA.contact.socials
+          .map((social) => social.url)
+          .filter((url) => url.startsWith("https://")),
+      },
+    ],
   };
 
   return renderDocument({
@@ -300,7 +309,7 @@ function renderHomePage() {
     canonicalPath: "/",
     body,
     scripts: ["/js/heatmap.js", "/js/lightbox.js"],
-    jsonLd: personSchema,
+    jsonLd: structuredData,
   });
 }
 
