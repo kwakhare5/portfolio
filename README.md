@@ -1,6 +1,6 @@
 # Karan Wakhare | Portfolio
 
-Personal portfolio for an AI Engineer ([karan30.vercel.app](https://karan30.vercel.app)). Plain HTML, CSS, vanilla ES modules, and Vercel static hosting with zero runtime dependencies.
+My personal portfolio for an AI Engineer ([karan30.vercel.app](https://karan30.vercel.app)). Plain HTML, CSS, vanilla ES modules, and Vercel static hosting with zero runtime dependencies.
 
 ## Routes
 
