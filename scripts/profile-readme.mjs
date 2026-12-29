@@ -1,5 +1,5 @@
 const PROFILE_BIO_HTML =
-  'i build things i wish existed. mostly AI that does the boring stuff so i don\'t have to, like <a href="https://grocerr.vercel.app/">Grocer</a>, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
+  'i build things i wish existed. mostly AI that does the boring stuff so i don\'t have to,<br />like <a href="https://grocerr.vercel.app/">Grocer</a>, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.';
 
 const SOCIAL_ICONS = {
   LinkedIn: { src: "./linkedin.svg", width: 16, height: 16 },
@@ -37,7 +37,7 @@ export function renderProfileReadme(data) {
 
   return `<div align="center">
 
-## ${escapeHtml(data.name)}
+# ${escapeHtml(data.name)}
 
 <p>${PROFILE_BIO_HTML}</p>
 

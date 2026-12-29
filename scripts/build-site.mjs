@@ -154,6 +154,7 @@ function renderDocument({
   <meta name="description" content="${esc(description)}" />${includeNoIndex ? '\n  <meta name="robots" content="noindex" />' : ""}
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="${esc(ogTitle)}" />
   <meta property="og:description" content="${esc(description)}" />

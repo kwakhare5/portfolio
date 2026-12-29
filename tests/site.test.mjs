@@ -28,6 +28,7 @@ describe("static site build & integrity", () => {
   it("preserves required static assets, WebP thumbnails, and self-hosted fonts", () => {
     const requiredFiles = [
       "favicon.ico",
+      "icon-96.png",
       "me-avatar.webp",
       "me-og.png",
       "googled608787966abdc5e.html",
