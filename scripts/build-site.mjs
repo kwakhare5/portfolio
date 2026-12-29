@@ -132,6 +132,7 @@ function renderDocument({
   body,
   scripts = [],
   includeNoIndex = false,
+  jsonLd = null,
 }) {
   const canonicalUrl = `${DATA.url}${canonicalPath}`;
   const ogImageUrl = `${DATA.url}/me-og.png`;
@@ -140,6 +141,9 @@ function renderDocument({
     ...scripts.map((src) => `<script type="module" src="${src}"></script>`),
     '<script defer src="/_vercel/insights/script.js"></script>',
   ].join("\n  ");
+  const jsonLdTag = jsonLd
+    ? `\n  <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -167,7 +171,7 @@ function renderDocument({
   <meta name="twitter:image" content="${esc(ogImageUrl)}" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
-  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />${jsonLdTag}
   <script>${THEME_INIT_SCRIPT}</script>
   <link rel="stylesheet" href="/css/main.css" />
   ${scriptTags}
@@ -196,23 +200,11 @@ function renderHomePage() {
 
   const buildsMarkup = DATA.featuredProjects.map(renderProjectRow).join("\n        ");
 
-  const stackMarkup = DATA.coreStack
-    .map(
-      (group) => `<div class="stack-row">
-          <span class="text-body">${esc(group.category)}</span>
-          <span aria-hidden="true" class="row-dots"></span>
-          <span class="stack-items text-muted">${esc(group.items.join(", "))}</span>
-        </div>`,
-    )
-    .join("\n        ");
-
   const body = `<main class="stack-main">
       <!-- 1. Header & Identity -->
       <section class="hero-group">
         <div class="topbar">
           <nav class="topnav">
-            <a href="#builds" class="link-rule focus-ring touch-hit link-nav">builds</a>
-            <a href="#activity" class="link-rule focus-ring touch-hit link-nav">activity</a>
             <a href="/artifacts" class="link-rule focus-ring touch-hit link-nav">artifacts</a>
           </nav>
           <div class="topbar-right">
@@ -237,13 +229,13 @@ function renderHomePage() {
 
           <div class="prose-stack text-body">
             <p>
-              I build things I wish existed.
-              <a href="https://grocerr.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">Grocer</a>
-              is one of them, which got me into the
+              i build things i wish existed. mostly AI that does the boring stuff so i don't have to, like
+              <a href="https://grocerr.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">Grocer</a>,
+              which got me into the
               <a href="https://mcp.swiggy.com/builders/" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />Swiggy Builder Club</a>.
             </p>
             <p>
-              Find me on ${socialsMarkup}.
+              find me on ${socialsMarkup}.
             </p>
           </div>
         </div>
@@ -260,18 +252,7 @@ function renderHomePage() {
         </div>
       </section>
 
-      <!-- 3. Stack -->
-      <section id="stack" class="section-block">
-        <h2 class="section-heading section-heading--amber">
-          <span class="heading-hash" aria-hidden="true">#</span>
-          <span>stack</span>
-        </h2>
-        <div class="rows-list">
-          ${stackMarkup}
-        </div>
-      </section>
-
-      <!-- 4. Activity -->
+      <!-- 3. Activity -->
       <section id="activity" class="section-block">
         <h2 class="section-heading section-heading--green">
           <span class="heading-hash" aria-hidden="true">#</span>
@@ -288,7 +269,7 @@ function renderHomePage() {
         </div>
       </section>
 
-      <!-- 5. Artifacts -->
+      <!-- 4. Artifacts -->
       <section id="artifacts" class="section-block">
         <h2 class="section-heading section-heading--purple">
           <span class="heading-hash" aria-hidden="true">#</span>
@@ -297,9 +278,20 @@ function renderHomePage() {
         ${renderPhotoGrid(DATA.photos, "preview")}
       </section>
 
-      <!-- 6. Footer -->
+      <!-- 5. Footer -->
       ${renderFooter()}
     </main>`;
+
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: DATA.name,
+    jobTitle: ROLE,
+    url: DATA.url,
+    sameAs: DATA.contact.socials
+      .map((social) => social.url)
+      .filter((url) => url.startsWith("https://")),
+  };
 
   return renderDocument({
     title: SITE_TITLE,
@@ -307,12 +299,13 @@ function renderHomePage() {
     canonicalPath: "/",
     body,
     scripts: ["/js/heatmap.js", "/js/lightbox.js"],
+    jsonLd: personSchema,
   });
 }
 
 function renderArtifactsPage() {
-  const description = "Photos from my trips to Dubai, Singapore, Abu Dhabi, Udaipur, and Pune.";
-  const title = `Artifacts & Photography | ${DATA.name}`;
+  const description = "photos from my trips to Dubai, Singapore, Abu Dhabi, Udaipur, and Pune.";
+  const title = `artifacts | ${DATA.name}`;
 
   const body = `<main class="stack-sub">
       <div class="topbar">
@@ -456,8 +449,8 @@ function renderNotFoundPage() {
   const body = `<main class="not-found">
       <div class="not-found-inner">
         <h1 class="subpage-h1">404</h1>
-        <h2 class="not-found-subtitle">Page not found</h2>
-        <p class="not-found-copy">This page does not exist or has moved.</p>
+        <h2 class="not-found-subtitle">page not found</h2>
+        <p class="not-found-copy">this page does not exist or has moved.</p>
         <div class="not-found-cta">
           <a href="/" class="link-rule focus-ring touch-hit link-blue">
             <span aria-hidden="true">←</span>
@@ -468,8 +461,8 @@ function renderNotFoundPage() {
     </main>`;
 
   return renderDocument({
-    title: `404 | Page Not Found | ${DATA.name}`,
-    description: "The page you are looking for does not exist.",
+    title: `404 | page not found | ${DATA.name}`,
+    description: "this page does not exist or has moved.",
     canonicalPath: "/404",
     body,
     includeNoIndex: true,

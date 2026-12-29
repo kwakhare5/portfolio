@@ -4,7 +4,7 @@ import { DATA, ROLE } from "../data/resume.mjs";
 import { renderProfileReadme } from "../scripts/profile-readme.mjs";
 
 const EXPECTED_BIO_HTML =
-  '<p>I build things I wish existed. <a href="https://grocerr.vercel.app/">Grocer</a> is one of them, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.</p>';
+  '<p>i build things i wish existed. mostly AI that does the boring stuff so i don\'t have to, like <a href="https://grocerr.vercel.app/">Grocer</a>, which got me into the <a href="https://mcp.swiggy.com/builders/">Swiggy Builder Club</a>.</p>';
 
 describe("renderProfileReadme", () => {
   it("renders name, profile bio, and socials with icons and no projects or stack", () => {

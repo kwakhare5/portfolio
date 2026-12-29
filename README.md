@@ -17,16 +17,16 @@
 
 - **GitHub Activity Heatmap**: Flat, borderless SVG contribution heatmap fetching rolling 365-day activity from `github-contributions-api.jogruber.de` with response sanitization and 15-minute `sessionStorage` caching.
 - **Showcase of AI & Engineering Builds**:
-  - **Beam**: Offline Windows 11 taskbar pill for music, files, timers, and your calendar.
-  - **Grocer**: WhatsApp grocery agent verifying orders against live Swiggy Instamart inventory via MCP and suggesting swaps for out-of-stock items.
-  - **Git for Prompts**: Version control and offline evals for AI prompts with diffs and multi-model test runs.
-  - **Outpost**: Restock planner for quick-commerce stores that tracks lost demand early.
+  - **Grocer**: Swiggy Instamart on Telegram.
+  - **Recall**: Tracks current decisions from messy threads.
+  - **Latch**: Stops AI agents from double-booking.
+  - **Beam**: Windows 11 floating pill for daily tools.
+  - **Git for Prompts**: Version control and tests for AI prompts.
 - **Builds List**: Sideways dotted-leader rows on desktop with slide-in arrows and wide-screen (`>=1280px`) floating preview cards linking to each case study (`/builds/<slug>`).
-- **About & Socials**: AI engineer and full stack developer, inline Python, TypeScript, and Swiggy brand marks, click-to-copy email, plus GitHub, X, and LinkedIn links.
-- **Top Bar**: Anchor nav, live Pune 24-hour clock, and system-aware sun/moon theme toggle without flash on load.
-- **Project Pages**: Short build notes (`# why` and `# how`) with live and GitHub links, stack, and navigation between builds.
+- **About & Socials**: AI Engineer, inline Swiggy mark, click-to-copy email, plus GitHub, X, and LinkedIn links.
+- **Top Bar**: `artifacts` link on the left, live Pune 24-hour clock, and system-aware sun/moon theme toggle without flash on load.
+- **Project Pages**: 1-line `example` flow, `# why`, `# what it does`, and `# how` with live and GitHub links, `built with` stack, and navigation between builds.
 - **Artifacts Gallery**: Pre-sized WebP grid thumbnails with original full-res photos in a keyboard-accessible fullscreen lightbox (`/artifacts`).
-- **Stack & Tooling**: 4-row dotted-leader stack (`Languages`, `Frameworks`, `AI`, `Data`), rendered from `data/resume.mjs`.
 - **Self-Hosted Fonts & Static SEO**: Local Geist `.woff2` subsets, `robots.txt`, `sitemap.xml`, custom `404.html`, and strict CSP/security headers in `vercel.json`.
 
 ---

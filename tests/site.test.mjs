@@ -35,9 +35,7 @@ describe("static site build & integrity", () => {
       "js/site.js",
       "js/heatmap.js",
       "js/lightbox.js",
-      "icons/python.svg",
       "icons/swiggy.svg",
-      "icons/typescript.svg",
       "fonts/geist-latin.woff2",
       "fonts/geist-latin-ext.woff2",
     ];
