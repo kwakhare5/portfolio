@@ -106,7 +106,7 @@ body {
   background-color: var(--background);
   color: var(--body);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   font-weight: 450;
   letter-spacing: -0.005em;
@@ -407,7 +407,7 @@ section[id] {
 .identity-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .avatar-wrap {
@@ -442,26 +442,17 @@ section[id] {
 }
 
 .identity-name {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.3;
-  font-weight: 450;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--foreground);
 }
 
 .identity-role {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.3;
   color: var(--muted-foreground);
-}
-
-@media (min-width: 640px) {
-  .identity-name {
-    font-size: 1.0625rem;
-  }
-
-  .identity-role {
-    font-size: 1rem;
-  }
 }
 
 .prose-stack {
@@ -636,7 +627,7 @@ section[id] {
 }
 
 .subpage-h1 {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   line-height: 1.75rem;
   font-weight: 500;
   letter-spacing: -0.025em;
