@@ -412,8 +412,8 @@ section[id] {
 
 .avatar-wrap {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 9999px;
@@ -423,8 +423,8 @@ section[id] {
 
 @media (min-width: 640px) {
   .avatar-wrap {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
   }
 }
 
@@ -436,17 +436,32 @@ section[id] {
 
 .identity-meta {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .identity-name {
-  font-size: inherit;
-  line-height: 1.6;
-  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 450;
   color: var(--foreground);
 }
 
 .identity-role {
+  font-size: 0.875rem;
+  line-height: 1.35;
   color: var(--muted-foreground);
+}
+
+@media (min-width: 640px) {
+  .identity-name {
+    font-size: 1.1875rem;
+  }
+
+  .identity-role {
+    font-size: 0.9375rem;
+  }
 }
 
 .prose-stack {

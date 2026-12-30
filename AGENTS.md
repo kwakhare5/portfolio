@@ -30,7 +30,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - Home layout: top bar keeps `artifacts` on the left and `Pune HH:mm` + theme toggle on the right; sections are `about → builds → activity → artifacts → footer`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter `oneLiner` previews.
   - One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - Artifacts photos are bare images -> No border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
-  - Minimal icons -> Inline `swiggy.svg` in About prose, inline brand SVGs (GitHub, X, LinkedIn, Gmail) in `find me on`, sun/moon SVG in theme toggle, inline diagonal arrow SVG on build rows and build actions (with green dot for `live` and GitHub mark for `GitHub`), and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
+  - Minimal icons -> Inline `swiggy.svg` in About prose, inline brand SVGs (GitHub, X, LinkedIn, Gmail) in `find me on`, sun/moon SVG in theme toggle, inline diagonal arrow SVG on build rows and build actions (with green dot for `live` and GitHub mark for `github`), and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
   - CSP inline-script hash: `vercel.json` pins the exact SHA-256 hash of `THEME_INIT_SCRIPT` in `scripts/build-site.mjs`; `pnpm test` verifies they stay in sync.
 
 ## 4. UI rules

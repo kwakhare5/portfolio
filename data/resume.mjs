@@ -145,11 +145,11 @@ export const DATA = {
 
   photos: [
     {
-      url: "/photos/burj-khalifa-clouds.jpg",
-      thumbUrl: "/photos/thumbs/burj-khalifa-clouds.webp",
+      url: "/photos/burj-khalifa-night.jpg",
+      thumbUrl: "/photos/thumbs/burj-khalifa-night.webp",
       thumbWidth: 440,
       thumbHeight: 587,
-      caption: "downtown, dubai",
+      caption: "burj khalifa at night, dubai",
     },
     {
       url: "/photos/supertree-grove-gardens-by-the-bay.jpg",
@@ -159,18 +159,11 @@ export const DATA = {
       caption: "gardens by the bay, singapore",
     },
     {
-      url: "/photos/sheikh-zayed-grand-mosque.jpg",
-      thumbUrl: "/photos/thumbs/sheikh-zayed-grand-mosque.webp",
-      thumbWidth: 440,
-      thumbHeight: 782,
-      caption: "grand mosque, abu dhabi",
-    },
-    {
-      url: "/photos/marina-barrage-singapore.jpg",
-      thumbUrl: "/photos/thumbs/marina-barrage-singapore.webp",
+      url: "/photos/singapore-flyer-marina-bay.jpg",
+      thumbUrl: "/photos/thumbs/singapore-flyer-marina-bay.webp",
       thumbWidth: 440,
       thumbHeight: 587,
-      caption: "marina barrage, singapore",
+      caption: "singapore flyer, singapore",
     },
     {
       url: "/photos/burj-al-arab-gulf.jpg",
@@ -178,6 +171,20 @@ export const DATA = {
       thumbWidth: 440,
       thumbHeight: 587,
       caption: "arabian gulf, dubai",
+    },
+    {
+      url: "/photos/burj-khalifa-clouds.jpg",
+      thumbUrl: "/photos/thumbs/burj-khalifa-clouds.webp",
+      thumbWidth: 440,
+      thumbHeight: 587,
+      caption: "downtown, dubai",
+    },
+    {
+      url: "/photos/marina-barrage-singapore.jpg",
+      thumbUrl: "/photos/thumbs/marina-barrage-singapore.webp",
+      thumbWidth: 440,
+      thumbHeight: 587,
+      caption: "marina barrage, singapore",
     },
     {
       url: "/photos/founders-memorial-abu-dhabi.jpg",
@@ -201,13 +208,6 @@ export const DATA = {
       caption: "pawna lake, lonavala",
     },
     {
-      url: "/photos/burj-khalifa-night.jpg",
-      thumbUrl: "/photos/thumbs/burj-khalifa-night.webp",
-      thumbWidth: 440,
-      thumbHeight: 587,
-      caption: "burj khalifa at night, dubai",
-    },
-    {
       url: "/photos/dubai-at-the-top.jpg",
       thumbUrl: "/photos/thumbs/dubai-at-the-top.webp",
       thumbWidth: 440,
@@ -229,11 +229,11 @@ export const DATA = {
       caption: "sentosa island, singapore",
     },
     {
-      url: "/photos/singapore-flyer-marina-bay.jpg",
-      thumbUrl: "/photos/thumbs/singapore-flyer-marina-bay.webp",
+      url: "/photos/sheikh-zayed-grand-mosque.jpg",
+      thumbUrl: "/photos/thumbs/sheikh-zayed-grand-mosque.webp",
       thumbWidth: 440,
-      thumbHeight: 587,
-      caption: "singapore flyer, singapore",
+      thumbHeight: 782,
+      caption: "grand mosque, abu dhabi",
     },
     {
       url: "/photos/lake-pichola-udaipur.jpg",
