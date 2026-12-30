@@ -232,7 +232,7 @@ export const DATA = {
       url: "/photos/sheikh-zayed-grand-mosque.jpg",
       thumbUrl: "/photos/thumbs/sheikh-zayed-grand-mosque.webp",
       thumbWidth: 440,
-      thumbHeight: 782,
+      thumbHeight: 587,
       caption: "grand mosque, abu dhabi",
     },
     {
