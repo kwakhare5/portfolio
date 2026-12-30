@@ -106,12 +106,18 @@ body {
   background-color: var(--background);
   color: var(--body);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   font-weight: 450;
   letter-spacing: -0.005em;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 1.0625rem;
+  }
 }
 
 body.lightbox-open {
@@ -406,13 +412,20 @@ section[id] {
 
 .avatar-wrap {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 9999px;
   border: 1px solid var(--border);
   background-color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .avatar-wrap {
+    width: 52px;
+    height: 52px;
+  }
 }
 
 .avatar-img {
@@ -608,11 +621,17 @@ section[id] {
 }
 
 .subpage-h1 {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 500;
   letter-spacing: -0.025em;
   color: var(--foreground);
+}
+
+@media (min-width: 640px) {
+  .subpage-h1 {
+    font-size: 1.5rem;
+  }
 }
 
 .text-muted {
