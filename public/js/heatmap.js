@@ -116,7 +116,7 @@ function formatDate(dateStr) {
 
 function readCachedContributions() {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY);
+    const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed.ts !== "number" || Date.now() - parsed.ts > CACHE_TTL_MS) {
@@ -130,7 +130,7 @@ function readCachedContributions() {
 
 function writeCachedContributions(data) {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
   } catch {
     // Ignore storage errors
   }
