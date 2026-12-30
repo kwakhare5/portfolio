@@ -39,8 +39,8 @@
   --accent: #f2f1ef;
   --border: #e7e6e2;
   --body: #5f5a51;
+  --row-title: #35322c;
   --rule: #b3ada2;
-  --ink-hover: #0a0a0a;
 
   --notion-green-text: #2c6e49;
   --notion-blue-text: #205493;
@@ -68,8 +68,8 @@
   --accent: #262626;
   --border: #2a2a2a;
   --body: #b5b5b5;
+  --row-title: #dedede;
   --rule: #525252;
-  --ink-hover: #ffffff;
 
   --notion-green-text: #7ce38b;
   --notion-blue-text: #85bbf0;
@@ -491,7 +491,7 @@ section[id] {
   align-items: center;
   justify-content: center;
   border-radius: 3px;
-  color: var(--ink-hover);
+  color: var(--foreground);
   transition: opacity 150ms var(--ease-out-quint), transform 150ms var(--ease-out-quint);
 }
 
@@ -694,7 +694,7 @@ section[id] {
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
-  color: var(--body);
+  color: var(--row-title);
   transition: color 150ms var(--ease-out-quint);
 }
 
