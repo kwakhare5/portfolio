@@ -6,7 +6,7 @@ export const DATA = {
   name: "Karan Wakhare",
   url: "https://karan30.vercel.app",
   bio: {
-    lead: "i build things i wish existed. mostly ai that does the boring stuff so i don't have to,",
+    lead: "i build things i wish existed",
     featuredSlug: "grocer",
     clubName: "Swiggy Builder Club",
     clubUrl: "https://mcp.swiggy.com/builders/",

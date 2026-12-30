@@ -4,7 +4,7 @@ function renderBioHtml(data) {
   const featuredLink = featured
     ? `<a href="${escapeHtml(featured.liveUrl)}">${escapeHtml(featured.title)}</a>`
     : escapeHtml(featuredSlug);
-  return `${escapeHtml(lead)}<br />like ${featuredLink}, which got me into the <a href="${escapeHtml(clubUrl)}">${escapeHtml(clubName)}</a>.`;
+  return `${escapeHtml(lead)} like ${featuredLink}, which got me into the <a href="${escapeHtml(clubUrl)}">${escapeHtml(clubName)}</a>.`;
 }
 
 const SOCIAL_ICONS = {

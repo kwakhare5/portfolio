@@ -191,7 +191,7 @@ section[id] {
   width: 100%;
   max-width: 720px;
   margin-inline: auto;
-  padding: 40px 16px 40px;
+  padding: 36px 20px 40px;
 }
 
 @media (min-width: 640px) {
@@ -673,7 +673,7 @@ section[id] {
   min-width: 0;
   flex-direction: column;
   gap: 2px;
-  padding-block: 4px;
+  padding-block: 6px;
   transition: opacity 150ms var(--ease-out-quint), color 150ms var(--ease-out-quint);
 }
 
@@ -735,6 +735,7 @@ section[id] {
     align-items: baseline;
     justify-content: space-between;
     gap: 24px;
+    padding-block: 4px;
   }
 
   .row-dots {
@@ -753,7 +754,7 @@ section[id] {
   top: 50%;
   right: calc(100% + 24px);
   z-index: 20;
-  width: 240px;
+  width: 224px;
   transform: translateY(-50%) scale(0.97);
   filter: blur(6px);
   opacity: 0;
@@ -763,8 +764,8 @@ section[id] {
 
 .row-preview-frame {
   position: relative;
-  width: 240px;
-  height: 150px;
+  width: 224px;
+  height: 140px;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 8px;
