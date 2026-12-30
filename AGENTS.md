@@ -26,7 +26,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Design invariants:
   - Light palette uses warm paper `#fdfdfc` with `#26241f` / `#4a463f` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#d4d4d4` ink and `#525252` `--rule`.
   - Heatmap squares use soft emerald opacity steps (`0.20`, `0.40`, `0.65`, `0.85`) without gray outlines.
-  - Type scale: `14px` mobile / `17px` `>=640px` (`line-height: 1.6; font-weight: 450; letter-spacing: -0.005em`) for prose, headings, nav, rows, and captions; `18px` mobile / `24px` `>=640px` (`font-weight: 500`) for subpage `h1`; `13/17` mono for heatmap month labels and `13/18` mono for lightbox counter; `13/18` sans for heatmap legend.
+  - Type scale: `15px` mobile / `17px` `>=640px` (`line-height: 1.6; font-weight: 450; letter-spacing: -0.005em`) for prose, headings, nav, rows, and captions; `20px` mobile / `24px` `>=640px` (`font-weight: 500`) for subpage `h1`; `13/17` mono for heatmap month labels and `13/18` mono for lightbox counter; `13/18` sans for heatmap legend.
   - Home layout: top bar keeps `artifacts` on the left and `Pune HH:mm` + theme toggle on the right; sections are `about → builds → activity → artifacts → footer`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter `oneLiner` previews.
   - One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - Artifacts photos are bare images -> No border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
