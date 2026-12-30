@@ -62,6 +62,9 @@ function renderFooter(extraClass = "") {
 }
 
 function renderProjectRow(project) {
+  const previewFrame = project.liveUrl
+    ? `<div class="row-preview-frame"><img src="/builds/previews/${esc(project.slug)}.webp" alt="" width="640" height="400" loading="lazy" decoding="async" class="row-preview-img" /></div>`
+    : "";
   return `<div class="row-item">
           <a href="/builds/${esc(project.slug)}" class="row-link focus-ring">
             <span class="row-title-wrap">
@@ -72,7 +75,7 @@ function renderProjectRow(project) {
             <span class="row-summary">${esc(project.summary)}</span>
           </a>
           <div aria-hidden="true" class="row-preview">
-            <p class="row-preview-desc">${esc(project.oneLiner)}</p>
+            ${previewFrame}
           </div>
         </div>`;
 }
@@ -240,7 +243,7 @@ function renderHomePage() {
           </nav>
           <div class="topbar-right">
             <span class="local-clock">
-              <span>pune</span>
+              <span>Pune</span>
               <span data-pune-time></span>
             </span>
             ${renderModeToggle()}

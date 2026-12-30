@@ -3,7 +3,7 @@ const CACHE_KEY = "gh_contributions_v2";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_CONTRIBUTION_DAYS = 400;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 export function getComputedLevel(count) {
@@ -55,10 +55,8 @@ export function sanitizeContributionsResponse(raw) {
 
 function buildCalendarModel(data) {
   const contributions = data.contributions;
-  const currentYear = String(new Date().getFullYear());
   const totalCount =
     data.total?.lastYear ??
-    data.total?.[currentYear] ??
     contributions.reduce((acc, curr) => acc + curr.count, 0);
 
   const weeks = [];
@@ -113,7 +111,7 @@ function formatDate(dateStr) {
     day: "numeric",
     year: "numeric",
     timeZone: "UTC",
-  });
+  }).toLowerCase();
 }
 
 function readCachedContributions() {
@@ -256,7 +254,7 @@ function renderCalendar(root, data) {
   body.append(scrollBox, footer);
 
   mountEl.replaceChildren(body);
-  scroller.scrollTo({ left: scroller.scrollWidth, behavior: "smooth" });
+  scroller.scrollTo({ left: scroller.scrollWidth });
 }
 
 function renderUnavailable(root) {
