@@ -187,7 +187,7 @@ function renderHeatmapSvg(weeks, monthLabels, viewWidth, readoutCtrl) {
   const svg = svgEl("svg", {
     viewBox: `0 0 ${viewWidth} 108`,
     role: "img",
-    "aria-label": "GitHub contributions over the last year",
+    "aria-label": "github contributions over the last year",
     class: "heatmap-svg",
   });
 
@@ -263,12 +263,12 @@ function renderUnavailable(root) {
   const summaryEl = root.querySelector("[data-heatmap-summary]");
   const mountEl = root.querySelector("[data-heatmap-mount]");
   if (summaryEl) {
-    summaryEl.textContent = "GitHub contributions";
+    summaryEl.textContent = "github contributions";
   }
   if (mountEl) {
     const fallback = document.createElement("div");
     fallback.className = "heatmap-empty";
-    fallback.textContent = "GitHub activity is unavailable right now.";
+    fallback.textContent = "github activity is unavailable right now.";
     mountEl.replaceChildren(fallback);
   }
 }
