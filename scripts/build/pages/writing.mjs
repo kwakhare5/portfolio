@@ -1,28 +1,32 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
-import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderWritingPage() {
+  const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
   const postItems = DATA.posts
-    .map(
-      (post) => `<article class="post-item">
+    .map((post) => {
+      const titleMarkup = post.comingSoon
+        ? `<span class="text-fg">${esc(post.title)}</span>`
+        : `<a href="/writing/${esc(post.slug)}" class="link-rule focus-ring link-prose">${esc(post.title)}</a>`;
+      return `<article class="post-item">
           <div class="post-head">
-            <a href="/writing/${esc(post.slug)}" class="link-rule focus-ring link-prose">${esc(post.title)}</a>
+            ${titleMarkup}
             <span class="post-date">${esc(post.date)}</span>
           </div>
           <p class="text-muted">${esc(post.summary)}</p>
-        </article>`,
-    )
+        </article>`;
+    })
     .join("\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar()}
+      ${renderTopbar("/writing")}
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
           <h1 class="subpage-h1">writing</h1>
-          <span class="text-muted tabular-nums">${DATA.posts.length} posts</span>
+          <span class="text-muted tabular-nums">${publishedCount} posts</span>
         </div>
         <p class="text-body">short honest posts on what i build, what breaks, and where i'm headed.</p>
       </header>
@@ -31,7 +35,7 @@ export function renderWritingPage() {
         ${postItems}
       </div>
 
-      ${renderFooter("section-gap-top", "/writing")}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({
@@ -63,7 +67,7 @@ export function renderPostPage(post) {
     .join("\n\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar("/writing", "back to writing")}
+      ${renderTopbar(`/writing/${post.slug}`, { backHref: "/writing", backLabel: "back to writing" })}
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(post.title)}</h1>
@@ -75,7 +79,7 @@ export function renderPostPage(post) {
         ${sectionsMarkup}
       </div>
 
-      ${renderFooter("section-gap-top", `/writing/${post.slug}`)}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({

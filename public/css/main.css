@@ -313,6 +313,39 @@ section[id] {
 }
 
 /* -- 6. Top Bar, Clock, Theme Toggle ----------------------------------------- */
+.topbar-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.back-gutter {
+  display: inline-flex;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
+  .back-gutter {
+    position: absolute;
+    right: calc(100% + 28px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.nav-current {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--foreground);
+}
+
 .topbar {
   display: flex;
   flex-wrap: wrap;
@@ -1375,27 +1408,10 @@ section[id] {
 
 /* -- 13. Footer & 404 -------------------------------------------------------- */
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
   border-top: 1px solid var(--border);
   padding-top: 24px;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
-}
-
-.footer-links {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-}
-
-.footer-current {
-  color: var(--foreground);
-  font-weight: 500;
 }
 
 @media (min-width: 640px) {

@@ -1,12 +1,12 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderNowPage() {
   const linesMarkup = DATA.now.lines.map((line) => `<p>${esc(line)}</p>`).join("\n            ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar()}
+      ${renderTopbar("/now")}
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
@@ -41,7 +41,7 @@ export function renderNowPage() {
         </section>
       </div>
 
-      ${renderFooter("section-gap-top", "/now")}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({

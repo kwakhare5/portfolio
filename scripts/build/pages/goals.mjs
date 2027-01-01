@@ -1,17 +1,17 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
-import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderGoalsPage() {
   const { year, items, recap2026 } = DATA.goals;
+  const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
   const resolvedItems = items.map((item) => {
     if (item.id === "writing") {
-      const count = DATA.posts.length;
       return {
         ...item,
-        current: count,
-        note: `${count} posts live in writing.`,
+        current: publishedCount,
+        note: `${publishedCount} posts live in writing.`,
       };
     }
     return item;
@@ -40,7 +40,7 @@ export function renderGoalsPage() {
     .join(", ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar()}
+      ${renderTopbar("/goals")}
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
@@ -69,12 +69,12 @@ export function renderGoalsPage() {
           <div class="prose-stack text-body">
             <p>${esc(recap2026.summary)}</p>
             <p>builds shipped: ${recapBuilds}.</p>
-            <p>countries visited: ${esc(recap2026.countries.join(", "))} (<a href="/places" class="link-rule focus-ring link-prose">places</a>).</p>
+            <p>trips: ${esc(recap2026.trips.join(", "))} (<a href="/places" class="link-rule focus-ring link-prose">places</a>).</p>
           </div>
         </section>
       </div>
 
-      ${renderFooter("section-gap-top", "/goals")}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({

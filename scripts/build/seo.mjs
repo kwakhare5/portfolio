@@ -11,7 +11,7 @@ export function renderSitemapXml() {
     "",
     "/goals",
     "/writing",
-    ...DATA.posts.map((post) => `/writing/${post.slug}`),
+    ...DATA.posts.filter((post) => !post.comingSoon).map((post) => `/writing/${post.slug}`),
     "/places",
     "/collection",
     "/now",

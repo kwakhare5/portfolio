@@ -26,7 +26,9 @@ export function buildAllOutputs() {
   outputs.set("goals.html", renderGoalsPage());
   outputs.set("writing.html", renderWritingPage());
   for (const post of DATA.posts) {
-    outputs.set(`writing/${post.slug}.html`, renderPostPage(post));
+    if (!post.comingSoon) {
+      outputs.set(`writing/${post.slug}.html`, renderPostPage(post));
+    }
   }
   outputs.set("places.html", renderPlacesPage());
   outputs.set("collection.html", renderCollectionPage());

@@ -1,7 +1,7 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { renderCollectionList } from "../components.mjs";
-import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderCollectionPage() {
   const { movies, tools, wishlist } = DATA.collection;
@@ -24,7 +24,7 @@ export function renderCollectionPage() {
     .join("\n\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar()}
+      ${renderTopbar("/collection")}
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">collection</h1>
@@ -35,7 +35,7 @@ export function renderCollectionPage() {
         ${sectionsMarkup}
       </div>
 
-      ${renderFooter("section-gap-top", "/collection")}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({

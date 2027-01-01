@@ -28,8 +28,8 @@ export const goals = {
     },
   ],
   recap2026: {
-    summary: "shipped 5 live builds and visited 3 countries.",
+    summary: "started taking ai seriously in april 2026, shipped 5 live builds, and took a solo trip to singapore in jan 2026.",
     builds: ["Grocer", "Recall", "Latch", "Beam", "Git for Prompts"],
-    countries: ["singapore", "uae", "india"],
+    trips: ["🇸🇬 singapore (solo, jan 2026)", "🇮🇳 udaipur & lonavala"],
   },
 };

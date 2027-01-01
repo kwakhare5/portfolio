@@ -90,7 +90,7 @@ describe("static site build & integrity", () => {
     assert.ok(sitemap.includes(`<loc>${DATA.url}/collection</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/now</loc>`));
     assert.equal(sitemap.includes("/artifacts"), false, "sitemap must not include /artifacts");
-    for (const post of DATA.posts) {
+    for (const post of DATA.posts.filter((p) => !p.comingSoon)) {
       assert.ok(sitemap.includes(`<loc>${DATA.url}/writing/${post.slug}</loc>`));
     }
     for (const project of DATA.featuredProjects) {

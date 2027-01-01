@@ -45,17 +45,7 @@ export function renderModeToggle() {
       </button>`;
 }
 
-export function renderSubpageTopbar(href = "/", label = "back to home") {
-  return `<div class="topbar">
-        <a href="${esc(href)}" class="link-rule focus-ring touch-hit link-back">
-          <span aria-hidden="true">←</span>
-          <span>${esc(label)}</span>
-        </a>
-        ${renderModeToggle()}
-      </div>`;
-}
-
-const SUBPAGE_FOOTER_LINKS = [
+const TOP_NAV_LINKS = [
   { href: "/writing", label: "writing" },
   { href: "/goals", label: "goals" },
   { href: "/places", label: "places" },
@@ -63,32 +53,49 @@ const SUBPAGE_FOOTER_LINKS = [
   { href: "/now", label: "now" },
 ];
 
-const HOME_FOOTER_LINKS = [
-  { href: "/collection", label: "collection" },
-  { href: "/now", label: "now" },
-];
+export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "back to home", showClock = false } = {}) {
+  const navLinks = TOP_NAV_LINKS.map((item) => {
+    const isCurrent =
+      currentPath === item.href ||
+      (item.href !== "/" && currentPath.startsWith(`${item.href}/`));
+    if (isCurrent) {
+      return `<span aria-current="page" class="nav-current">${esc(item.label)}</span>`;
+    }
+    return `<a href="${esc(item.href)}" class="link-rule focus-ring touch-hit link-nav">${esc(item.label)}</a>`;
+  }).join("\n            ");
 
-export function renderFooter(extraClass = "", currentPath = "/") {
+  const backLink =
+    currentPath !== "/"
+      ? `<a href="${esc(backHref)}" class="back-gutter link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>${esc(backLabel)}</span>
+        </a>\n        `
+      : "";
+
+  const clock = showClock
+    ? `<span class="local-clock">
+              <span>Pune</span>
+              <span data-pune-time></span>
+            </span>\n            `
+    : "";
+
+  return `<div class="topbar-shell">
+        ${backLink}<div class="topbar">
+          <nav class="topnav" aria-label="main navigation">
+            ${navLinks}
+          </nav>
+          <div class="topbar-right">
+            ${clock}${renderModeToggle()}
+          </div>
+        </div>
+      </div>`;
+}
+
+export function renderFooter(extraClass = "") {
   const year = new Date().getFullYear();
   const cls = extraClass ? `site-footer ${extraClass}` : "site-footer";
-  const items = currentPath === "/" ? HOME_FOOTER_LINKS : SUBPAGE_FOOTER_LINKS;
-  const linksMarkup = items
-    .map((item) => {
-      const isCurrent =
-        currentPath === item.href ||
-        (item.href !== "/" && currentPath.startsWith(`${item.href}/`));
-      if (isCurrent) {
-        return `<span aria-current="page" class="footer-current">${esc(item.label)}</span>`;
-      }
-      return `<a href="${esc(item.href)}" class="link-rule focus-ring">${esc(item.label)}</a>`;
-    })
-    .join("\n        ");
-
   return `<footer class="${cls}">
-      <span>© <span data-footer-year>${year}</span> ${esc(DATA.name)}</span>
-      <nav class="footer-links" aria-label="more pages">
-        ${linksMarkup}
-      </nav>
+      © <span data-footer-year>${year}</span> ${esc(DATA.name)}
     </footer>`;
 }
 

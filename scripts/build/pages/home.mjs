@@ -7,7 +7,7 @@ import {
   renderGitHubIcon,
   renderGmailIcon,
   renderLinkedInIcon,
-  renderModeToggle,
+  renderTopbar,
   renderXIcon,
 } from "../shell.mjs";
 
@@ -43,20 +43,7 @@ export function renderHomePage() {
   const body = `<main class="stack-main">
       <!-- 1. Header & Identity -->
       <section class="hero-group">
-        <div class="topbar">
-          <nav class="topnav">
-            <a href="/writing" class="link-rule focus-ring touch-hit link-nav">writing</a>
-            <a href="/goals" class="link-rule focus-ring touch-hit link-nav">goals</a>
-            <a href="/places" class="link-rule focus-ring touch-hit link-nav">places</a>
-          </nav>
-          <div class="topbar-right">
-            <span class="local-clock">
-              <span>Pune</span>
-              <span data-pune-time></span>
-            </span>
-            ${renderModeToggle()}
-          </div>
-        </div>
+        ${renderTopbar("/", { showClock: true })}
 
         <div class="identity-block">
           <div class="identity-row">

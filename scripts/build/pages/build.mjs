@@ -6,7 +6,7 @@ import {
   renderDocument,
   renderFooter,
   renderGitHubIcon,
-  renderSubpageTopbar,
+  renderTopbar,
 } from "../shell.mjs";
 
 export function renderBuildPage(project) {
@@ -46,7 +46,7 @@ export function renderBuildPage(project) {
   const otherRows = otherProjects.map(renderProjectRow).join("\n          ");
 
   const body = `<main class="stack-sub">
-      ${renderSubpageTopbar("/#builds", "back to builds")}
+      ${renderTopbar(`/builds/${project.slug}`, { backHref: "/#builds", backLabel: "back to builds" })}
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(project.title)}</h1>
@@ -88,7 +88,7 @@ export function renderBuildPage(project) {
         </div>
       </nav>
 
-      ${renderFooter("section-gap-top", `/builds/${project.slug}`)}
+      ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({
