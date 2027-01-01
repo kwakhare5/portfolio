@@ -14,8 +14,8 @@ export const goals = {
       target: 1,
     },
     {
+      id: "travel",
       title: "visit 3 new places",
-      current: 0,
       target: 3,
       note: "past trips on places.",
     },

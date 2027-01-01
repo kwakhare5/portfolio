@@ -52,6 +52,24 @@ export function buildAllOutputs() {
   return outputs;
 }
 
+function pruneStaleHtml(outputs) {
+  let removed = 0;
+  for (const subdir of ["writing", "places", "builds"]) {
+    const dir = path.join(PUBLIC_DIR, subdir);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith(".html")) continue;
+      const relPath = `${subdir}/${file}`;
+      if (!outputs.has(relPath)) {
+        fs.unlinkSync(path.join(dir, file));
+        removed += 1;
+        console.log(`[build:site] Removed stale public/${relPath}`);
+      }
+    }
+  }
+  return removed;
+}
+
 function main() {
   const outputs = buildAllOutputs();
   for (const [relPath, content] of outputs) {
@@ -59,6 +77,7 @@ function main() {
     fs.mkdirSync(path.dirname(absPath), { recursive: true });
     fs.writeFileSync(absPath, content, "utf-8");
   }
+  pruneStaleHtml(outputs);
   console.log(`[build:site] Wrote ${outputs.size} static files to public/ (CSP sha256-${THEME_INIT_HASH})`);
 }
 

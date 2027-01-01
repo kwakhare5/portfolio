@@ -1,13 +1,47 @@
+import { execFileSync } from "node:child_process";
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+function getUpdatedLabel() {
+  try {
+    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", "data/"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (!iso) return DATA.now.updated;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return DATA.now.updated;
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  } catch {
+    return DATA.now.updated;
+  }
+}
+
+function getVisitedNames() {
+  const visited = new Set();
+  for (const trip of DATA.places) {
+    visited.add(trip.country.toLowerCase());
+    for (const stop of trip.stops || []) {
+      visited.add(stop.name.toLowerCase());
+    }
+  }
+  return visited;
+}
+
 function renderFavoriteGroups(groups) {
+  const visited = getVisitedNames();
   return `<div class="me-grid">
           ${groups
             .map((group) => {
-              const listItems = group.items
+              const items =
+                group.label === "wishlist"
+                  ? group.items.filter((item) => !visited.has(item.toLowerCase()))
+                  : group.items;
+              const listItems = items
                 .map((item) => {
                   const content = group.href
                     ? `<a href="${esc(group.href)}" class="link-rule focus-ring link-prose">${esc(item)}</a>`
@@ -30,6 +64,8 @@ export function renderMePage() {
   const { year, items } = DATA.goals;
   const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
   const countryCount = new Set(DATA.places.map((group) => group.country)).size;
+  const travelCount = DATA.places.filter((trip) => String(trip.date).includes(String(year))).length;
+  const updatedLabel = getUpdatedLabel();
 
   const resolvedGoals = items.map((item) => {
     if (item.id === "writing") {
@@ -37,6 +73,12 @@ export function renderMePage() {
         ...item,
         current: publishedCount,
         note: `${publishedCount} live on writing.`,
+      };
+    }
+    if (item.id === "travel") {
+      return {
+        ...item,
+        current: travelCount,
       };
     }
     return item;
@@ -86,7 +128,7 @@ export function renderMePage() {
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
           <h1 class="subpage-h1">me</h1>
-          <span class="me-meta">updated ${esc(DATA.now.updated)}</span>
+          <span class="me-meta">updated ${esc(updatedLabel)}</span>
         </div>
         <p class="me-meta">${esc(statsLine)}</p>
       </header>

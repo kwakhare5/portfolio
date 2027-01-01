@@ -35,6 +35,9 @@ export function renderHomePage() {
   const buildsMarkup = DATA.featuredProjects.map(renderProjectRow).join("\n        ");
 
   const { lead, featuredSlug, clubName, clubUrl } = DATA.bio;
+  const githubSocial = DATA.contact.socials.find((s) => s.name.toLowerCase() === "github");
+  const githubUrl = githubSocial?.url || "https://github.com/kwakhare5";
+  const githubHandle = `@${githubUrl.replace(/\/+$/, "").split("/").pop()}`;
   const featured = DATA.featuredProjects.find((project) => project.slug === featuredSlug);
   const featuredLink = featured
     ? `<a href="${esc(featured.liveUrl)}" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">${esc(featured.title)}</a>`
@@ -92,7 +95,7 @@ export function renderHomePage() {
         <div class="heatmap-wrap" data-github-heatmap>
           <div class="heatmap-header">
             <span data-heatmap-summary>loading github activity...</span>
-            <a href="https://github.com/kwakhare5" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">@kwakhare5</a>
+            <a href="${esc(githubUrl)}" target="_blank" rel="noopener noreferrer" class="link-rule focus-ring link-prose">${esc(githubHandle)}</a>
           </div>
           <div data-heatmap-mount>
             <div class="heatmap-loading">fetching github activity...</div>
