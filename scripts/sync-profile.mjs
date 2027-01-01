@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-const resumePath = path.join(rootDir, "data/resume.mjs");
+const resumePath = path.join(rootDir, "data/index.mjs");
 const rendererPath = path.join(rootDir, "scripts/profile-readme.mjs");
 
 const [{ DATA }, { renderProfileReadme }] = await Promise.all([

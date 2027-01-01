@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { DATA } from "../../../data/resume.mjs";
+import { DATA } from "../../../data/index.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";

@@ -1,4 +1,4 @@
-import { DATA } from "../../../data/resume.mjs";
+import { DATA } from "../../../data/index.mjs";
 import { renderDocument } from "../shell.mjs";
 
 export function renderNotFoundPage() {

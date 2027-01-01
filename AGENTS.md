@@ -9,13 +9,13 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 ## 2. Stack and commands
 - Stack: Plain HTML, CSS, vanilla ES modules (`public/`), self-hosted Geist font, WebP assets, Vercel Static Hosting (`vercel.json`) + Vercel Web Analytics.
 - Dev: `pnpm dev` (`http://127.0.0.1:3000`, clean URLs)
-- Build: `pnpm build` (bundles `styles/*.css` → `public/css/main.css`, stamps `data/resume.mjs` into `public/` + `rss.xml`, prunes stale HTML in `public/{writing,places,builds}/`)
+- Build: `pnpm build` (bundles `styles/*.css` → `public/css/main.css`, stamps `data/index.mjs` into `public/` + `rss.xml`, prunes stale HTML in `public/{writing,places,builds}/`)
 - Test: `pnpm test` (`node --test tests/*.test.mjs`)
 - Asset prep: `pnpm prep:assets` (`python scripts/prep-assets.py`)
 - Sync GitHub README: `pnpm sync:profile` (optional env: `GITHUB_PROFILE_PATH`)
 
 ## 3. Project rules
-- Data contract: `data/resume.mjs` is the single source of truth (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`).
+- Data contract: `data/index.mjs` is the single source of truth (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`).
 - Voice and writing:
   - Plain first-person (`i`), direct everyday English. No buzzwords, filler openers, hype, or em-dashes (`—`). Save stack names for `built with`.
   - Natural writing flow: write like a real person telling a story so the reader feels it smoothly — connect related thoughts instead of chopping them into stiff, clipped sentences, and never sacrifice natural rhythm just to save a word.
@@ -39,7 +39,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
 ## 5. Folder map
-- `data/`: `resume.mjs` barrel over site, builds, goals, places, photos, collection, and posts.
+- `data/`: `index.mjs` barrel over site, builds, me (checklist & favorites), places, photos, and posts.
 - `scripts/`: `build-site.mjs`, page/shell/SEO builders in `scripts/build/`, dev server, profile sync, asset prep.
 - `styles/`: CSS partials bundled into `public/css/main.css`.
 - `public/`: Built static site, JS, fonts, icons, WebP thumbnails, original photos, `me-og.png`, `robots.txt`, `sitemap.xml`, `rss.xml`.

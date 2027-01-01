@@ -1,4 +1,4 @@
-import { DATA } from "../../data/resume.mjs";
+import { DATA } from "../../data/index.mjs";
 import { escapeHtml as esc } from "../profile-readme.mjs";
 import { renderDiagonalArrow } from "./shell.mjs";
 
@@ -6,7 +6,35 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Escape HTML first, then auto-link owned targets and highlight unlinked people/Swiggy names. */
+/** Build place auto-link/highlight entries from DATA.places (trips with their own page link; others stay plain). */
+function getPlaceEntries() {
+  const seen = new Set();
+  const entries = [];
+  for (const trip of DATA.places) {
+    const tripHref = `/places/${trip.slug}`;
+    for (const stop of trip.stops || []) {
+      if (seen.has(stop.name)) continue;
+      seen.add(stop.name);
+      if (trip.slug === "india") {
+        entries.push({ label: stop.name, plain: true });
+      } else {
+        entries.push({ label: stop.name, href: tripHref, external: false });
+      }
+    }
+    const countryLabel = trip.country === "uae" ? "UAE" : trip.country.charAt(0).toUpperCase() + trip.country.slice(1);
+    if (!seen.has(countryLabel)) {
+      seen.add(countryLabel);
+      entries.push(
+        trip.slug === "india" || trip.country === "uae"
+          ? { label: countryLabel, plain: true }
+          : { label: countryLabel, href: tripHref, external: false },
+      );
+    }
+  }
+  return entries;
+}
+
+/** Escape HTML first, then auto-link owned targets and highlight unlinked people/Swiggy/place names. */
 export function linkifyProse(text, { includePages = false, excludeHref = "" } = {}) {
   const xSocial = DATA.contact.socials.find((social) => social.name.toLowerCase() === "x");
   const entries = [
@@ -56,45 +84,7 @@ export function linkifyProse(text, { includePages = false, excludeHref = "" } = 
       label: "Atharva",
       plain: true,
     },
-    {
-      label: "Abu Dhabi",
-      href: "/places/uae-2025",
-      external: false,
-    },
-    {
-      label: "Dubai",
-      href: "/places/uae-2025",
-      external: false,
-    },
-    {
-      label: "Lonavala",
-      plain: true,
-    },
-    {
-      label: "Udaipur",
-      plain: true,
-    },
-    {
-      label: "Nashik",
-      plain: true,
-    },
-    {
-      label: "India",
-      plain: true,
-    },
-    {
-      label: "Pune",
-      plain: true,
-    },
-    {
-      label: "UAE",
-      plain: true,
-    },
-    {
-      label: "Singapore",
-      href: "/places/singapore-2026",
-      external: false,
-    },
+    ...getPlaceEntries(),
     ...(xSocial
       ? [
           {

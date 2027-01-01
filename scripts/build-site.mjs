@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DATA } from "../data/resume.mjs";
+import { DATA } from "../data/index.mjs";
 import { THEME_INIT_HASH } from "./build/shell.mjs";
 import { renderHomePage } from "./build/pages/home.mjs";
 import { renderBuildPage } from "./build/pages/build.mjs";

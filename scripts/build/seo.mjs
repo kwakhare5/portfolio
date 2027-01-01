@@ -1,4 +1,4 @@
-import { DATA } from "../../data/resume.mjs";
+import { DATA } from "../../data/index.mjs";
 import { escapeHtml as esc } from "../profile-readme.mjs";
 
 export function renderRssXml() {

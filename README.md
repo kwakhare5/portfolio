@@ -23,7 +23,7 @@ pnpm dev
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Local static server at `http://127.0.0.1:3000` |
-| `pnpm build` | Bundle `css/main.css`, rebuild `public/*.html`, `robots.txt`, `sitemap.xml`, `rss.xml` from `data/resume.mjs`, and prune stale HTML |
+| `pnpm build` | Bundle `css/main.css`, rebuild `public/*.html`, `robots.txt`, `sitemap.xml`, `rss.xml` from `data/index.mjs`, and prune stale HTML |
 | `pnpm test` | Run `node --test tests/*.test.mjs` |
 | `pnpm prep:assets` | Generate `public/photos/thumbs/*.webp` (requires Python Pillow) |
 | `pnpm sync:profile` | Sync name, bio, and socials to the GitHub profile README |

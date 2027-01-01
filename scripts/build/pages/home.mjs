@@ -1,4 +1,4 @@
-import { DATA, ROLE, SITE_DESCRIPTION, SITE_TITLE } from "../../../data/resume.mjs";
+import { DATA, ROLE, SITE_DESCRIPTION, SITE_TITLE } from "../../../data/index.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { renderProjectRow } from "../components.mjs";
 import {

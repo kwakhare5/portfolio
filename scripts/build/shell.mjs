@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { DATA, SITE_NAME } from "../../data/resume.mjs";
+import { DATA, SITE_NAME } from "../../data/index.mjs";
 import { escapeHtml as esc } from "../profile-readme.mjs";
 
 export const THEME_INIT_SCRIPT =

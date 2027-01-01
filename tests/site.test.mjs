@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DATA } from "../data/resume.mjs";
+import { DATA } from "../data/index.mjs";
 import { THEME_INIT_HASH, buildAllOutputs } from "../scripts/build-site.mjs";
 
 const __filename = fileURLToPath(import.meta.url);

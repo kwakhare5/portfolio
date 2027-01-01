@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { DATA } from "../data/resume.mjs";
+import { DATA } from "../data/index.mjs";
 import { renderProfileReadme } from "../scripts/profile-readme.mjs";
 
 const EXPECTED_BIO_HTML =
