@@ -6,8 +6,9 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Escape HTML first, then auto-link known build names and Swiggy Builder Club. */
+/** Escape HTML first, then auto-link known build names, Swiggy Builder Club, places, and X. */
 export function linkifyProse(text, { includePages = false } = {}) {
+  const xSocial = DATA.contact.socials.find((social) => social.name.toLowerCase() === "x");
   const entries = [
     ...DATA.featuredProjects.map((project) => ({
       label: project.title,
@@ -19,6 +20,27 @@ export function linkifyProse(text, { includePages = false } = {}) {
       href: DATA.bio.clubUrl,
       external: true,
     },
+    {
+      label: "Dubai & Abu Dhabi",
+      href: "/places/uae-2025",
+      external: false,
+    },
+    {
+      label: "Singapore",
+      href: "/places/singapore-2026",
+      external: false,
+    },
+    ...(xSocial
+      ? [
+          {
+            label: "on x",
+            href: xSocial.url,
+            external: true,
+            prefix: "on ",
+            text: "x",
+          },
+        ]
+      : []),
     ...(includePages
       ? [
           { label: "places", href: "/places", external: false },
@@ -28,14 +50,16 @@ export function linkifyProse(text, { includePages = false } = {}) {
       : []),
   ].sort((a, b) => b.label.length - a.label.length);
 
-  const map = new Map(entries.map((entry) => [entry.label, entry]));
-  const pattern = new RegExp(`\\b(${entries.map((e) => escapeRegExp(e.label)).join("|")})\\b`, "g");
+  const map = new Map(entries.map((entry) => [esc(entry.label), entry]));
+  const pattern = new RegExp(`\\b(${entries.map((e) => escapeRegExp(esc(e.label))).join("|")})\\b`, "g");
 
   return esc(text).replace(pattern, (match) => {
     const entry = map.get(match);
     if (!entry) return match;
     const ext = entry.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-    return `<a href="${esc(entry.href)}"${ext} class="link-rule focus-ring link-prose">${match}</a>`;
+    const prefix = entry.prefix || "";
+    const label = entry.text || match;
+    return `${prefix}<a href="${esc(entry.href)}"${ext} class="link-rule focus-ring link-prose">${label}</a>`;
   });
 }
 

@@ -2,19 +2,21 @@ export default {
   slug: "what-i-built-in-2026",
   title: "what i built in 2026",
   date: "dec 31, 2026",
-  summary: "taking ai seriously in april, the friends who got me here, and five live builds.",
+  summary: "how i got into ai, an ipod clone, and five live builds.",
   sections: [
     {
       heading: "how i got into ai",
       paragraphs: [
-        "i started taking ai seriously in april 2026. before that, ai to me mostly just meant chatgpt.",
-        "my friends Devang (Shiva) and Ashmit showed me there is a whole other side of ai beyond a chat box.",
-        "Arnav Chandak, my school friend and classmate, is someone i really look up to. he is the reason i am on twitter, and twitter is where i actually explored ai from the inside.",
-        "my friend Atharva is another ambitious person in my circle who keeps that energy around. Grocer got me into the Swiggy Builder Club.",
+        "a week before my january solo trip to Singapore, my best friend Ashmit showed me a company website he and Devang (Shiva) built for their internship. it looked great, and i was shocked when he told me ai built all of it, because before that ai just meant chatgpt to me.",
+        "when i got back, i spent time playing with Orchids and cloning websites, then lost 2 to 3 months perfecting an ipod clone i saw on x because i was still new to Antigravity and Google AI Studio.",
+        "scrolling x is also where i found the tech side of twitter and got hooked on what people were building, and that's how i got into ai.",
       ],
     },
     {
       heading: "what i shipped",
+      paragraphs: [
+        "i started by asking claude for an ai project idea, which turned into Git for Prompts. then i saw Swiggy launch the Swiggy Builder Club on x, joined it, and on june 15 submitted Grocer (originally instamart intelligence).",
+      ],
       bullets: [
         "Grocer: order Swiggy Instamart groceries over a telegram chat.",
         "Latch: stops slow networks and ai agents from double-booking Swiggy Dineout tables.",
@@ -23,16 +25,9 @@ export default {
         "Beam: a small windows 11 pill for music, files, clipboard, timers, and calendar.",
       ],
     },
-    {
-      heading: "life & trips",
-      bullets: [
-        "Singapore (jan 2026 · solo): felt completely different from my first Singapore trip in july 2024, which was my first time abroad.",
-        "Dubai & Abu Dhabi (sep 2025, sep 5 onwards): taught me fast that if you really think you're rich, just visit Dubai and the UAE. bought an iphone 16 pro in Abu Dhabi and still kind of regret not getting a macbook instead.",
-      ],
-    },
   ],
   related: [
     { label: "places", href: "/places" },
-    { label: "me · goals", href: "/me#goals" },
+    { label: "me · 2027 checklist", href: "/me#goals" },
   ],
 };

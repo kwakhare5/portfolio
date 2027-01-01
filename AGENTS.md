@@ -3,59 +3,52 @@
 Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds project-specific rules only.
 
 ## 1. What this is
-- One-line promise: Personal portfolio for an AI Engineer, with live builds (@kwakhare5).
-- Out of scope: Marketing fluff, heavy external backends, unnecessary pass-through wrappers.
+- Personal portfolio for an AI Engineer, with live builds (@kwakhare5).
+- Zero frameworks, zero runtime npm dependencies, no backend databases, no marketing fluff or pass-through wrappers.
 
 ## 2. Stack and commands
-- Stack: Plain HTML, CSS, and vanilla ES modules (`public/`), self-hosted Geist font, pre-sized WebP assets, Vercel Static Hosting (`vercel.json`) + Vercel Web Analytics.
-- Dev server: `pnpm dev` (zero-dep Node static server with clean URLs at `http://127.0.0.1:3000`)
+- Stack: Plain HTML, CSS, vanilla ES modules (`public/`), self-hosted Geist font, WebP assets, Vercel Static Hosting (`vercel.json`) + Vercel Web Analytics.
+- Dev: `pnpm dev` (`http://127.0.0.1:3000`, clean URLs)
+- Build: `pnpm build` (bundles `styles/*.css` → `public/css/main.css`, stamps `data/resume.mjs` into `public/` + `rss.xml`, prunes stale HTML in `public/{writing,places,builds}/`)
 - Test: `pnpm test` (`node --test tests/*.test.mjs`)
-- Build HTML / CSS / sitemap: `pnpm build` (`node scripts/build-site.mjs` bundles `styles/*.css` → `public/css/main.css`, stamps `data/resume.mjs` into `public/` + `rss.xml`, and prunes stale HTML in `public/{writing,places,builds}/`)
-- Asset prep: `pnpm prep:assets` (`python scripts/prep-assets.py` builds `photos/thumbs/*.webp`)
-- Sync GitHub profile README: `pnpm sync:profile` (optional env: `GITHUB_PROFILE_PATH`)
+- Asset prep: `pnpm prep:assets` (`python scripts/prep-assets.py`)
+- Sync GitHub README: `pnpm sync:profile` (optional env: `GITHUB_PROFILE_PATH`)
 
 ## 3. Project rules
-- Data contract: `data/resume.mjs` is the centralized portfolio data source (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`). Run `pnpm build` after edits to update `public/*.html` and `public/sitemap.xml`, and `pnpm sync:profile` to sync name, bio, and socials to the GitHub profile README.
-- Voice and copy:
-  - Plain first-person (`i`) in About/bio and personal origin stories (like Beam); direct everyday English on build pages.
-  - Lowercase copy everywhere (prose, headings, nav, summaries, captions, labels, stack, acronyms, shortcuts, 404). Keep only names, cities, and countries normal case in text (not in photo captions): `Karan Wakhare`, `AI Engineer`, build titles (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`), Swiggy names (`Swiggy`, `Swiggy Builder Club`, `Swiggy Instamart`, `Swiggy Dineout`, `Swiggy MCP`, `Swiggy Dineout MCP`), friends' names (`Devang (Shiva)`, `Ashmit`, `Arnav Chandak`, `Atharva`), cities (`Pune`, `Nashik`, `Udaipur`, `Lonavala`, `Dubai`, `Abu Dhabi`), and countries (`India`, `Singapore`, `UAE`).
-  - Simple, YC-style copy: short, plain sentences and limited words. Save stack names for `built with`.
-  - Build pages: 1-line `example` flow in the header, short `# why`, tight bullets under `# what it does` and `# how`.
-  - No buzzwords, filler openers, em-dashes (`—`), or hype.
+- Data contract: `data/resume.mjs` is the single source of truth (`Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`).
+- Voice and writing:
+  - Plain first-person (`i`), direct everyday English. No buzzwords, filler openers, hype, or em-dashes (`—`). Save stack names for `built with`.
+  - Natural writing flow: write like a real person telling a story so the reader feels it smoothly — connect related thoughts instead of chopping them into stiff, clipped sentences, and never sacrifice natural rhythm just to save a word.
+  - Writing from narration: log raw spoken notes to `.scratch/writing-notes.md` (gitignored), then edit down to only the sharpest, most important points in my raw tone — clean grammar and flow, zero bloat or filler details.
+  - Lowercase everywhere (prose, headings, nav, summaries, captions, labels, stack, acronyms, shortcuts, 404). Keep normal case only for proper nouns in text (not photo captions): people's names, role titles (`AI Engineer`), your build titles, product/brand names, cities, and countries.
+  - Linking rule: link only things that belong to you (your pages, builds, trips, profiles) and programs you're part of. Leave all third-party tools, products, and external references plain text unless explicitly asked to link them.
+  - Build pages: 1-line `example` flow in header, short `# why`, tight bullets under `# what it does` and `# how`.
+- UI & design invariants:
   - Keep UI minimal: if a label, heading, or section adds no value, remove it.
-- Design invariants:
-  - Light palette uses warm paper `#fdfdfc` with `#141310` / `#35322c` (`--row-title`) / `#5f5a51` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#dedede` (`--row-title`) / `#b5b5b5` ink, `#8f8f8f` muted, and `#525252` `--rule`.
-  - Heatmap squares use soft emerald opacity steps (`0.20`, `0.40`, `0.65`, `0.85`) without gray outlines.
-  - Type scale: `16px` mobile / `17px` `>=640px` (`line-height: 1.6; font-weight: 450; letter-spacing: -0.005em`) for prose, headings, nav, rows, and captions; `22px` mobile / `24px` `>=640px` (`font-weight: 500`) for subpage `h1`; `13/18` sans for heatmap month labels and legend; `13/18` mono for lightbox counter.
-  - Home layout: single fixed topbar on every page (`home · writing · places`, active tab underlined, `←` icon before `home` on subpages, clock driven by `DATA.now.city` / `DATA.now.timezone` on home right, theme toggle on all pages); home sections are `about → builds → activity → footer`, with `also me` linked from the About prose to `/me`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter screenshot previews (`640×400` WebP).
-  - One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
-  - `/places` photos are bare images -> Grouped by trip (`singapore`, `uae`, `india`) with one shared lightbox; no border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
-  - Minimal icons -> Inline `swiggy.svg` in About prose, inline brand SVGs (GitHub, X, LinkedIn, Gmail) in `find me on`, sun/moon SVG in theme toggle, inline diagonal arrow SVG on build rows and build actions (with green dot for `live` and GitHub mark for `github`), country flags (`🇸🇬`, `🇦🇪`, `🇮🇳`) on `/places` and `/goals`, and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
-  - CSP inline-script hash: `vercel.json` pins the exact SHA-256 hash of `THEME_INIT_SCRIPT` in `scripts/build-site.mjs`; `pnpm test` verifies they stay in sync.
+  - Warm paper light mode / dark mode via inline `<head>` theme init + `public/js/site.js` (`localStorage` + `prefers-color-scheme`). No inline styles; handle loading, empty, and error states for async calls.
+  - One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`/`# story`/`# 2027 checklist`, `--notion-amber-text` for `# what it does`/`# favorites`/`# related`, `--notion-green-text` for `# activity`/`# how`/`# stops`, `--notion-purple-text` for `# places`/`# photos`; `--notion-blue-text` strictly for links).
+  - Exact visual tokens live in `styles/*.css`; heatmap uses borderless emerald steps.
+  - Home topbar: `home · writing · places` (active underlined, `←` on subpages, clock from `DATA.now.city` / `DATA.now.timezone` on home right, theme toggle everywhere); home order is `about → builds → activity → footer`.
+  - One share image only (`public/me-og.png`) on every page.
+  - `/places` photos are bare images with one shared lightbox (no borders, radii, shadows, or boxed counters).
+  - Minimal icons: `swiggy.svg` in About, brand SVGs in `find me on`, sun/moon toggle, diagonal row arrows, country flags on `/places`, plain text controls elsewhere.
+  - `vercel.json` pins the SHA-256 hash of `THEME_INIT_SCRIPT` in `scripts/build/shell.mjs` (`pnpm test` verifies sync).
 
-## 4. UI rules
-- Dark/Light Mode Sync: Inline `<head>` theme init + `public/js/site.js` (`localStorage` + `prefers-color-scheme`).
-- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`/`# story`/`# 2027 checklist`, `--notion-amber-text` for `# what it does`/`# favorites`/`# related`, `--notion-green-text` for `# activity`/`# how`/`# stops`, `--notion-purple-text` for `# places`/`# photos`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
-- No inline styles. Handle loading, empty, and error states for every async call.
-
-## 5. Surfaces and verification
-- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html` + `/places/[slug]`), `/me` (`me.html`: `me` — 2027 checklist + countdown, favorites), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
+## 4. Routes and checks
+- Routes: `/` (`index.html`), `/builds/[slug]`, `/writing` (+ `/writing/[slug]`), `/places` (+ `/places/[slug]`), `/me` (`me` — 2027 checklist + countdown, favorites), `/404`. Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
-## 6. Project-specific stops
-- Do not reintroduce heavy frameworks, runtime npm dependencies, or backend databases unasked.
+## 5. Folder map
+- `data/`: `resume.mjs` barrel over site, builds, goals, places, photos, collection, and posts.
+- `scripts/`: `build-site.mjs`, page/shell/SEO builders in `scripts/build/`, dev server, profile sync, asset prep.
+- `styles/`: CSS partials bundled into `public/css/main.css`.
+- `public/`: Built static site, JS, fonts, icons, WebP thumbnails, original photos, `me-og.png`, `robots.txt`, `sitemap.xml`, `rss.xml`.
+- `tests/`: `node:test` suites.
+- `.github/workflows/ci.yml`: Runs `node --test tests/*.test.mjs` on `main`/`feat/**` and PRs.
 
-## 7. Folder map
-- `public/`: Built static HTML pages, bundled `css/main.css`, vanilla JS, self-hosted fonts, icons, WebP thumbnails, original photos, `me-avatar.webp`, `me-og.png`, `favicon.ico`, `robots.txt`, `sitemap.xml`.
-- `styles/`: Source CSS partials (`01-base.css`..`07-pages.css`), concatenated into `public/css/main.css` by `pnpm build`.
-- `data/`: `resume.mjs` re-export barrel over `site.mjs`, `builds.mjs`, `goals.mjs`, `places.mjs`, `photos.mjs`, `collection.mjs`, `posts.mjs`, and `posts/*.mjs`.
-- `scripts/`: `build-site.mjs` runner + `scripts/build/` (`shell.mjs`, `components.mjs`, `seo.mjs`, `pages/*.mjs`), plus `dev-server.mjs`, `sync-profile.mjs`, `profile-readme.mjs`, `prep-assets.py`, `capture-previews.py`.
-- `tests/`: `node:test` suites (`github.test.mjs`, `profile-readme.test.mjs`, `site.test.mjs`).
-- `.github/workflows/ci.yml`: Runs `node --test tests/*.test.mjs` on pushes to `main`/`feat/**` and PRs.
-
-## 8. Do not touch
+## 6. Do not touch
 - Original images in `public/me-og.png` and `public/photos/*.jpg` without explicit instruction.
 
-## 9. Doc map
+## 7. Docs
 - `JOURNAL.md`: Work log and proof of runs.
 - `README.md`: Repository overview.
