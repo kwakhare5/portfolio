@@ -104,7 +104,7 @@ function renderPhotoGrid(photos, variant) {
   const moreRow = preview
     ? `\n      <div class="photo-more-row">
         <span>showing ${previewCount} of ${photos.length} photos</span>
-        <a href="/artifacts" class="link-rule focus-ring touch-hit link-blue">
+        <a href="/places" class="link-rule focus-ring touch-hit link-blue">
           <span>see all ${photos.length} photos</span>
         </a>
       </div>`
@@ -239,7 +239,11 @@ function renderHomePage() {
       <section class="hero-group">
         <div class="topbar">
           <nav class="topnav">
-            <a href="/artifacts" class="link-rule focus-ring touch-hit link-nav">artifacts</a>
+            <a href="/writing" class="link-rule focus-ring touch-hit link-nav">writing</a>
+            <a href="/goals" class="link-rule focus-ring touch-hit link-nav">goals</a>
+            <a href="/places" class="link-rule focus-ring touch-hit link-nav">places</a>
+            <a href="/collection" class="link-rule focus-ring touch-hit link-nav">collection</a>
+            <a href="/now" class="link-rule focus-ring touch-hit link-nav">now</a>
           </nav>
           <div class="topbar-right">
             <span class="local-clock">
@@ -263,8 +267,11 @@ function renderHomePage() {
 
           <div class="prose-stack text-body">
             <p>
-              ${esc(lead)} like ${featuredLink}, which got me into the
+              ${esc(lead)}. i'm an AI Engineer in pune building practical ai tools like ${featuredLink}, which got me into the
               <a href="${esc(clubUrl)}" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />${esc(clubName)}</a>.
+            </p>
+            <p>
+              outside builds, i keep my <a href="/goals" class="link-rule focus-ring link-prose">2027 goals</a>, <a href="/writing" class="link-rule focus-ring link-prose">notes</a>, and <a href="/now" class="link-rule focus-ring link-prose">what i'm doing now</a> here.
             </p>
             <p class="socials-line">
               <span>find me on</span>
@@ -515,10 +522,355 @@ function renderRobotsTxt() {
   return `User-Agent: *\nAllow: /\n\nSitemap: ${DATA.url}/sitemap.xml\n`;
 }
 
+function renderSubpageTopbar() {
+  return `<div class="topbar">
+        <a href="/" class="link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>back to home</span>
+        </a>
+        ${renderModeToggle()}
+      </div>`;
+}
+
+function renderGoalsPage() {
+  const { year, items, recap2026 } = DATA.goals;
+  const completedCount = items.filter((item) => item.current >= item.target).length;
+  const goalRows = items
+    .map(
+      (item) => `<li class="goal-row">
+            <div class="goal-head">
+              <span class="goal-title">${esc(item.title)}</span>
+              <span class="goal-count">${item.current}/${item.target}</span>
+            </div>
+            <p class="goal-note">${esc(item.note)}</p>
+          </li>`,
+    )
+    .join("\n          ");
+
+  const recapBuilds = recap2026.builds
+    .map((title) => {
+      const match = DATA.featuredProjects.find((p) => p.title === title);
+      return match
+        ? `<a href="/builds/${esc(match.slug)}" class="link-rule focus-ring link-prose">${esc(title)}</a>`
+        : esc(title);
+    })
+    .join(", ");
+
+  const body = `<main class="stack-sub">
+      ${renderSubpageTopbar()}
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">${year} goals</h1>
+          <span class="text-muted tabular-nums">${completedCount} / ${items.length} done</span>
+        </div>
+        <p class="text-body">things i want to get done this year, tracked in the open.</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--terracotta">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>${year}</span>
+          </h2>
+          <ul class="plain-list">
+            ${goalRows}
+          </ul>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--green">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>2026 recap</span>
+          </h2>
+          <div class="prose-stack text-body">
+            <p>${esc(recap2026.summary)}</p>
+            <p>builds shipped: ${recapBuilds}.</p>
+            <p>countries visited: ${esc(recap2026.countries.join(", "))}.</p>
+          </div>
+        </section>
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `goals | ${DATA.name}`,
+    description: `${DATA.name}'s ${year} goals and 2026 recap.`,
+    canonicalPath: "/goals",
+    body,
+  });
+}
+
+function renderWritingPage() {
+  const postItems = DATA.posts
+    .map(
+      (post) => `<article class="post-item">
+          <div class="post-head">
+            <a href="/writing/${esc(post.slug)}" class="link-rule focus-ring link-prose">${esc(post.title)}</a>
+            <span class="post-date">${esc(post.date)}</span>
+          </div>
+          <p class="text-muted">${esc(post.summary)}</p>
+        </article>`,
+    )
+    .join("\n        ");
+
+  const body = `<main class="stack-sub">
+      ${renderSubpageTopbar()}
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">writing</h1>
+          <span class="text-muted tabular-nums">${DATA.posts.length} notes</span>
+        </div>
+        <p class="text-body">short honest notes on what i build, what breaks, and where i'm headed.</p>
+      </header>
+
+      <div class="post-list section-gap-top">
+        ${postItems}
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `writing | ${DATA.name}`,
+    description: `notes and essays by ${DATA.name}.`,
+    canonicalPath: "/writing",
+    body,
+  });
+}
+
+function renderPostPage(post) {
+  const colors = ["terracotta", "amber", "green", "purple"];
+  const sectionsMarkup = post.sections
+    .map((sec, idx) => {
+      const color = colors[idx % colors.length];
+      const paras = sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+      return `<section class="section-block">
+          <h2 class="section-heading section-heading--${color}">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>${esc(sec.heading)}</span>
+          </h2>
+          <div class="prose-stack text-body">
+            ${paras}
+          </div>
+        </section>`;
+    })
+    .join("\n\n        ");
+
+  const body = `<main class="stack-sub">
+      <div class="topbar">
+        <a href="/writing" class="link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>back to writing</span>
+        </a>
+        ${renderModeToggle()}
+      </div>
+
+      <header class="subpage-header header-gap-top">
+        <h1 class="subpage-h1">${esc(post.title)}</h1>
+        <p class="post-date">${esc(post.date)}</p>
+        <p class="text-body">${esc(post.summary)}</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        ${sectionsMarkup}
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `${post.title} | ${DATA.name}`,
+    description: post.summary,
+    canonicalPath: `/writing/${post.slug}`,
+    body,
+  });
+}
+
+function renderPlacesPage() {
+  const countryGroups = DATA.places
+    .map((group) => {
+      const stopsMarkup = group.stops
+        .map(
+          (stop) => `<li class="place-stop">
+              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}
+            </li>`,
+        )
+        .join("\n            ");
+      return `<div class="place-group">
+          <h2 class="section-heading section-heading--purple">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>${esc(group.country)}</span>
+          </h2>
+          <p class="text-body">${esc(group.note)}</p>
+          <ul class="place-stops">
+            ${stopsMarkup}
+          </ul>
+        </div>`;
+    })
+    .join("\n\n        ");
+
+  const body = `<main class="stack-sub">
+      ${renderSubpageTopbar()}
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">places</h1>
+          <span class="text-muted tabular-nums">${DATA.places.length} countries · ${DATA.photos.length} photos</span>
+        </div>
+        <p class="text-body">places i've been and photos from the trips.</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        ${countryGroups}
+      </div>
+
+      <section class="section-block section-gap-top">
+        <h2 class="section-heading section-heading--purple">
+          <span class="heading-hash" aria-hidden="true">#</span>
+          <span>photos<sup class="heading-sup">${DATA.photos.length}</sup></span>
+        </h2>
+        ${renderPhotoGrid(DATA.photos, "gallery")}
+      </section>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `places | ${DATA.name}`,
+    description: `countries, cities, and trip photos by ${DATA.name}.`,
+    canonicalPath: "/places",
+    body,
+    scripts: ["/js/lightbox.js"],
+  });
+}
+
+function renderCollectionList(items, emptyText) {
+  if (!items || items.length === 0) {
+    return `<p class="empty-note">${esc(emptyText)}</p>`;
+  }
+  const rows = items
+    .map(
+      (item) => `<li class="collection-item">
+            <span class="collection-item-title">${esc(item.title)}</span>${item.note ? ` · ${esc(item.note)}` : ""}
+          </li>`,
+    )
+    .join("\n          ");
+  return `<ul class="collection-list">
+          ${rows}
+        </ul>`;
+}
+
+function renderCollectionPage() {
+  const { movies, tools, wishlist } = DATA.collection;
+
+  const body = `<main class="stack-sub">
+      ${renderSubpageTopbar()}
+
+      <header class="subpage-header header-gap-top">
+        <h1 class="subpage-h1">collection</h1>
+        <p class="text-body">a living list of movies i love, tools i actually use, and things i want.</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>tools &amp; setup</span>
+          </h2>
+          ${renderCollectionList(tools, "nothing added yet.")}
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--terracotta">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>movies &amp; shows</span>
+          </h2>
+          ${renderCollectionList(movies, "adding favorites soon.")}
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--purple">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>wishlist</span>
+          </h2>
+          ${renderCollectionList(wishlist, "adding items soon.")}
+        </section>
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `collection | ${DATA.name}`,
+    description: `movies, tools, and wishlist from ${DATA.name}.`,
+    canonicalPath: "/collection",
+    body,
+  });
+}
+
+function renderNowPage() {
+  const linesMarkup = DATA.now.lines.map((line) => `<p>${esc(line)}</p>`).join("\n            ");
+
+  const body = `<main class="stack-sub">
+      ${renderSubpageTopbar()}
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">now</h1>
+          <span class="text-muted">updated ${esc(DATA.now.updated)}</span>
+        </div>
+        <p class="text-body">currently in ${esc(DATA.now.city)}.</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--green">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>what i'm doing</span>
+          </h2>
+          <div class="prose-stack text-body">
+            ${linesMarkup}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--terracotta">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>links</span>
+          </h2>
+          <div class="inline-links">
+            <a href="/#builds" class="link-rule focus-ring link-blue">builds</a>
+            <a href="/goals" class="link-rule focus-ring link-blue">goals</a>
+            <a href="/writing" class="link-rule focus-ring link-blue">writing</a>
+            <a href="/places" class="link-rule focus-ring link-blue">places</a>
+          </div>
+        </section>
+      </div>
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `now | ${DATA.name}`,
+    description: `what ${DATA.name} is focused on right now.`,
+    canonicalPath: "/now",
+    body,
+  });
+}
+
 function renderSitemapXml() {
   const lastMod = new Date().toISOString().slice(0, 10);
   const urls = [
     "",
+    "/goals",
+    "/writing",
+    ...DATA.posts.map((post) => `/writing/${post.slug}`),
+    "/places",
+    "/collection",
+    "/now",
     "/artifacts",
     ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
   ];
@@ -542,6 +894,14 @@ ${entries}
 export function buildAllOutputs() {
   const outputs = new Map();
   outputs.set("index.html", renderHomePage());
+  outputs.set("goals.html", renderGoalsPage());
+  outputs.set("writing.html", renderWritingPage());
+  for (const post of DATA.posts) {
+    outputs.set(`writing/${post.slug}.html`, renderPostPage(post));
+  }
+  outputs.set("places.html", renderPlacesPage());
+  outputs.set("collection.html", renderCollectionPage());
+  outputs.set("now.html", renderNowPage());
   outputs.set("artifacts.html", renderArtifactsPage());
   outputs.set("404.html", renderNotFoundPage());
   for (const project of DATA.featuredProjects) {

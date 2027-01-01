@@ -82,7 +82,15 @@ describe("static site build & integrity", () => {
   it("includes all routes in sitemap.xml", () => {
     const sitemap = fs.readFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), "utf-8");
     assert.ok(sitemap.includes(`<loc>${DATA.url}</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/goals</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/writing</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/places</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/collection</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/now</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/artifacts</loc>`));
+    for (const post of DATA.posts) {
+      assert.ok(sitemap.includes(`<loc>${DATA.url}/writing/${post.slug}</loc>`));
+    }
     for (const project of DATA.featuredProjects) {
       assert.ok(sitemap.includes(`<loc>${DATA.url}/builds/${project.slug}</loc>`));
     }

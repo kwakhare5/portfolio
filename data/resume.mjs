@@ -15,6 +15,189 @@ export const DATA = {
     "photos from my trips to dubai, singapore, abu dhabi, udaipur, and pune.",
   avatarUrl: "/me-avatar.webp",
 
+  now: {
+    city: "pune, india",
+    updated: "jan 2027",
+    lines: [
+      "building practical ai tools that solve problems i actually hit.",
+      "focusing on either landing a strong AI Engineer role or getting my first real product revenue.",
+      "writing short honest notes about what i build, break, and learn.",
+    ],
+  },
+
+  goals: {
+    year: 2027,
+    items: [
+      {
+        title: "land a strong AI Engineer role or hit first product revenue",
+        current: 0,
+        target: 1,
+        note: "focusing on real shipping, clean engineering, and solving actual user problems.",
+      },
+      {
+        title: "travel to 2 to 3 new countries or places",
+        current: 0,
+        target: 3,
+        note: "see where i have been on /places.",
+      },
+      {
+        title: "write and publish essays regularly",
+        current: 4,
+        target: 12,
+        note: "4 starter notes live on /writing.",
+      },
+      {
+        title: "grow audience and share builds in public on x and github",
+        current: 0,
+        target: 1,
+        note: "posting progress, tradeoffs, and demos as i ship.",
+      },
+    ],
+    recap2026: {
+      summary: "shipped 5 live builds and visited 3 countries.",
+      builds: ["Grocer", "Recall", "Latch", "Beam", "Git for Prompts"],
+      countries: ["india", "uae", "singapore"],
+    },
+  },
+
+  posts: [
+    {
+      slug: "2027-what-im-focused-on",
+      title: "2027: what i'm focused on",
+      date: "jan 1, 2027",
+      summary: "four simple goals for the year and keeping the bar high.",
+      sections: [
+        {
+          heading: "the plan",
+          paragraphs: [
+            "i don't want a huge list of vague resolutions. this year comes down to four things.",
+            "first, either join a team as an AI Engineer doing real work or make my first real revenue from something i built.",
+            "second, write more. i build a lot of things and rarely explain what broke or what actually worked.",
+            "third, share in public on x and github more consistently instead of waiting until something feels finished.",
+            "fourth, travel to 2 or 3 new places so life isn't only a laptop screen.",
+          ],
+        },
+        {
+          heading: "how i'm working",
+          paragraphs: [
+            "keep builds small, real, and useful. keep the portfolio clear so both my work and my life stay easy to follow.",
+          ],
+        },
+      ],
+    },
+    {
+      slug: "what-i-built-in-2026",
+      title: "what i built in 2026",
+      date: "dec 31, 2026",
+      summary: "five live builds, a few trips, and what each project taught me.",
+      sections: [
+        {
+          heading: "five builds",
+          paragraphs: [
+            "i shipped five things i actually wanted to exist.",
+            "Grocer lets you order Swiggy Instamart groceries on telegram by sending a quick message. Latch sits in front of Swiggy Dineout so ai agents and slow networks cannot double-book tables.",
+            "Recall turns messy threads and github issues into a clear list of what is true right now. Git for Prompts lets you version prompts and test if edits actually made them better. Beam is a small windows 11 pill for music, files, clipboard, timers, and calendar.",
+          ],
+        },
+        {
+          heading: "outside code",
+          paragraphs: [
+            "i also took trips across dubai, abu dhabi, singapore, udaipur, and lonavala. the photos live under places.",
+          ],
+        },
+      ],
+    },
+    {
+      slug: "why-i-built-grocer",
+      title: "why i built Grocer",
+      date: "nov 12, 2026",
+      summary: "grocery apps take too many taps when you already know what you want.",
+      sections: [
+        {
+          heading: "the itch",
+          paragraphs: [
+            "when you already know you need milk and bread, opening a grocery app and tapping through banners feels slow.",
+            "i wanted to text what i needed on telegram, see real Swiggy Instamart prices, and tap to add.",
+          ],
+        },
+        {
+          heading: "what actually worked",
+          paragraphs: [
+            "letting ai only understand the message kept it reliable. all prices, stock, and orders come straight from Swiggy.",
+            "simple actions like cart updates and past orders skip ai completely for faster replies. that also taught me how easy it is to break prompts, which led directly to Git for Prompts.",
+          ],
+        },
+      ],
+    },
+    {
+      slug: "stopping-ai-agents-from-double-booking",
+      title: "stopping ai agents from double-booking",
+      date: "oct 24, 2026",
+      summary: "why i built Latch in front of Swiggy Dineout MCP.",
+      sections: [
+        {
+          heading: "the problem",
+          paragraphs: [
+            "ai agents retry when a network call is slow. with real actions like booking a table, a blind retry turns into a double-booking.",
+            "Swiggy Dineout also had no way to list past bookings if you lost the order id.",
+          ],
+        },
+        {
+          heading: "the fix",
+          paragraphs: [
+            "Latch saves every booking attempt to postgres before calling Swiggy.",
+            "if a request times out or crashes, it marks the booking as unclear and never retries it blindly. both buttons and ai chat go through the same safety layer.",
+          ],
+        },
+      ],
+    },
+  ],
+
+  places: [
+    {
+      country: "india",
+      note: "home base in pune, plus quick breaks in udaipur and lonavala.",
+      stops: [
+        { name: "pune", note: "home." },
+        { name: "udaipur", note: "lake pichola and slow evenings." },
+        { name: "lonavala", note: "pawna lake sunset." },
+      ],
+    },
+    {
+      country: "uae",
+      note: "dubai and abu dhabi.",
+      stops: [
+        { name: "dubai", note: "burj khalifa, dubai marina, arabian gulf." },
+        { name: "abu dhabi", note: "grand mosque and founders memorial." },
+      ],
+    },
+    {
+      country: "singapore",
+      note: "gardens by the bay, marina barrage, sentosa island.",
+      stops: [
+        { name: "singapore", note: "cleanest skyline walk." },
+      ],
+    },
+  ],
+
+  collection: {
+    movies: [
+      // add favorite movies & shows here: { title: "...", note: "..." }
+    ],
+    tools: [
+      { title: "windows 11", note: "daily driver + Beam." },
+      { title: "python & fastapi", note: "backend and ai services." },
+      { title: "typescript & next.js", note: "web apps and ui." },
+      { title: "electron & .net 10", note: "desktop helpers." },
+      { title: "postgresql & sqlite", note: "storage." },
+      { title: "groq, gemini & openrouter", note: "model inference and evals." },
+      { title: "telegram", note: "fast interface for bots like Grocer." },
+    ],
+    wishlist: [
+      // add things you want to learn or own here: { title: "...", note: "..." }
+    ],
+  },
+
   featuredProjects: [
     {
       title: "Grocer",

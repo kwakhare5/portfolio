@@ -1436,7 +1436,129 @@ section[id] {
   padding-top: 8px;
 }
 
-/* -- 14. Reduced Motion ------------------------------------------------------ */
+/* -- 14. Personal Pages (goals, writing, places, collection, now) ------------ */
+.plain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 4px;
+}
+
+.goal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goal-title {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.goal-count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-note {
+  color: var(--muted-foreground);
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.post-date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.place-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.place-stops {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.place-stop {
+  color: var(--body);
+}
+
+.place-stop-name {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.collection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.collection-item {
+  color: var(--body);
+}
+
+.collection-item-title {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.empty-note {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+/* -- 15. Reduced Motion ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

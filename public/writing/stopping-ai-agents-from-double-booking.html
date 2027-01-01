@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>stopping ai agents from double-booking | Karan Wakhare</title>
+  <meta name="description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <link rel="canonical" href="https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+  <meta name="theme-color" content="#fdfdfc" />
+  <meta property="og:title" content="stopping ai agents from double-booking | Karan Wakhare" />
+  <meta property="og:description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <meta property="og:url" content="https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking" />
+  <meta property="og:site_name" content="Karan Wakhare" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://karan30.vercel.app/me-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="stopping ai agents from double-booking | Karan Wakhare" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="stopping ai agents from double-booking | Karan Wakhare" />
+  <meta name="twitter:description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <meta name="twitter:image" content="https://karan30.vercel.app/me-og.png" />
+  <meta name="twitter:creator" content="@kwakhare5" />
+  <meta name="twitter:site" content="@kwakhare5" />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script>(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((!t||t==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#171717");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/css/main.css" />
+  <script defer src="/js/site.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="stack-sub">
+      <div class="topbar">
+        <a href="/writing" class="link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>back to writing</span>
+        </a>
+        <button type="button" data-theme-toggle aria-label="toggle theme" title="toggle theme" class="theme-toggle focus-ring">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" /><path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" /><path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="icon-moon">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      </div>
+
+      <header class="subpage-header header-gap-top">
+        <h1 class="subpage-h1">stopping ai agents from double-booking</h1>
+        <p class="post-date">oct 24, 2026</p>
+        <p class="text-body">why i built Latch in front of Swiggy Dineout MCP.</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--terracotta">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>the problem</span>
+          </h2>
+          <div class="prose-stack text-body">
+            <p>ai agents retry when a network call is slow. with real actions like booking a table, a blind retry turns into a double-booking.</p>
+            <p>Swiggy Dineout also had no way to list past bookings if you lost the order id.</p>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>the fix</span>
+          </h2>
+          <div class="prose-stack text-body">
+            <p>Latch saves every booking attempt to postgres before calling Swiggy.</p>
+            <p>if a request times out or crashes, it marks the booking as unclear and never retries it blindly. both buttons and ai chat go through the same safety layer.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer section-gap-top">
+      © <span data-footer-year>2027</span> Karan Wakhare
+    </footer>
+    </main>
+  </div>
+</body>
+</html>
