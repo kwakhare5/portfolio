@@ -152,7 +152,7 @@ export function renderMePage() {
     </main>`;
 
   return renderDocument({
-    title: `me | ${DATA.name}`,
+    title: `also me | ${DATA.name}`,
     description: `${DATA.name}'s ${year} checklist and favorites.`,
     canonicalPath: "/me",
     body,

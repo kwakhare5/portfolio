@@ -15,7 +15,7 @@ export function renderWritingPage() {
             ${titleMarkup}
             <span class="post-date">${esc(post.date)}</span>
           </div>
-          <p class="text-muted">${esc(post.summary)}</p>
+          <p class="text-muted">${linkifyProse(post.summary)}</p>
         </article>`;
     })
     .join("\n        ");
@@ -77,7 +77,7 @@ export function renderPostPage(post) {
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(post.title)}</h1>
         <p class="post-date">${esc(post.date)}</p>
-        <p class="text-body">${esc(post.summary)}</p>
+        <p class="text-body">${linkifyProse(post.summary)}</p>
       </header>
 
       <div class="stack-main section-gap-top">

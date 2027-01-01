@@ -78,6 +78,11 @@
   color: var(--foreground);
 }
 
+.name-fg {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
 .link-blue {
   display: inline-flex;
   align-items: center;

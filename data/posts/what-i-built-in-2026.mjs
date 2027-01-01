@@ -8,7 +8,7 @@ export default {
       heading: "how i got into ai",
       paragraphs: [
         "a week before my january solo trip to Singapore, my best friend Ashmit showed me a company website he and Devang (Shiva) built for their internship. it looked great, and i was shocked when he told me ai built all of it, because before that ai just meant chatgpt to me.",
-        "when i got back, i spent time playing with Orchids and cloning websites, then lost 2 to 3 months perfecting an ipod clone i saw on x because i was still new to Antigravity and Google AI Studio.",
+        "when i got back, i was playing with orchids and cloning websites, then kept making an ipod clone i saw on x perfect for 2 to 3 months because i was still new to antigravity and google ai studio.",
         "scrolling x is also where i found the tech side of twitter and got hooked on what people were building, and that's how i got into ai.",
       ],
     },
@@ -28,6 +28,6 @@ export default {
   ],
   related: [
     { label: "places", href: "/places" },
-    { label: "me · 2027 checklist", href: "/me#goals" },
+    { label: "also me", href: "/me" },
   ],
 };

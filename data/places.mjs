@@ -7,7 +7,7 @@ export const places = [
     flag: "🇸🇬",
     title: "Singapore · solo",
     date: "jan 2026",
-    summary: "came back solo. very different from july 2024.",
+    summary: "went back solo, and it felt completely different from july 2024.",
     story: [
       "went back to Singapore solo in jan 2026, and it felt completely different from my first trip in july 2024.",
       "spent time walking around gardens by the bay, marina barrage, sentosa, and jewel changi, and visited ntu and nus.",
@@ -30,7 +30,6 @@ export const places = [
     summary: "if you really think you're rich, just visit Dubai and the UAE.",
     story: [
       "second trip abroad, starting sep 5. everything here runs at a scale that humbles you fast.",
-      "if you really think you're rich, just visit Dubai and the UAE.",
       "bought an iphone 16 pro in Abu Dhabi and still kind of regret not getting a macbook instead.",
     ],
     stops: [
@@ -49,7 +48,7 @@ export const places = [
     flag: "🇸🇬",
     title: "Singapore",
     date: "jul 2024",
-    summary: "first time abroad. changed the way i think.",
+    summary: "my first time abroad, and it changed how i look at things.",
     story: [
       "this was my first time outside India, and it changed how i look at things.",
       "seeing how clean, fast, and open the world outside India is gave me the dream of moving abroad one day.",

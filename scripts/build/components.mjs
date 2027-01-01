@@ -6,8 +6,8 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Escape HTML first, then auto-link known build names, Swiggy Builder Club, places, and X. */
-export function linkifyProse(text, { includePages = false } = {}) {
+/** Escape HTML first, then auto-link owned targets and highlight unlinked people/Swiggy names. */
+export function linkifyProse(text, { includePages = false, excludeHref = "" } = {}) {
   const xSocial = DATA.contact.socials.find((social) => social.name.toLowerCase() === "x");
   const entries = [
     ...DATA.featuredProjects.map((project) => ({
@@ -21,7 +21,48 @@ export function linkifyProse(text, { includePages = false } = {}) {
       external: true,
     },
     {
-      label: "Dubai & Abu Dhabi",
+      label: "Swiggy Dineout MCP",
+      plain: true,
+    },
+    {
+      label: "Swiggy Instamart",
+      plain: true,
+    },
+    {
+      label: "Swiggy Dineout",
+      plain: true,
+    },
+    {
+      label: "Swiggy MCP",
+      plain: true,
+    },
+    {
+      label: "Swiggy",
+      plain: true,
+    },
+    {
+      label: "Devang (Shiva)",
+      plain: true,
+    },
+    {
+      label: "Arnav Chandak",
+      plain: true,
+    },
+    {
+      label: "Ashmit",
+      plain: true,
+    },
+    {
+      label: "Atharva",
+      plain: true,
+    },
+    {
+      label: "Abu Dhabi",
+      href: "/places/uae-2025",
+      external: false,
+    },
+    {
+      label: "Dubai",
       href: "/places/uae-2025",
       external: false,
     },
@@ -45,17 +86,20 @@ export function linkifyProse(text, { includePages = false } = {}) {
       ? [
           { label: "places", href: "/places", external: false },
           { label: "writing", href: "/writing", external: false },
-          { label: "goals", href: "/me#goals", external: false },
         ]
       : []),
   ].sort((a, b) => b.label.length - a.label.length);
 
   const map = new Map(entries.map((entry) => [esc(entry.label), entry]));
-  const pattern = new RegExp(`\\b(${entries.map((e) => escapeRegExp(esc(e.label))).join("|")})\\b`, "g");
+  const pattern = new RegExp(`(?<![A-Za-z0-9])(${entries.map((e) => escapeRegExp(esc(e.label))).join("|")})(?![A-Za-z0-9])`, "g");
 
   return esc(text).replace(pattern, (match) => {
     const entry = map.get(match);
     if (!entry) return match;
+    if (entry.plain || (excludeHref && entry.href === excludeHref)) {
+      const label = entry.text || match;
+      return `${entry.prefix || ""}<span class="name-fg">${label}</span>`;
+    }
     const ext = entry.external ? ' target="_blank" rel="noopener noreferrer"' : "";
     const prefix = entry.prefix || "";
     const label = entry.text || match;
@@ -134,8 +178,8 @@ export function renderProjectRow(project) {
         </div>`;
 }
 
-export function renderBulletList(items) {
-  const rows = items.map((item) => `<li>${esc(item)}</li>`).join("\n            ");
+export function renderBulletList(items, options = {}) {
+  const rows = items.map((item) => `<li>${linkifyProse(item, options)}</li>`).join("\n            ");
   return `<ul class="build-list text-body">
             ${rows}
           </ul>`;

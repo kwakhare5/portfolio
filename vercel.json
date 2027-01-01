@@ -5,13 +5,6 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    { "source": "/artifacts", "destination": "/places", "permanent": true },
-    { "source": "/life", "destination": "/me", "permanent": true },
-    { "source": "/goals", "destination": "/me#goals", "permanent": true },
-    { "source": "/collection", "destination": "/me#collection", "permanent": true },
-    { "source": "/now", "destination": "/me#now", "permanent": true }
-  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

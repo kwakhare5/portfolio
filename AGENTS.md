@@ -20,7 +20,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - Plain first-person (`i`), direct everyday English. No buzzwords, filler openers, hype, or em-dashes (`—`). Save stack names for `built with`.
   - Natural writing flow: write like a real person telling a story so the reader feels it smoothly — connect related thoughts instead of chopping them into stiff, clipped sentences, and never sacrifice natural rhythm just to save a word.
   - Writing from narration: log raw spoken notes to `.scratch/writing-notes.md` (gitignored), then edit down to only the sharpest, most important points in my raw tone — clean grammar and flow, zero bloat or filler details.
-  - Lowercase everywhere (prose, headings, nav, summaries, captions, labels, stack, acronyms, shortcuts, 404). Keep normal case only for proper nouns in text (not photo captions): people's names, role titles (`AI Engineer`), your build titles, product/brand names, cities, and countries.
+  - Lowercase everywhere (prose, headings, nav, summaries, captions, labels, stack, acronyms, shortcuts, 404). Keep normal case only for people's names, role titles (`AI Engineer`), Swiggy-related names, your build/company names, cities, and countries (not in photo captions). Unlinked names render in `--foreground` (same color as links, no underline).
   - Linking rule: link only things that belong to you (your pages, builds, trips, profiles) and programs you're part of. Leave all third-party tools, products, and external references plain text unless explicitly asked to link them.
   - Build pages: 1-line `example` flow in header, short `# why`, tight bullets under `# what it does` and `# how`.
 - UI & design invariants:
@@ -35,7 +35,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - `vercel.json` pins the SHA-256 hash of `THEME_INIT_SCRIPT` in `scripts/build/shell.mjs` (`pnpm test` verifies sync).
 
 ## 4. Routes and checks
-- Routes: `/` (`index.html`), `/builds/[slug]`, `/writing` (+ `/writing/[slug]`), `/places` (+ `/places/[slug]`), `/me` (`me` — 2027 checklist + countdown, favorites), `/404`. Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
+- Routes: `/` (`index.html`), `/builds/[slug]`, `/writing` (+ `/writing/[slug]`), `/places` (+ `/places/[slug]`), `/me` (`also me` — `me`, 2027 checklist + countdown, favorites), `/404`.
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
 ## 5. Folder map

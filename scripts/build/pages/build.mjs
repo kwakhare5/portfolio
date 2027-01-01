@@ -1,6 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { renderBulletList, renderProjectRow } from "../components.mjs";
+import { linkifyProse, renderBulletList, renderProjectRow } from "../components.mjs";
 import {
   renderDiagonalArrow,
   renderDocument,
@@ -40,13 +40,15 @@ export function renderBuildPage(project) {
     ? `<p class="build-example">${esc(project.example)}</p>`
     : "";
 
+  const linkOpts = { excludeHref: `/builds/${project.slug}` };
+
   const whatItDoesSection = project.whatItDoes?.length
     ? `\n        <section class="section-block">
           <h2 class="section-heading section-heading--amber">
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>what it does</span>
           </h2>
-          ${renderBulletList(project.whatItDoes)}
+          ${renderBulletList(project.whatItDoes, linkOpts)}
         </section>`
     : "";
 
@@ -57,7 +59,7 @@ export function renderBuildPage(project) {
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(project.title)}</h1>
-        <p class="text-body">${esc(project.oneLiner)}</p>
+        <p class="text-body">${linkifyProse(project.oneLiner, linkOpts)}</p>
         ${exampleLine}
         <div class="build-actions">
           ${liveLink}
@@ -72,7 +74,7 @@ export function renderBuildPage(project) {
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>why</span>
           </h2>
-          <p class="text-body">${esc(project.why)}</p>
+          <p class="text-body">${linkifyProse(project.why, linkOpts)}</p>
         </section>${whatItDoesSection}
 
         <section class="section-block">
@@ -81,7 +83,7 @@ export function renderBuildPage(project) {
             <span>how</span>
           </h2>
           <div class="prose-stack text-body">
-            ${renderBulletList(project.how)}
+            ${renderBulletList(project.how, linkOpts)}
             <p class="build-stack-line">
               <span class="text-body">built with</span> ${esc(project.stack.join(", "))}
             </p>

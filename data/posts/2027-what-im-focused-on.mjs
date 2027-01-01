@@ -22,7 +22,7 @@ export default {
     },
   ],
   related: [
-    { label: "me · 2027 checklist", href: "/me#goals" },
+    { label: "also me", href: "/me" },
     { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
   ],
 };

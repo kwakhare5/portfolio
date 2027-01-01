@@ -1,6 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { renderLightbox, renderPhotoCards, renderRelatedSection } from "../components.mjs";
+import { linkifyProse, renderLightbox, renderPhotoCards, renderRelatedSection } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderPlacesPage() {
@@ -62,11 +62,12 @@ export function renderPlacePage(trip) {
     ? DATA.photos.filter((p) => p.country === trip.showPhotosFor)
     : [];
 
-  const storyMarkup = trip.story.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+  const linkOpts = { excludeHref: `/places/${trip.slug}` };
+  const storyMarkup = trip.story.map((p) => `<p>${linkifyProse(p, linkOpts)}</p>`).join("\n            ");
   const stopsMarkup = trip.stops
     .map(
       (stop) => `<li class="place-stop">
-              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}
+              <span class="place-stop-name">${esc(stop.name)}</span> · ${linkifyProse(stop.note, linkOpts)}
             </li>`,
     )
     .join("\n            ");
@@ -93,7 +94,7 @@ export function renderPlacePage(trip) {
           <h1 class="subpage-h1">${esc(trip.flag)} ${esc(trip.title)}</h1>
           <span class="post-date">${esc(trip.date)}</span>
         </div>
-        <p class="text-body">${esc(trip.summary)}</p>
+        <p class="text-body">${linkifyProse(trip.summary, linkOpts)}</p>
       </header>
 
       <div class="stack-main section-gap-top">
