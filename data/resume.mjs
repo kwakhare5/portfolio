@@ -17,8 +17,8 @@ export const DATA = {
     city: "pune, india",
     updated: "jan 2027",
     lines: [
-      "building practical ai tools that solve problems i actually hit.",
-      "focusing on either landing a strong AI Engineer role or getting my first real product revenue.",
+      "building real ai tools and learning the engineering underneath them (apis, auth, databases, debugging).",
+      "looking for an AI Engineer role or paid internship at an ai startup (including yc-backed teams).",
       "writing short honest posts about what i build, break, and learn.",
     ],
   },
@@ -27,10 +27,10 @@ export const DATA = {
     year: 2027,
     items: [
       {
-        title: "land a strong AI Engineer role or hit first product revenue",
+        title: "land an AI Engineer role or paid internship at an ai startup",
         current: 0,
         target: 1,
-        note: "focusing on real shipping, clean engineering, and solving actual user problems.",
+        note: "including yc-backed teams, or hit first real product revenue.",
       },
       {
         title: "travel to 2 to 3 new countries or places",
@@ -69,7 +69,7 @@ export const DATA = {
           heading: "the plan",
           paragraphs: [
             "i don't want a huge list of vague resolutions. this year comes down to four things.",
-            "first, either join a team as an AI Engineer doing real work or make my first real revenue from something i built.",
+            "first, land an AI Engineer role or paid internship at an ai startup (including yc-backed teams), or make my first real revenue from something i built.",
             "second, write more. i build a lot of things and rarely explain what broke or what actually worked.",
             "third, share in public on x and github more consistently instead of waiting until something feels finished.",
             "fourth, travel to 2 or 3 new places so life isn't only a laptop screen.",
@@ -78,7 +78,8 @@ export const DATA = {
         {
           heading: "how i'm working",
           paragraphs: [
-            "keep builds small, real, and useful. keep the portfolio clear so both my work and my life stay easy to follow.",
+            "i learn by shipping instead of tutorials: prompting, testing, inspecting, and fixing.",
+            "this year i'm going deeper on the engineering underneath my builds, especially apis, auth, databases, and debugging.",
           ],
         },
       ],
@@ -90,9 +91,15 @@ export const DATA = {
       summary: "five live builds, a few trips, and what each project taught me.",
       sections: [
         {
+          heading: "how it started",
+          paragraphs: [
+            "i started building real tools with ai about 4 to 5 months before the end of 2026. i learned by shipping instead of watching tutorials: prompting, testing, inspecting what broke, and fixing it.",
+            "shipping Grocer got me into the Swiggy Builder Club, and that pushed me to keep building and go deeper on the engineering underneath.",
+          ],
+        },
+        {
           heading: "five builds",
           paragraphs: [
-            "i shipped five things i actually wanted to exist.",
             "Grocer lets you order Swiggy Instamart groceries on telegram by sending a quick message. Latch sits in front of Swiggy Dineout so ai agents and slow networks cannot double-book tables.",
             "Recall turns messy threads and github issues into a clear list of what is true right now. Git for Prompts lets you version prompts and test if edits actually made them better. Beam is a small windows 11 pill for music, files, clipboard, timers, and calendar.",
           ],
@@ -100,7 +107,8 @@ export const DATA = {
         {
           heading: "outside code",
           paragraphs: [
-            "i also took trips across dubai, abu dhabi, singapore, udaipur, and lonavala. the photos live under places.",
+            "i went to singapore in jan 2026 (gardens by the bay, marina barrage, sentosa, ntu, nus, and jewel changi), and dubai and abu dhabi in sep 2026 starting sep 5. i bought an iphone 16 pro in abu dhabi and still kind of regret not buying a macbook instead.",
+            "back home in india, i also got to udaipur and lonavala. the photos live under places.",
           ],
         },
       ],
@@ -154,33 +162,36 @@ export const DATA = {
   places: [
     {
       country: "india",
-      note: "home base in pune, plus quick breaks in udaipur and lonavala.",
+      note: "based in pune, roots in nashik, plus quick breaks in udaipur and lonavala.",
       stops: [
-        { name: "pune", note: "home." },
+        { name: "pune", note: "home base." },
+        { name: "nashik", note: "hometown." },
         { name: "udaipur", note: "lake pichola and slow evenings." },
         { name: "lonavala", note: "pawna lake sunset." },
       ],
     },
     {
       country: "uae",
-      note: "dubai and abu dhabi.",
+      note: "dubai and abu dhabi (sep 2026).",
       stops: [
-        { name: "dubai", note: "burj khalifa, dubai marina, arabian gulf." },
-        { name: "abu dhabi", note: "grand mosque and founders memorial." },
+        { name: "dubai", note: "sep 5 onwards. burj khalifa, dubai marina, arabian gulf." },
+        { name: "abu dhabi", note: "grand mosque and founders memorial. bought an iphone 16 pro here, kind of regret not buying a macbook instead." },
       ],
     },
     {
       country: "singapore",
-      note: "gardens by the bay, marina barrage, sentosa island.",
+      note: "jan 2026. gardens by the bay, marina barrage, sentosa island, and campuses.",
       stops: [
-        { name: "singapore", note: "cleanest skyline walk." },
+        { name: "singapore", note: "singapore flyer, ntu, nus, and jewel changi." },
       ],
     },
   ],
 
   collection: {
     movies: [
-      // add favorite movies & shows here: { title: "...", note: "..." }
+      { title: "spider-man / marvel", note: "" },
+      { title: "rush hour", note: "" },
+      { title: "crazy rich asians", note: "" },
     ],
     tools: [
       { title: "windows 11", note: "daily driver + Beam." },
