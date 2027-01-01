@@ -1,24 +1,24 @@
-/** Trips in chronological order. Each trip renders a summary on /places and a page at /places/[slug]. */
+/** Trips ordered latest-first (with india/home last). Each trip renders on /places and /places/[slug]. */
 
 export const places = [
   {
-    slug: "singapore-2024",
+    slug: "singapore-2026",
     country: "singapore",
     flag: "🇸🇬",
-    title: "singapore",
-    date: "jul 2024",
-    summary: "first time abroad. changed the way i think.",
+    title: "singapore · solo",
+    date: "jan 2026",
+    summary: "came back solo. very different from july 2024.",
     story: [
-      "this was my first time outside india, and it changed how i look at things.",
-      "seeing how clean, fast, and open the world outside india is gave me the dream of moving abroad one day.",
-      "the full story is a long one — i'm saving it for \"how singapore changed my thinking\" in writing.",
+      "went back to singapore solo in jan 2026, and it felt completely different from my first trip in july 2024.",
+      "spent time walking around gardens by the bay, marina barrage, sentosa, and jewel changi, and visited ntu and nus.",
     ],
     stops: [
-      { name: "singapore", note: "first international trip." },
+      { name: "singapore", note: "gardens by the bay, marina barrage, sentosa island, singapore flyer, ntu, nus, and jewel changi." },
     ],
+    showPhotosFor: "singapore",
     related: [
-      { label: "singapore (jan 2026 · solo)", href: "/places/singapore-2026" },
-      { label: "writing (coming soon)", href: "/writing" },
+      { label: "singapore (jul 2024)", href: "/places/singapore-2024" },
+      { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
     ],
   },
   {
@@ -44,23 +44,23 @@ export const places = [
     ],
   },
   {
-    slug: "singapore-2026",
+    slug: "singapore-2024",
     country: "singapore",
     flag: "🇸🇬",
-    title: "singapore · solo",
-    date: "jan 2026",
-    summary: "came back solo. very different from july 2024.",
+    title: "singapore",
+    date: "jul 2024",
+    summary: "first time abroad. changed the way i think.",
     story: [
-      "went back to singapore solo in jan 2026, and it felt completely different from my first trip in july 2024.",
-      "spent time walking around gardens by the bay, marina barrage, sentosa, and jewel changi, and visited ntu and nus.",
+      "this was my first time outside india, and it changed how i look at things.",
+      "seeing how clean, fast, and open the world outside india is gave me the dream of moving abroad one day.",
+      "the full story is a long one — i'm saving it for \"how singapore changed my thinking\" in writing.",
     ],
     stops: [
-      { name: "singapore", note: "gardens by the bay, marina barrage, sentosa island, singapore flyer, ntu, nus, and jewel changi." },
+      { name: "singapore", note: "first international trip." },
     ],
-    showPhotosFor: "singapore",
     related: [
-      { label: "singapore (jul 2024)", href: "/places/singapore-2024" },
-      { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
+      { label: "singapore (jan 2026 · solo)", href: "/places/singapore-2026" },
+      { label: "writing (coming soon)", href: "/writing" },
     ],
   },
   {
