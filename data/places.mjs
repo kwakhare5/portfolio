@@ -60,7 +60,7 @@ export const places = [
     ],
     related: [
       { label: "Singapore (jan 2026 · solo)", href: "/places/singapore-2026" },
-      { label: "writing (coming soon)", href: "/writing" },
+      { label: "writing (draft)", href: "/writing" },
     ],
   },
   {

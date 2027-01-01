@@ -10,7 +10,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - Stack: Plain HTML, CSS, and vanilla ES modules (`public/`), self-hosted Geist font, pre-sized WebP assets, Vercel Static Hosting (`vercel.json`) + Vercel Web Analytics.
 - Dev server: `pnpm dev` (zero-dep Node static server with clean URLs at `http://127.0.0.1:3000`)
 - Test: `pnpm test` (`node --test tests/*.test.mjs`)
-- Build HTML / CSS / sitemap: `pnpm build` (`node scripts/build-site.mjs` bundles `styles/*.css` → `public/css/main.css` and stamps `data/resume.mjs` into `public/`)
+- Build HTML / CSS / sitemap: `pnpm build` (`node scripts/build-site.mjs` bundles `styles/*.css` → `public/css/main.css`, stamps `data/resume.mjs` into `public/` + `rss.xml`, and prunes stale HTML in `public/{writing,places,builds}/`)
 - Asset prep: `pnpm prep:assets` (`python scripts/prep-assets.py` builds `photos/thumbs/*.webp`)
 - Sync GitHub profile README: `pnpm sync:profile` (optional env: `GITHUB_PROFILE_PATH`)
 
@@ -27,7 +27,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - Light palette uses warm paper `#fdfdfc` with `#141310` / `#35322c` (`--row-title`) / `#5f5a51` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#dedede` (`--row-title`) / `#b5b5b5` ink, `#8f8f8f` muted, and `#525252` `--rule`.
   - Heatmap squares use soft emerald opacity steps (`0.20`, `0.40`, `0.65`, `0.85`) without gray outlines.
   - Type scale: `16px` mobile / `17px` `>=640px` (`line-height: 1.6; font-weight: 450; letter-spacing: -0.005em`) for prose, headings, nav, rows, and captions; `22px` mobile / `24px` `>=640px` (`font-weight: 500`) for subpage `h1`; `13/18` sans for heatmap month labels and legend; `13/18` mono for lightbox counter.
-  - Home layout: single fixed topbar on every page (`home · writing · places`, active tab underlined, `←` icon before `home` on subpages, `Pune HH:mm` clock on home right, theme toggle on all pages); home sections are `about → builds → activity → footer`, with `also me` linked from the About prose to `/me`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter screenshot previews (`640×400` WebP).
+  - Home layout: single fixed topbar on every page (`home · writing · places`, active tab underlined, `←` icon before `home` on subpages, clock driven by `DATA.now.city` / `DATA.now.timezone` on home right, theme toggle on all pages); home sections are `about → builds → activity → footer`, with `also me` linked from the About prose to `/me`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter screenshot previews (`640×400` WebP).
   - One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - `/places` photos are bare images -> Grouped by trip (`singapore`, `uae`, `india`) with one shared lightbox; no border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
   - Minimal icons -> Inline `swiggy.svg` in About prose, inline brand SVGs (GitHub, X, LinkedIn, Gmail) in `find me on`, sun/moon SVG in theme toggle, inline diagonal arrow SVG on build rows and build actions (with green dot for `live` and GitHub mark for `github`), country flags (`🇸🇬`, `🇦🇪`, `🇮🇳`) on `/places` and `/goals`, and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
@@ -35,11 +35,11 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 
 ## 4. UI rules
 - Dark/Light Mode Sync: Inline `<head>` theme init + `public/js/site.js` (`localStorage` + `prefers-color-scheme`).
-- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`/`# story`/`# 2027 goals`, `--notion-amber-text` for `# what it does`/`# things i like`/`# related`, `--notion-green-text` for `# activity`/`# how`/`# now`/`# stops`, `--notion-purple-text` for `# places`/`# photos`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
+- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`/`# story`/`# 2027 checklist`, `--notion-amber-text` for `# what it does`/`# favorites`/`# related`, `--notion-green-text` for `# activity`/`# how`/`# stops`, `--notion-purple-text` for `# places`/`# photos`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
 - No inline styles. Handle loading, empty, and error states for every async call.
 
 ## 5. Surfaces and verification
-- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html` + `/places/[slug]`), `/me` (`me.html`: also me — now, goals checklist + countdown, things i like), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
+- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html` + `/places/[slug]`), `/me` (`me.html`: `me` — 2027 checklist + countdown, favorites), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
 ## 6. Project-specific stops
@@ -51,6 +51,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - `data/`: `resume.mjs` re-export barrel over `site.mjs`, `builds.mjs`, `goals.mjs`, `places.mjs`, `photos.mjs`, `collection.mjs`, `posts.mjs`, and `posts/*.mjs`.
 - `scripts/`: `build-site.mjs` runner + `scripts/build/` (`shell.mjs`, `components.mjs`, `seo.mjs`, `pages/*.mjs`), plus `dev-server.mjs`, `sync-profile.mjs`, `profile-readme.mjs`, `prep-assets.py`, `capture-previews.py`.
 - `tests/`: `node:test` suites (`github.test.mjs`, `profile-readme.test.mjs`, `site.test.mjs`).
+- `.github/workflows/ci.yml`: Runs `node --test tests/*.test.mjs` on pushes to `main`/`feat/**` and PRs.
 
 ## 8. Do not touch
 - Original images in `public/me-og.png` and `public/photos/*.jpg` without explicit instruction.
