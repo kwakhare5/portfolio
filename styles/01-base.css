@@ -75,6 +75,20 @@
 
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --space-micro: 4px;
+  --space-tight: 8px;
+  --space-list: 16px;
+  --space-group: 24px;
+  --space-header: 32px;
+  --space-section: 48px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-header: 48px;
+    --space-section: 64px;
+  }
 }
 
 .dark {

@@ -15,7 +15,7 @@
 .stack-main {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--space-section);
 }
 
 .stack-sub {
@@ -24,32 +24,17 @@
 }
 
 .section-gap-top {
-  margin-top: 48px;
+  margin-top: var(--space-section);
 }
 
 .header-gap-top {
-  margin-top: 32px;
+  margin-top: var(--space-header);
 }
 
 .hero-group {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-}
-
-@media (min-width: 640px) {
-  .stack-main {
-    gap: 64px;
-  }
-  .section-gap-top {
-    margin-top: 64px;
-  }
-  .hero-group {
-    gap: 48px;
-  }
-  .header-gap-top {
-    margin-top: 48px;
-  }
+  gap: var(--space-header);
 }
 
 /* -- 5. Shared Links & Controls ---------------------------------------------- */

@@ -75,6 +75,20 @@
 
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --space-micro: 4px;
+  --space-tight: 8px;
+  --space-list: 16px;
+  --space-group: 24px;
+  --space-header: 32px;
+  --space-section: 48px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-header: 48px;
+    --space-section: 64px;
+  }
 }
 
 .dark {
@@ -221,7 +235,7 @@ section[id] {
 .stack-main {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--space-section);
 }
 
 .stack-sub {
@@ -230,32 +244,17 @@ section[id] {
 }
 
 .section-gap-top {
-  margin-top: 48px;
+  margin-top: var(--space-section);
 }
 
 .header-gap-top {
-  margin-top: 32px;
+  margin-top: var(--space-header);
 }
 
 .hero-group {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-}
-
-@media (min-width: 640px) {
-  .stack-main {
-    gap: 64px;
-  }
-  .section-gap-top {
-    margin-top: 64px;
-  }
-  .hero-group {
-    gap: 48px;
-  }
-  .header-gap-top {
-    margin-top: 48px;
-  }
+  gap: var(--space-header);
 }
 
 /* -- 5. Shared Links & Controls ---------------------------------------------- */
@@ -1448,7 +1447,7 @@ section[id] {
 .plain-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-list);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1467,26 +1466,26 @@ section[id] {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--space-micro) var(--space-list);
 }
 
 .goal-row {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-micro);
 }
 
 .goal-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-list);
 }
 
 .goal-label {
   display: inline-flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--space-tight);
   min-width: 0;
 }
 
@@ -1519,7 +1518,7 @@ section[id] {
 }
 
 .goal-note {
-  margin-left: 24px;
+  margin-left: 22px;
   color: var(--muted-foreground);
 }
 
@@ -1534,13 +1533,13 @@ section[id] {
 .post-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-list);
 }
 
 .post-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-micro);
 }
 
 .post-head {
@@ -1548,7 +1547,7 @@ section[id] {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--space-micro) var(--space-list);
 }
 
 .post-date {
@@ -1561,21 +1560,21 @@ section[id] {
 .place-index {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--space-group);
 }
 
 .place-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-micro);
 }
 
 .place-card-thumbs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-tight);
   max-width: 340px;
-  margin-top: 6px;
+  margin-top: var(--space-micro);
 }
 
 .place-card-frame {
@@ -1601,7 +1600,7 @@ section[id] {
 .place-stops {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-tight);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1619,7 +1618,7 @@ section[id] {
 .collection-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-tight);
   list-style: none;
   margin: 0;
   padding: 0;

@@ -25,7 +25,7 @@ export function renderWritingPage() {
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
-          <h1 class="subpage-h1">writing</h1>
+          <h1 class="subpage-h1">things i have written</h1>
           <span class="text-muted tabular-nums">${publishedCount} posts</span>
         </div>
         <p class="text-body">short honest posts on what i build, what breaks, and where i'm headed.</p>
