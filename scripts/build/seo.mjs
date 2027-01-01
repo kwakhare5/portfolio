@@ -39,6 +39,7 @@ export function renderSitemapXml() {
     "/writing",
     ...DATA.posts.filter((post) => !post.comingSoon).map((post) => `/writing/${post.slug}`),
     "/places",
+    ...DATA.places.map((trip) => `/places/${trip.slug}`),
     "/me",
     ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
   ];

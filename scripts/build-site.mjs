@@ -6,7 +6,7 @@ import { THEME_INIT_HASH } from "./build/shell.mjs";
 import { renderHomePage } from "./build/pages/home.mjs";
 import { renderBuildPage } from "./build/pages/build.mjs";
 import { renderPostPage, renderWritingPage } from "./build/pages/writing.mjs";
-import { renderPlacesPage } from "./build/pages/places.mjs";
+import { renderPlacePage, renderPlacesPage } from "./build/pages/places.mjs";
 import { renderMePage } from "./build/pages/me.mjs";
 import { renderNotFoundPage } from "./build/pages/not-found.mjs";
 import { renderRobotsTxt, renderRssXml, renderSitemapXml } from "./build/seo.mjs";
@@ -38,6 +38,9 @@ export function buildAllOutputs() {
     }
   }
   outputs.set("places.html", renderPlacesPage());
+  for (const trip of DATA.places) {
+    outputs.set(`places/${trip.slug}.html`, renderPlacePage(trip));
+  }
   outputs.set("me.html", renderMePage());
   outputs.set("404.html", renderNotFoundPage());
   for (const project of DATA.featuredProjects) {

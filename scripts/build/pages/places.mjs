@@ -4,43 +4,30 @@ import { renderLightbox, renderPhotoCards } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderPlacesPage() {
-  const orderedPhotos = [];
-  const countryCount = new Set(DATA.places.map((group) => group.country)).size;
+  const countryCount = new Set(DATA.places.map((trip) => trip.country)).size;
 
-  const countryGroups = DATA.places
-    .map((group) => {
-      const stopsMarkup = group.stops
-        .map((stop) => {
-          const linkMarkup = stop.link
-            ? ` (<a href="${esc(stop.link.href)}" class="link-rule focus-ring link-blue">${esc(stop.link.label)}</a>)`
-            : "";
-          return `<li class="place-stop">
-              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}${linkMarkup}
-            </li>`;
-        })
-        .join("\n            ");
-
-      const groupPhotos = group.showPhotosFor
-        ? DATA.photos.filter((p) => p.country === group.showPhotosFor)
+  const tripItems = DATA.places
+    .map((trip) => {
+      const tripPhotos = trip.showPhotosFor
+        ? DATA.photos.filter((p) => p.country === trip.showPhotosFor)
         : [];
-      const startIndex = orderedPhotos.length;
-      orderedPhotos.push(...groupPhotos);
-
-      const sup = groupPhotos.length ? `<sup class="heading-sup">${groupPhotos.length}</sup>` : "";
-      const photosMarkup = groupPhotos.length
-        ? `\n          <div class="place-photos">\n            ${renderPhotoCards(groupPhotos, startIndex)}\n          </div>`
+      const previews = tripPhotos.slice(0, 2);
+      const thumbsMarkup = previews.length
+        ? `\n          <div class="place-card-thumbs">\n            ${previews
+            .map(
+              (photo, idx) =>
+                `<img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" class="place-card-img" />`,
+            )
+            .join("\n            ")}\n          </div>`
         : "";
 
-      return `<section class="place-group">
-          <h2 class="section-heading section-heading--purple">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>${group.flag ? `${esc(group.flag)} ` : ""}${esc(group.heading)}${sup}</span>
-          </h2>
-          <p class="text-body">${esc(group.note)}</p>
-          <ul class="place-stops">
-            ${stopsMarkup}
-          </ul>${photosMarkup}
-        </section>`;
+      return `<article class="place-card">
+          <div class="post-head">
+            <a href="/places/${esc(trip.slug)}" class="link-rule focus-ring link-prose">${esc(trip.flag)} ${esc(trip.title)}</a>
+            <span class="post-date">${esc(trip.date)}</span>
+          </div>
+          <p class="text-muted">${esc(trip.summary)}</p>${thumbsMarkup}
+        </article>`;
     })
     .join("\n\n        ");
 
@@ -50,25 +37,105 @@ export function renderPlacesPage() {
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
           <h1 class="subpage-h1">places</h1>
-          <span class="text-muted tabular-nums">${countryCount} countries · ${orderedPhotos.length} photos</span>
+          <span class="text-muted tabular-nums">${countryCount} countries · ${DATA.photos.length} photos</span>
         </div>
-        <p class="text-body">places i've been and photos from the trips.</p>
+        <p class="text-body">places i've been. tap any trip for the story and photos.</p>
       </header>
 
-      <div class="stack-main section-gap-top">
-        ${countryGroups}
+      <div class="place-index section-gap-top">
+        ${tripItems}
       </div>
-
-      ${renderLightbox(orderedPhotos)}
 
       ${renderFooter("section-gap-top")}
     </main>`;
 
   return renderDocument({
     title: `places | ${DATA.name}`,
-    description: `countries, cities, and trip photos by ${DATA.name}.`,
+    description: `places visited by ${DATA.name}.`,
     canonicalPath: "/places",
     body,
-    scripts: ["/js/lightbox.js"],
+  });
+}
+
+export function renderPlacePage(trip) {
+  const tripPhotos = trip.showPhotosFor
+    ? DATA.photos.filter((p) => p.country === trip.showPhotosFor)
+    : [];
+
+  const storyMarkup = trip.story.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+  const stopsMarkup = trip.stops
+    .map(
+      (stop) => `<li class="place-stop">
+              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}
+            </li>`,
+    )
+    .join("\n            ");
+
+  const photosSection = tripPhotos.length
+    ? `\n\n        <section class="section-block">
+          <h2 class="section-heading section-heading--purple">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>photos<sup class="heading-sup">${tripPhotos.length}</sup></span>
+          </h2>
+          ${renderPhotoCards(tripPhotos, 0)}
+        </section>`
+    : "";
+
+  const relatedMarkup = trip.related?.length
+    ? `\n\n        <section class="section-block">
+          <h2 class="section-heading section-heading--amber">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>related</span>
+          </h2>
+          <div class="inline-links">
+            ${trip.related.map((item) => `<a href="${esc(item.href)}" class="link-rule focus-ring link-blue">${esc(item.label)}</a>`).join("\n            ")}
+          </div>
+        </section>`
+    : "";
+
+  const lightboxMarkup = tripPhotos.length ? `\n      ${renderLightbox(tripPhotos)}` : "";
+
+  const body = `<main class="stack-sub">
+      ${renderTopbar(`/places/${trip.slug}`, { backHref: "/places", backLabel: "back to places" })}
+
+      <header class="subpage-header header-gap-top">
+        <div class="subpage-title-row">
+          <h1 class="subpage-h1">${esc(trip.flag)} ${esc(trip.title)}</h1>
+          <span class="post-date">${esc(trip.date)}</span>
+        </div>
+        <p class="text-body">${esc(trip.summary)}</p>
+      </header>
+
+      <div class="stack-main section-gap-top">
+        <section class="section-block">
+          <h2 class="section-heading section-heading--terracotta">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>story</span>
+          </h2>
+          <div class="prose-stack text-body">
+            ${storyMarkup}
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading section-heading--green">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>stops</span>
+          </h2>
+          <ul class="place-stops">
+            ${stopsMarkup}
+          </ul>
+        </section>${photosSection}${relatedMarkup}
+      </div>${lightboxMarkup}
+
+      ${renderFooter("section-gap-top")}
+    </main>`;
+
+  return renderDocument({
+    title: `${trip.title} | ${DATA.name}`,
+    description: trip.summary,
+    canonicalPath: `/places/${trip.slug}`,
+    body,
+    scripts: tripPhotos.length ? ["/js/lightbox.js"] : [],
   });
 }

@@ -7,8 +7,8 @@ My personal portfolio for an AI Engineer ([karan30.vercel.app](https://karan30.v
 - `/`: about, builds, GitHub activity heatmap
 - `/builds/[slug]`: `Grocer`, `Recall`, `Latch`, `Beam`, `Git for Prompts`
 - `/writing`: short posts (`/writing/[slug]`)
-- `/places`: countries, cities, photo gallery, and fullscreen lightbox
-- `/me`: also me — now, 2027 goals checklist & countdown, 2026 recap, and collection
+- `/places`: trip index with subtle previews + `/places/[slug]` story pages, photo gallery, and lightbox
+- `/me`: also me — now, 2027 goals checklist & countdown, and things i like
 
 ## Run locally
 

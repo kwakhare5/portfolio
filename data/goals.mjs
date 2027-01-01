@@ -1,4 +1,4 @@
-/** Yearly goals and previous year recap shown on /goals. */
+/** Yearly goals shown under # 2027 goals on /me. */
 
 export const goals = {
   year: 2027,
@@ -27,9 +27,4 @@ export const goals = {
       note: "sharing what i build.",
     },
   ],
-  recap2026: {
-    summary: "started taking ai seriously in april 2026, shipped 5 live builds, and took a solo trip to singapore in jan 2026.",
-    builds: ["Grocer", "Recall", "Latch", "Beam", "Git for Prompts"],
-    trips: ["🇸🇬 singapore (solo, jan 2026)", "🇮🇳 udaipur & lonavala"],
-  },
 };

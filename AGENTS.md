@@ -35,11 +35,11 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 
 ## 4. UI rules
 - Dark/Light Mode Sync: Inline `<head>` theme init + `public/js/site.js` (`localStorage` + `prefers-color-scheme`).
-- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`, `--notion-amber-text` for `# what it does`/`# tools & setup`, `--notion-green-text` for `# activity`/`# how`/`# what i'm doing`, `--notion-purple-text` for `# places`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
+- Unified Color Palette: One Notion ink per section (`--notion-terracotta-text` for `# builds`/`# why`/`# story`/`# 2027 goals`, `--notion-amber-text` for `# what it does`/`# things i like`/`# related`, `--notion-green-text` for `# activity`/`# how`/`# now`/`# stops`, `--notion-purple-text` for `# places`/`# photos`; `--notion-blue-text` reserved strictly for links). Content text is `--foreground` / `--body` / `--muted-foreground`; structure is `--border`.
 - No inline styles. Handle loading, empty, and error states for every async call.
 
 ## 5. Surfaces and verification
-- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html`), `/me` (`me.html`: also me — now, goals checklist + countdown, collection), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
+- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html` + `/places/[slug]`), `/me` (`me.html`: also me — now, goals checklist + countdown, things i like), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
 ## 6. Project-specific stops

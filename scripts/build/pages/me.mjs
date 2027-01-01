@@ -8,7 +8,7 @@ export function renderMePage() {
     .map((line) => `<li>${linkifyProse(line)}</li>`)
     .join("\n            ");
 
-  const { year, items, recap2026 } = DATA.goals;
+  const { year, items } = DATA.goals;
   const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
   const countryCount = new Set(DATA.places.map((group) => group.country)).size;
 
@@ -40,33 +40,15 @@ export function renderMePage() {
     })
     .join("\n          ");
 
-  const recapBuilds = recap2026.builds
-    .map((title) => {
-      const match = DATA.featuredProjects.find((p) => p.title === title);
-      return match
-        ? `<a href="/builds/${esc(match.slug)}" class="link-rule focus-ring link-prose">${esc(title)}</a>`
-        : esc(title);
-    })
-    .join(", ");
-
-  const { movies, tools, wishlist } = DATA.collection;
-  const collectionSections = [
-    { title: "tools & setup", color: "amber", items: tools },
-    { title: "movies & shows", color: "terracotta", items: movies },
-    { title: "wishlist", color: "purple", items: wishlist },
-  ].filter((sec) => sec.items && sec.items.length > 0);
-
-  const collectionMarkup = collectionSections
-    .map(
-      (sec) => `<section class="section-block">
-          <h2 class="section-heading section-heading--${sec.color}">
+  const likesSection = DATA.collection.likes?.length
+    ? `\n\n        <section id="likes" class="section-block">
+          <h2 class="section-heading section-heading--amber">
             <span class="heading-hash" aria-hidden="true">#</span>
-            <span>${esc(sec.title)}</span>
+            <span>things i like</span>
           </h2>
-          ${renderCollectionList(sec.items)}
-        </section>`,
-    )
-    .join("\n\n        ");
+          ${renderCollectionList(DATA.collection.likes)}
+        </section>`
+    : "";
 
   const statsLine = `${DATA.featuredProjects.length} builds · ${publishedCount} posts · ${countryCount} countries · ${DATA.photos.length} photos`;
 
@@ -78,7 +60,6 @@ export function renderMePage() {
           <h1 class="subpage-h1">also me</h1>
           <span class="text-muted">updated ${esc(DATA.now.updated)}</span>
         </div>
-        <p class="text-body">what i'm doing now, my ${year} goals, and things i like.</p>
         <p class="me-meta">${esc(statsLine)}</p>
       </header>
 
@@ -105,23 +86,7 @@ export function renderMePage() {
           <ul class="plain-list">
             ${goalRows}
           </ul>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-heading section-heading--green">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>2026 recap</span>
-          </h2>
-          <div class="prose-stack text-body">
-            <p>${esc(recap2026.summary)}</p>
-            <p>builds shipped: ${recapBuilds}.</p>
-            <p>trips: ${esc(recap2026.trips.join(", "))} (<a href="/places" class="link-rule focus-ring link-prose">places</a>).</p>
-          </div>
-        </section>
-
-        <div id="collection" class="stack-main">
-          ${collectionMarkup}
-        </div>
+        </section>${likesSection}
       </div>
 
       ${renderFooter("section-gap-top")}
@@ -129,7 +94,7 @@ export function renderMePage() {
 
   return renderDocument({
     title: `also me | ${DATA.name}`,
-    description: `what ${DATA.name} is doing now, ${year} goals, and collection.`,
+    description: `what ${DATA.name} is doing now, ${year} goals, and things i like.`,
     canonicalPath: "/me",
     body,
   });

@@ -161,14 +161,35 @@
   font-variant-numeric: tabular-nums;
 }
 
+.place-index {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.place-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.place-card-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 140px));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.place-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 .place-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.place-photos {
-  margin-top: 12px;
 }
 
 .place-stops {
