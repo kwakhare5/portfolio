@@ -1490,7 +1490,8 @@ section[id] {
 .goal-head {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .goal-label {
@@ -1500,22 +1501,22 @@ section[id] {
   min-width: 0;
 }
 
-.goal-dot {
-  width: 7px;
-  height: 7px;
+.goal-box {
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
-  border-radius: 9999px;
-  border: 1px solid var(--rule);
-  transform: translateY(-1px);
+  color: var(--background);
+  transform: translateY(2px);
 }
 
-.goal-dot--done {
-  border-color: var(--hm-dot);
-  background-color: var(--hm-dot);
+.goal-box rect {
+  stroke: var(--rule);
+  stroke-width: 1;
 }
 
-.goal-dots {
-  display: block;
+.goal-box--done rect {
+  fill: var(--hm-dot);
+  stroke: var(--hm-dot);
 }
 
 .goal-title {
@@ -1528,16 +1529,17 @@ section[id] {
   text-decoration: line-through;
 }
 
+.goal-note {
+  margin-left: 24px;
+  color: var(--muted-foreground);
+}
+
 .goal-count {
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
-}
-
-.goal-note {
-  color: var(--muted-foreground);
 }
 
 .post-list {

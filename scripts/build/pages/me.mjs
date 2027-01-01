@@ -27,11 +27,12 @@ export function renderMePage() {
   const goalRows = resolvedGoals
     .map((item) => {
       const done = item.current >= item.target;
-      const dotClass = done ? "goal-dot goal-dot--done" : "goal-dot";
+      const boxMarkup = done
+        ? `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" class="goal-box goal-box--done"><rect x="0.5" y="0.5" width="13" height="13" rx="3" /><path d="M3.75 7.25 6 9.5 10.25 4.75" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>`
+        : `<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" class="goal-box"><rect x="0.75" y="0.75" width="12.5" height="12.5" rx="3" fill="none" /></svg>`;
       return `<li class="goal-row">
             <div class="goal-head">
-              <span class="goal-label"><span class="${dotClass}" aria-hidden="true"></span><span class="goal-title${done ? " goal-title--done" : ""}">${esc(item.title)}</span></span>
-              <span aria-hidden="true" class="row-dots goal-dots"></span>
+              <span class="goal-label">${boxMarkup}<span class="goal-title${done ? " goal-title--done" : ""}">${esc(item.title)}</span></span>
               <span class="goal-count">${item.current}/${item.target}</span>
             </div>
             <p class="goal-note">${linkifyProse(item.note, { includePages: true })}</p>
