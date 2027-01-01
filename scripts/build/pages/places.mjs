@@ -1,6 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { renderLightbox, renderPhotoCards } from "../components.mjs";
+import { renderLightbox, renderPhotoCards, renderRelatedSection } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderPlacesPage() {
@@ -81,17 +81,7 @@ export function renderPlacePage(trip) {
         </section>`
     : "";
 
-  const relatedMarkup = trip.related?.length
-    ? `\n\n        <section class="section-block">
-          <h2 class="section-heading section-heading--amber">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>related</span>
-          </h2>
-          <div class="inline-links">
-            ${trip.related.map((item) => `<a href="${esc(item.href)}" class="link-rule focus-ring link-blue">${esc(item.label)}</a>`).join("\n            ")}
-          </div>
-        </section>`
-    : "";
+  const relatedMarkup = renderRelatedSection(trip.related, "amber");
 
   const lightboxMarkup = tripPhotos.length ? `\n      ${renderLightbox(tripPhotos)}` : "";
 

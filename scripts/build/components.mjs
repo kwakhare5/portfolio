@@ -117,6 +117,25 @@ export function renderBulletList(items) {
           </ul>`;
 }
 
+export function renderRelatedSection(items, color = "amber") {
+  if (!items || items.length === 0) return "";
+  const links = items
+    .map(
+      (item) =>
+        `<a href="${esc(item.href)}" class="link-rule focus-ring link-blue">${esc(item.label)}</a>`,
+    )
+    .join("\n            ");
+  return `\n\n        <section class="section-block">
+          <h2 class="section-heading section-heading--${esc(color)}">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>related</span>
+          </h2>
+          <div class="inline-links">
+            ${links}
+          </div>
+        </section>`;
+}
+
 export function renderCollectionList(items, emptyText = "") {
   if (!items || items.length === 0) {
     return `<p class="empty-note">${esc(emptyText)}</p>`;

@@ -1,6 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { linkifyProse } from "../components.mjs";
+import { linkifyProse, renderRelatedSection } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderWritingPage() {
@@ -69,17 +69,7 @@ export function renderPostPage(post) {
     })
     .join("\n\n        ");
 
-  const relatedMarkup = post.related?.length
-    ? `\n\n        <section class="section-block">
-          <h2 class="section-heading section-heading--purple">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>related</span>
-          </h2>
-          <div class="inline-links">
-            ${post.related.map((item) => `<a href="${esc(item.href)}" class="link-rule focus-ring link-blue">${esc(item.label)}</a>`).join("\n            ")}
-          </div>
-        </section>`
-    : "";
+  const relatedMarkup = renderRelatedSection(post.related, "purple");
 
   const body = `<main class="stack-sub">
       ${renderTopbar(`/writing/${post.slug}`, { backHref: "/writing", backLabel: "back to writing" })}
