@@ -41,7 +41,7 @@ export function renderNowPage() {
         </section>
       </div>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", "/now")}
     </main>`;
 
   return renderDocument({

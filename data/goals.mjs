@@ -16,10 +16,9 @@ export const goals = {
       note: "see where i have been on places.",
     },
     {
+      id: "writing",
       title: "write and publish posts regularly",
-      current: 4,
       target: 12,
-      note: "4 posts live in writing.",
     },
     {
       title: "grow audience and share builds in public on x and github",
@@ -31,6 +30,6 @@ export const goals = {
   recap2026: {
     summary: "shipped 5 live builds and visited 3 countries.",
     builds: ["Grocer", "Recall", "Latch", "Beam", "Git for Prompts"],
-    countries: ["india", "uae", "singapore"],
+    countries: ["singapore", "uae", "india"],
   },
 };

@@ -35,7 +35,7 @@ export function renderCollectionPage() {
         ${sectionsMarkup}
       </div>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", "/collection")}
     </main>`;
 
   return renderDocument({

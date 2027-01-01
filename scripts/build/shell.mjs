@@ -55,14 +55,39 @@ export function renderSubpageTopbar(href = "/", label = "back to home") {
       </div>`;
 }
 
-export function renderFooter(extraClass = "") {
+const SUBPAGE_FOOTER_LINKS = [
+  { href: "/writing", label: "writing" },
+  { href: "/goals", label: "goals" },
+  { href: "/places", label: "places" },
+  { href: "/collection", label: "collection" },
+  { href: "/now", label: "now" },
+];
+
+const HOME_FOOTER_LINKS = [
+  { href: "/collection", label: "collection" },
+  { href: "/now", label: "now" },
+];
+
+export function renderFooter(extraClass = "", currentPath = "/") {
   const year = new Date().getFullYear();
   const cls = extraClass ? `site-footer ${extraClass}` : "site-footer";
+  const items = currentPath === "/" ? HOME_FOOTER_LINKS : SUBPAGE_FOOTER_LINKS;
+  const linksMarkup = items
+    .map((item) => {
+      const isCurrent =
+        currentPath === item.href ||
+        (item.href !== "/" && currentPath.startsWith(`${item.href}/`));
+      if (isCurrent) {
+        return `<span aria-current="page" class="footer-current">${esc(item.label)}</span>`;
+      }
+      return `<a href="${esc(item.href)}" class="link-rule focus-ring">${esc(item.label)}</a>`;
+    })
+    .join("\n        ");
+
   return `<footer class="${cls}">
       <span>© <span data-footer-year>${year}</span> ${esc(DATA.name)}</span>
       <nav class="footer-links" aria-label="more pages">
-        <a href="/collection" class="link-rule focus-ring">collection</a>
-        <a href="/now" class="link-rule focus-ring">now</a>
+        ${linksMarkup}
       </nav>
     </footer>`;
 }

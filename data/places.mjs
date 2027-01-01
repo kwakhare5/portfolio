@@ -1,14 +1,11 @@
-/** Countries and cities visited, shown on /places. */
+/** Countries and cities visited, shown on /places (ordered newest/featured trip first). */
 
 export const places = [
   {
-    country: "india",
-    note: "based in pune, roots in nashik, plus quick breaks in udaipur and lonavala.",
+    country: "singapore",
+    note: "jan 2026. gardens by the bay, marina barrage, sentosa island, and campuses.",
     stops: [
-      { name: "pune", note: "home base." },
-      { name: "nashik", note: "hometown." },
-      { name: "udaipur", note: "lake pichola and slow evenings." },
-      { name: "lonavala", note: "pawna lake sunset." },
+      { name: "singapore", note: "singapore flyer, ntu, nus, and jewel changi." },
     ],
   },
   {
@@ -20,10 +17,13 @@ export const places = [
     ],
   },
   {
-    country: "singapore",
-    note: "jan 2026. gardens by the bay, marina barrage, sentosa island, and campuses.",
+    country: "india",
+    note: "based in pune, roots in nashik, plus quick breaks in udaipur and lonavala.",
     stops: [
-      { name: "singapore", note: "singapore flyer, ntu, nus, and jewel changi." },
+      { name: "pune", note: "home base." },
+      { name: "nashik", note: "hometown." },
+      { name: "udaipur", note: "lake pichola and slow evenings." },
+      { name: "lonavala", note: "pawna lake sunset." },
     ],
   },
 ];

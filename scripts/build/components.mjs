@@ -1,50 +1,49 @@
+import { DATA } from "../../data/resume.mjs";
 import { escapeHtml as esc } from "../profile-readme.mjs";
 import { renderDiagonalArrow } from "./shell.mjs";
 
-export function renderProjectRow(project) {
-  const previewFrame = project.liveUrl
-    ? `<div class="row-preview-frame"><img src="/builds/previews/${esc(project.slug)}.webp" alt="" width="640" height="400" loading="lazy" decoding="async" class="row-preview-img" /></div>`
-    : "";
-  return `<div class="row-item">
-          <a href="/builds/${esc(project.slug)}" class="row-link focus-ring">
-            <span class="row-title-wrap">
-              <span>${esc(project.title)}</span>
-              ${renderDiagonalArrow("row-arrow")}
-            </span>
-            <span aria-hidden="true" class="row-dots"></span>
-            <span class="row-summary">${esc(project.summary)}</span>
-          </a>
-          <div aria-hidden="true" class="row-preview">
-            ${previewFrame}
-          </div>
-        </div>`;
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-export function renderPhotoGrid(photos) {
-  const cards = photos
-    .map(
-      (photo, index) => `<figure>
-          <button type="button" data-photo-trigger data-photo-index="${index}" data-full-src="${esc(photo.url)}" data-caption="${esc(photo.caption)}" class="photo-btn focus-ring">
-            <div class="photo-frame">
-              <img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption || `photo ${index + 1}`)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async" class="photo-img" />
-            </div>
-            <p class="photo-caption">
-              <span class="link-rule">${esc(photo.caption)}</span>
-            </p>
-          </button>
-        </figure>`,
-    )
-    .join("\n        ");
+/** Escape HTML first, then auto-link known build names and Swiggy Builder Club. */
+export function linkifyProse(text, { includePages = false } = {}) {
+  const entries = [
+    ...DATA.featuredProjects.map((project) => ({
+      label: project.title,
+      href: `/builds/${project.slug}`,
+      external: false,
+    })),
+    {
+      label: DATA.bio.clubName,
+      href: DATA.bio.clubUrl,
+      external: true,
+    },
+    ...(includePages
+      ? [
+          { label: "places", href: "/places", external: false },
+          { label: "writing", href: "/writing", external: false },
+          { label: "goals", href: "/goals", external: false },
+        ]
+      : []),
+  ].sort((a, b) => b.label.length - a.label.length);
 
+  const map = new Map(entries.map((entry) => [entry.label, entry]));
+  const pattern = new RegExp(`\\b(${entries.map((e) => escapeRegExp(e.label)).join("|")})\\b`, "g");
+
+  return esc(text).replace(pattern, (match) => {
+    const entry = map.get(match);
+    if (!entry) return match;
+    const ext = entry.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return `<a href="${esc(entry.href)}"${ext} class="link-rule focus-ring link-prose">${match}</a>`;
+  });
+}
+
+export function renderLightbox(photos) {
   const lightboxPhotosJson = esc(
     JSON.stringify(photos.map((p) => ({ url: p.url, caption: p.caption }))),
   );
-
-  return `<div class="photo-section">
-      <div class="photo-grid photo-grid--gallery">
-        ${cards}
-      </div>
-      <div hidden role="dialog" aria-modal="true" aria-label="enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
+  return `<div hidden role="dialog" aria-modal="true" aria-label="enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
         <div class="lightbox-topbar">
           <span data-lightbox-counter class="lightbox-counter">1 / ${photos.length}</span>
           <button type="button" data-lightbox-close class="lightbox-nav-btn lightbox-close focus-ring" aria-label="close preview">
@@ -65,8 +64,50 @@ export function renderPhotoGrid(photos) {
           </div>
           <p data-lightbox-caption class="lightbox-caption"></p>
         </div>
-      </div>
-    </div>`;
+      </div>`;
+}
+
+export function renderPhotoCards(photos, startIndex = 0) {
+  const cards = photos
+    .map(
+      (photo, offset) => {
+        const index = startIndex + offset;
+        return `<figure>
+          <button type="button" data-photo-trigger data-photo-index="${index}" data-full-src="${esc(photo.url)}" data-caption="${esc(photo.caption)}" class="photo-btn focus-ring">
+            <div class="photo-frame">
+              <img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption || `photo ${index + 1}`)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async" class="photo-img" />
+            </div>
+            <p class="photo-caption">
+              <span class="link-rule">${esc(photo.caption)}</span>
+            </p>
+          </button>
+        </figure>`;
+      },
+    )
+    .join("\n        ");
+
+  return `<div class="photo-grid photo-grid--gallery">
+        ${cards}
+      </div>`;
+}
+
+export function renderProjectRow(project) {
+  const previewFrame = project.liveUrl
+    ? `<div class="row-preview-frame"><img src="/builds/previews/${esc(project.slug)}.webp" alt="" width="640" height="400" loading="lazy" decoding="async" class="row-preview-img" /></div>`
+    : "";
+  return `<div class="row-item">
+          <a href="/builds/${esc(project.slug)}" class="row-link focus-ring">
+            <span class="row-title-wrap">
+              <span>${esc(project.title)}</span>
+              ${renderDiagonalArrow("row-arrow")}
+            </span>
+            <span aria-hidden="true" class="row-dots"></span>
+            <span class="row-summary">${esc(project.summary)}</span>
+          </a>
+          <div aria-hidden="true" class="row-preview">
+            ${previewFrame}
+          </div>
+        </div>`;
 }
 
 export function renderBulletList(items) {

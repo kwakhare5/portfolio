@@ -1388,8 +1388,14 @@ section[id] {
 
 .footer-links {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
+}
+
+.footer-current {
+  color: var(--foreground);
+  font-weight: 500;
 }
 
 @media (min-width: 640px) {
@@ -1505,6 +1511,10 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.place-photos {
+  margin-top: 12px;
 }
 
 .place-stops {

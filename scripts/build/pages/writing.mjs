@@ -1,5 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
+import { linkifyProse } from "../components.mjs";
 import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
 
 export function renderWritingPage() {
@@ -30,7 +31,7 @@ export function renderWritingPage() {
         ${postItems}
       </div>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", "/writing")}
     </main>`;
 
   return renderDocument({
@@ -46,7 +47,9 @@ export function renderPostPage(post) {
   const sectionsMarkup = post.sections
     .map((sec, idx) => {
       const color = colors[idx % colors.length];
-      const paras = sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n            ");
+      const paras = sec.paragraphs
+        .map((p) => `<p>${linkifyProse(p)}</p>`)
+        .join("\n            ");
       return `<section class="section-block">
           <h2 class="section-heading section-heading--${color}">
             <span class="heading-hash" aria-hidden="true">#</span>
@@ -72,7 +75,7 @@ export function renderPostPage(post) {
         ${sectionsMarkup}
       </div>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", `/writing/${post.slug}`)}
     </main>`;
 
   return renderDocument({

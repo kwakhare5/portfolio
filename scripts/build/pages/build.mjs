@@ -88,7 +88,7 @@ export function renderBuildPage(project) {
         </div>
       </nav>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", `/builds/${project.slug}`)}
     </main>`;
 
   return renderDocument({

@@ -1,18 +1,31 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
+import { linkifyProse } from "../components.mjs";
 import { renderDocument, renderFooter, renderSubpageTopbar } from "../shell.mjs";
 
 export function renderGoalsPage() {
   const { year, items, recap2026 } = DATA.goals;
-  const completedCount = items.filter((item) => item.current >= item.target).length;
-  const goalRows = items
+  const resolvedItems = items.map((item) => {
+    if (item.id === "writing") {
+      const count = DATA.posts.length;
+      return {
+        ...item,
+        current: count,
+        note: `${count} posts live in writing.`,
+      };
+    }
+    return item;
+  });
+
+  const completedCount = resolvedItems.filter((item) => item.current >= item.target).length;
+  const goalRows = resolvedItems
     .map(
       (item) => `<li class="goal-row">
             <div class="goal-head">
               <span class="goal-title">${esc(item.title)}</span>
               <span class="goal-count">${item.current}/${item.target}</span>
             </div>
-            <p class="goal-note">${esc(item.note)}</p>
+            <p class="goal-note">${linkifyProse(item.note, { includePages: true })}</p>
           </li>`,
     )
     .join("\n          ");
@@ -32,7 +45,7 @@ export function renderGoalsPage() {
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
           <h1 class="subpage-h1">${year} goals</h1>
-          <span class="text-muted tabular-nums">${completedCount} / ${items.length} done</span>
+          <span class="text-muted tabular-nums">${completedCount} / ${resolvedItems.length} done</span>
         </div>
         <p class="text-body">things i want to get done this year, tracked in the open.</p>
       </header>
@@ -56,12 +69,12 @@ export function renderGoalsPage() {
           <div class="prose-stack text-body">
             <p>${esc(recap2026.summary)}</p>
             <p>builds shipped: ${recapBuilds}.</p>
-            <p>countries visited: ${esc(recap2026.countries.join(", "))}.</p>
+            <p>countries visited: ${esc(recap2026.countries.join(", "))} (<a href="/places" class="link-rule focus-ring link-prose">places</a>).</p>
           </div>
         </section>
       </div>
 
-      ${renderFooter("section-gap-top")}
+      ${renderFooter("section-gap-top", "/goals")}
     </main>`;
 
   return renderDocument({
