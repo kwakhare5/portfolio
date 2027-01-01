@@ -67,7 +67,7 @@ export function renderPostPage(post) {
     .join("\n\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderTopbar(`/writing/${post.slug}`, { backHref: "/writing", backLabel: "back to writing" })}
+      ${renderTopbar(`/writing/${post.slug}`)}
 
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">${esc(post.title)}</h1>

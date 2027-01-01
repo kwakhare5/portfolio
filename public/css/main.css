@@ -313,19 +313,6 @@ section[id] {
 }
 
 /* -- 6. Top Bar, Clock, Theme Toggle ----------------------------------------- */
-.topbar-shell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.back-gutter {
-  display: inline-flex;
-  align-self: flex-start;
-  white-space: nowrap;
-}
-
 .nav-current {
   display: inline-flex;
   align-items: center;

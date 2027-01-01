@@ -46,6 +46,7 @@ export function renderModeToggle() {
 }
 
 const TOP_NAV_LINKS = [
+  { href: "/", label: "home" },
   { href: "/writing", label: "writing" },
   { href: "/goals", label: "goals" },
   { href: "/places", label: "places" },
@@ -53,24 +54,17 @@ const TOP_NAV_LINKS = [
   { href: "/now", label: "now" },
 ];
 
-export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "back to home", showClock = false } = {}) {
+export function renderTopbar(currentPath = "/", { showClock = false } = {}) {
   const navLinks = TOP_NAV_LINKS.map((item) => {
     const isCurrent =
-      currentPath === item.href ||
-      (item.href !== "/" && currentPath.startsWith(`${item.href}/`));
+      item.href === "/"
+        ? currentPath === "/"
+        : currentPath === item.href || currentPath.startsWith(`${item.href}/`);
     if (isCurrent) {
       return `<span aria-current="page" class="nav-current">${esc(item.label)}</span>`;
     }
     return `<a href="${esc(item.href)}" class="link-rule focus-ring touch-hit link-nav">${esc(item.label)}</a>`;
   }).join("\n            ");
-
-  const backLink =
-    currentPath !== "/"
-      ? `<a href="${esc(backHref)}" class="back-gutter link-rule focus-ring touch-hit link-back">
-          <span aria-hidden="true">←</span>
-          <span>${esc(backLabel)}</span>
-        </a>\n        `
-      : "";
 
   const clock = showClock
     ? `<span class="local-clock">
@@ -79,16 +73,14 @@ export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "b
             </span>\n            `
     : "";
 
-  return `<div class="topbar-shell">
-        ${backLink}<div class="topbar">
+  return `<div class="topbar">
           <nav class="topnav" aria-label="main navigation">
             ${navLinks}
           </nav>
           <div class="topbar-right">
             ${clock}${renderModeToggle()}
           </div>
-        </div>
-      </div>`;
+        </div>`;
 }
 
 export function renderFooter(extraClass = "") {
