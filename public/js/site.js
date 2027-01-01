@@ -125,7 +125,22 @@ function initFooterYear() {
   }
 }
 
+function initYearCountdown() {
+  const els = document.querySelectorAll("[data-year-countdown]");
+  if (els.length === 0) return;
+
+  const now = new Date();
+  for (const el of els) {
+    const year = Number(el.getAttribute("data-year-countdown"));
+    if (!Number.isInteger(year)) continue;
+    const end = new Date(year, 11, 31, 23, 59, 59);
+    const diffDays = Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86400000));
+    el.textContent = diffDays === 1 ? `1 day left in ${year}` : `${diffDays} days left in ${year}`;
+  }
+}
+
 initThemeToggle();
 initLocalClock();
 initCopyEmail();
 initFooterYear();
+initYearCountdown();

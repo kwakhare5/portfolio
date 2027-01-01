@@ -60,6 +60,7 @@ export function renderHomePage() {
             <p>
               ${esc(lead)} like ${featuredLink}, which got me into the
               <a href="${esc(clubUrl)}" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />${esc(clubName)}</a>.
+              here is <a href="/me" class="link-rule focus-ring link-prose">also me</a>.
             </p>
             <p class="socials-line">
               <span>find me on</span>

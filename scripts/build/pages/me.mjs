@@ -10,6 +10,8 @@ export function renderMePage() {
 
   const { year, items, recap2026 } = DATA.goals;
   const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
+  const countryCount = new Set(DATA.places.map((group) => group.country)).size;
+
   const resolvedGoals = items.map((item) => {
     if (item.id === "writing") {
       return {
@@ -23,15 +25,17 @@ export function renderMePage() {
 
   const completedCount = resolvedGoals.filter((item) => item.current >= item.target).length;
   const goalRows = resolvedGoals
-    .map(
-      (item) => `<li class="goal-row">
+    .map((item) => {
+      const done = item.current >= item.target;
+      const check = done ? "[x]" : "[ ]";
+      return `<li class="goal-row">
             <div class="goal-head">
-              <span class="goal-title">${esc(item.title)}</span>
+              <span class="goal-label"><span class="goal-check" aria-hidden="true">${check}</span><span class="goal-title">${esc(item.title)}</span></span>
               <span class="goal-count">${item.current}/${item.target}</span>
             </div>
             <p class="goal-note">${linkifyProse(item.note, { includePages: true })}</p>
-          </li>`,
-    )
+          </li>`;
+    })
     .join("\n          ");
 
   const recapBuilds = recap2026.builds
@@ -62,15 +66,18 @@ export function renderMePage() {
     )
     .join("\n\n        ");
 
+  const statsLine = `${DATA.featuredProjects.length} builds · ${publishedCount} posts · ${countryCount} countries · ${DATA.photos.length} photos`;
+
   const body = `<main class="stack-sub">
       ${renderTopbar("/me")}
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
-          <h1 class="subpage-h1">me</h1>
+          <h1 class="subpage-h1">also me</h1>
           <span class="text-muted">updated ${esc(DATA.now.updated)}</span>
         </div>
         <p class="text-body">what i'm doing now, my ${year} goals, and things i like.</p>
+        <p class="me-meta">${esc(statsLine)}</p>
       </header>
 
       <div class="stack-main section-gap-top">
@@ -86,10 +93,14 @@ export function renderMePage() {
         </section>
 
         <section id="goals" class="section-block">
-          <h2 class="section-heading section-heading--terracotta">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>${year} goals<sup class="heading-sup">${completedCount}/${resolvedGoals.length}</sup></span>
-          </h2>
+          <div class="goal-section-head">
+            <h2 class="section-heading section-heading--terracotta">
+              <span class="heading-hash" aria-hidden="true">#</span>
+              <span>${year} goals<sup class="heading-sup">${completedCount}/${resolvedGoals.length}</sup></span>
+            </h2>
+            <span class="goal-count" data-year-countdown="${year}"></span>
+          </div>
+          <progress class="goal-progress" value="${completedCount}" max="${resolvedGoals.length}" aria-label="${year} goals completed"></progress>
           <ul class="plain-list">
             ${goalRows}
           </ul>
@@ -116,7 +127,7 @@ export function renderMePage() {
     </main>`;
 
   return renderDocument({
-    title: `me | ${DATA.name}`,
+    title: `also me | ${DATA.name}`,
     description: `what ${DATA.name} is doing now, ${year} goals, and collection.`,
     canonicalPath: "/me",
     body,

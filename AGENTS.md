@@ -27,7 +27,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
   - Light palette uses warm paper `#fdfdfc` with `#141310` / `#35322c` (`--row-title`) / `#5f5a51` ink, `#7a746a` muted, `#b3ada2` `--rule` underlines, and subtle SVG paper grain (`0.08` opacity); dark mode stays `#171717` with `#fafafa` / `#dedede` (`--row-title`) / `#b5b5b5` ink, `#8f8f8f` muted, and `#525252` `--rule`.
   - Heatmap squares use soft emerald opacity steps (`0.20`, `0.40`, `0.65`, `0.85`) without gray outlines.
   - Type scale: `16px` mobile / `17px` `>=640px` (`line-height: 1.6; font-weight: 450; letter-spacing: -0.005em`) for prose, headings, nav, rows, and captions; `22px` mobile / `24px` `>=640px` (`font-weight: 500`) for subpage `h1`; `13/18` sans for heatmap month labels and legend; `13/18` mono for lightbox counter.
-  - Home layout: single fixed topbar on every page (`home · writing · places · me`, active tab underlined, `←` icon before `home` on subpages, `Pune HH:mm` clock on home right, theme toggle on all pages); home sections are `about → builds → activity → footer`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter screenshot previews (`640×400` WebP).
+  - Home layout: single fixed topbar on every page (`home · writing · places`, active tab underlined, `←` icon before `home` on subpages, `Pune HH:mm` clock on home right, theme toggle on all pages); home sections are `about → builds → activity → footer`, with `also me` linked from the About prose to `/me`. Dotted-leader rows use `.rows-spotlight` dimming, diagonal slide-in arrows, and `>=1280px` left-gutter screenshot previews (`640×400` WebP).
   - One share image only (`public/me-og.png`) -> Keep `og:image` pointed at `/me-og.png` on every page; no per-build OG routes.
   - `/places` photos are bare images -> Grouped by trip (`singapore`, `uae`, `india`) with one shared lightbox; no border, radius, background, shadow, numbered badge, or boxed counter behind grid photos or in the lightbox; the count is plain meta text.
   - Minimal icons -> Inline `swiggy.svg` in About prose, inline brand SVGs (GitHub, X, LinkedIn, Gmail) in `find me on`, sun/moon SVG in theme toggle, inline diagonal arrow SVG on build rows and build actions (with green dot for `live` and GitHub mark for `github`), country flags (`🇸🇬`, `🇦🇪`, `🇮🇳`) on `/places` and `/goals`, and plain text controls (`←`, `×`, `‹`, `›`) everywhere else.
@@ -39,7 +39,7 @@ Global rules: read C:\Users\kwakh\.agents\AGENTS.md first. This file adds projec
 - No inline styles. Handle loading, empty, and error states for every async call.
 
 ## 5. Surfaces and verification
-- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html`), `/me` (`me.html`: now, goals, collection), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
+- Routes: `/` (`index.html`), `/builds/[slug]` (`builds/*.html`), `/writing` (`writing.html` + `/writing/[slug]`), `/places` (`places.html`), `/me` (`me.html`: also me — now, goals checklist + countdown, collection), `/404` (`404.html`). Old `/artifacts`, `/life`, `/goals`, `/collection`, `/now` 301-redirect in `vercel.json`.
 - Done check: `pnpm build` + `pnpm test` + local HTTP smoke check pass cleanly.
 
 ## 6. Project-specific stops
