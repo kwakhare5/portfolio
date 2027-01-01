@@ -1,6 +1,6 @@
 /** Checklist and favorites shown on /me. */
 
-export const goals = {
+export const checklist = {
   year: 2027,
   items: [
     {
@@ -32,7 +32,7 @@ export const goals = {
   ],
 };
 
-export const collection = {
+export const favorites = {
   groups: [
     {
       label: "movies",

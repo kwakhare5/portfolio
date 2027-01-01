@@ -2,7 +2,7 @@
 
 import { SITE, ROLE } from "./site.mjs";
 import { builds } from "./builds.mjs";
-import { goals, collection } from "./me.mjs";
+import { checklist, favorites } from "./me.mjs";
 import { posts } from "./posts.mjs";
 import { places } from "./places.mjs";
 import { photos } from "./photos.mjs";
@@ -12,11 +12,11 @@ export { ROLE };
 export const DATA = {
   ...SITE,
   featuredProjects: builds,
-  goals,
+  checklist,
   posts,
   places,
   photos,
-  collection,
+  favorites,
 };
 
 export const SITE_NAME = DATA.name;

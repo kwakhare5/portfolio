@@ -67,7 +67,7 @@ function initThemeToggle() {
 }
 
 function initLocalClock() {
-  const timeEl = document.querySelector("[data-pune-time]");
+  const timeEl = document.querySelector("[data-clock-time]");
   if (!timeEl) return;
 
   const city = timeEl.getAttribute("data-clock-city") || "Pune";

@@ -73,7 +73,7 @@ export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "b
   const clock = showClock
     ? `<span class="local-clock">
               <span>${esc(cityLabel)}</span>
-              <span data-pune-time data-clock-city="${esc(cityLabel)}" data-clock-tz="${esc(timezone)}"></span>
+              <span data-clock-time data-clock-city="${esc(cityLabel)}" data-clock-tz="${esc(timezone)}"></span>
             </span>\n            `
     : "";
 

@@ -61,7 +61,7 @@ function renderFavoriteGroups(groups) {
 }
 
 export function renderMePage() {
-  const { year, items } = DATA.goals;
+  const { year, items } = DATA.checklist;
   const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
   const countryCount = new Set(DATA.places.map((group) => group.country)).size;
   const travelCount = DATA.places.filter((trip) => String(trip.date).includes(String(year))).length;
@@ -110,13 +110,13 @@ export function renderMePage() {
     })
     .join("\n          ");
 
-  const likesSection = DATA.collection.groups?.length
-    ? `\n\n        <section id="likes" class="section-block">
+  const favoritesSection = DATA.favorites.groups?.length
+    ? `\n\n        <section id="favorites" class="section-block">
           <h2 class="section-heading section-heading--amber">
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>favorites</span>
           </h2>
-          ${renderFavoriteGroups(DATA.collection.groups)}
+          ${renderFavoriteGroups(DATA.favorites.groups)}
         </section>`
     : "";
 
@@ -134,7 +134,7 @@ export function renderMePage() {
       </header>
 
       <div class="stack-main section-gap-top">
-        <section id="goals" class="section-block">
+        <section id="checklist" class="section-block">
           <div class="goal-section-head">
             <h2 class="section-heading section-heading--terracotta">
               <span class="heading-hash" aria-hidden="true">#</span>
@@ -145,7 +145,7 @@ export function renderMePage() {
           <ul class="plain-list">
             ${goalRows}
           </ul>
-        </section>${likesSection}
+        </section>${favoritesSection}
       </div>
 
       ${renderFooter("section-gap-top")}

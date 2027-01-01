@@ -26,7 +26,7 @@ export function renderPlacesPage() {
             <a href="/places/${esc(trip.slug)}" class="link-rule focus-ring link-prose">${esc(trip.flag)} ${esc(trip.title)}</a>
             <span class="post-date">${esc(trip.date)}</span>
           </div>
-          <p class="text-muted">${esc(trip.summary)}</p>${thumbsMarkup}
+          <p class="text-muted">${linkifyProse(trip.summary)}</p>${thumbsMarkup}
         </article>`;
     })
     .join("\n\n        ");

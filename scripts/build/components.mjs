@@ -67,6 +67,30 @@ export function linkifyProse(text, { includePages = false, excludeHref = "" } = 
       external: false,
     },
     {
+      label: "Lonavala",
+      plain: true,
+    },
+    {
+      label: "Udaipur",
+      plain: true,
+    },
+    {
+      label: "Nashik",
+      plain: true,
+    },
+    {
+      label: "India",
+      plain: true,
+    },
+    {
+      label: "Pune",
+      plain: true,
+    },
+    {
+      label: "UAE",
+      plain: true,
+    },
+    {
       label: "Singapore",
       href: "/places/singapore-2026",
       external: false,
@@ -202,20 +226,4 @@ export function renderRelatedSection(items, color = "amber") {
             ${links}
           </div>
         </section>`;
-}
-
-export function renderCollectionList(items, emptyText = "") {
-  if (!items || items.length === 0) {
-    return `<p class="empty-note">${esc(emptyText)}</p>`;
-  }
-  const rows = items
-    .map(
-      (item) => `<li class="collection-item">
-            <span class="collection-item-title">${esc(item.title)}</span>${item.note ? ` · ${esc(item.note)}` : ""}
-          </li>`,
-    )
-    .join("\n          ");
-  return `<ul class="collection-list">
-          ${rows}
-        </ul>`;
 }

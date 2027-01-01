@@ -285,24 +285,6 @@
   font-weight: 500;
 }
 
-.collection-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-tight);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.collection-item {
-  color: var(--body);
-}
-
-.collection-item-title {
-  color: var(--foreground);
-  font-weight: 500;
-}
-
 .inline-links {
   display: flex;
   flex-wrap: wrap;
