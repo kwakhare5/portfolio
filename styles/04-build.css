@@ -1,0 +1,94 @@
+/* -- 10. Build Case Study Page ----------------------------------------------- */
+.build-actions {
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.action-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--hm-dot);
+  flex-shrink: 0;
+}
+
+.action-github {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.action-arrow {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  transition: color 150ms var(--ease-out-quint), transform 150ms var(--ease-out-quint);
+}
+
+@media (hover: hover) {
+  .action-link:hover .action-arrow {
+    color: var(--foreground);
+    transform: translate(2px, -2px);
+  }
+
+  .action-link:hover .link-rule {
+    text-decoration-color: currentColor;
+  }
+}
+
+.build-example {
+  color: var(--muted-foreground);
+}
+
+.build-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.build-list li {
+  padding-left: 2px;
+}
+
+.build-list li::marker {
+  color: var(--muted-foreground);
+}
+
+.build-stack-line {
+  padding-top: 4px;
+  color: var(--muted-foreground);
+}
+
+.other-builds {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+@media (min-width: 640px) {
+  .other-builds {
+    padding-top: 32px;
+  }
+}
+
+.other-builds-label {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.other-builds-list {
+  margin-top: 4px;
+}

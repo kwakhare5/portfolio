@@ -1124,14 +1124,7 @@ section[id] {
   }
 }
 
-/* -- 12. Artifacts Photo Grid & Lightbox ------------------------------------- */
-.photo-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
+/* -- 12. Photo Grid & Lightbox ------------------------------------- */
 .photo-grid {
   display: grid;
   width: 100%;
@@ -1518,7 +1511,7 @@ section[id] {
 }
 
 .place-photos {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .place-stops {
@@ -1555,11 +1548,6 @@ section[id] {
 .collection-item-title {
   color: var(--foreground);
   font-weight: 500;
-}
-
-.empty-note {
-  color: var(--muted-foreground);
-  font-style: italic;
 }
 
 .inline-links {

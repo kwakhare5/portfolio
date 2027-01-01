@@ -17,11 +17,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
+const STYLES_DIR = path.join(ROOT, "styles");
+
+function buildStylesheet() {
+  const files = fs
+    .readdirSync(STYLES_DIR)
+    .filter((file) => file.endsWith(".css"))
+    .sort();
+  return files.map((file) => fs.readFileSync(path.join(STYLES_DIR, file), "utf-8").trimEnd()).join("\n\n") + "\n";
+}
 
 export { THEME_INIT_HASH };
 
 export function buildAllOutputs() {
   const outputs = new Map();
+  outputs.set("css/main.css", buildStylesheet());
   outputs.set("index.html", renderHomePage());
   outputs.set("goals.html", renderGoalsPage());
   outputs.set("writing.html", renderWritingPage());

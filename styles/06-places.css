@@ -1,0 +1,263 @@
+/* -- 12. Photo Grid & Lightbox ------------------------------------- */
+.photo-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .photo-grid--gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.photo-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform 200ms ease-out;
+}
+
+.photo-btn:active {
+  transform: scale(0.98);
+}
+
+.photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 200ms ease-out;
+}
+
+.photo-caption {
+  margin-top: 12px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 150ms var(--ease-out-quint);
+}
+
+@media (hover: hover) {
+  .photo-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .photo-btn:hover .photo-img {
+    transform: scale(1.03);
+  }
+
+  .photo-btn:hover .photo-caption {
+    color: var(--foreground);
+  }
+
+  .photo-btn:hover .photo-caption .link-rule {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: color-mix(in srgb, var(--background) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: zoom-out;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .lightbox {
+    padding: 32px;
+  }
+}
+
+.lightbox-backdrop {
+  animation: lightbox-fade 220ms var(--ease-out-quint) both;
+}
+
+.lightbox-topbar {
+  position: absolute;
+  top: 16px;
+  padding-top: env(safe-area-inset-top);
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .lightbox-topbar {
+    top: 24px;
+    left: 32px;
+    right: 32px;
+  }
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted-foreground);
+  user-select: none;
+}
+
+.lightbox-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.lightbox-nav-btn:hover {
+  background-color: var(--accent);
+}
+
+.lightbox-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.lightbox-close {
+  width: 36px;
+  height: 36px;
+}
+
+.lightbox-arrows {
+  position: absolute;
+  bottom: 20px;
+  padding-bottom: env(safe-area-inset-bottom);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lightbox-arrow-btn {
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 640px) {
+  .lightbox-arrows {
+    display: contents;
+  }
+
+  .lightbox-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+  }
+
+  .lightbox-arrow-btn:active {
+    transform: translateY(-50%) scale(0.96);
+  }
+
+  .lightbox-prev {
+    left: 24px;
+  }
+
+  .lightbox-next {
+    right: 24px;
+  }
+}
+
+.lightbox-glyph {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.lightbox-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-height: 90dvh;
+  max-width: 95vw;
+  user-select: none;
+  cursor: default;
+  animation: lightbox-reveal 320ms var(--ease-out-quint) both;
+}
+
+.lightbox-frame {
+  position: relative;
+  overflow: hidden;
+  max-height: 68dvh;
+  max-width: 92vw;
+}
+
+.lightbox-img {
+  width: auto;
+  height: auto;
+  max-height: 68dvh;
+  max-width: 92vw;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .lightbox-media,
+  .lightbox-frame,
+  .lightbox-img {
+    max-width: min(85vw, calc(100vw - 9rem));
+  }
+  .lightbox-frame {
+    max-height: 82dvh;
+  }
+  .lightbox-img {
+    max-height: 80dvh;
+  }
+}
+
+.lightbox-caption {
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightbox-reveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}

@@ -52,10 +52,11 @@ export function renderPlacesPage() {
         <p class="text-body">places i've been and photos from the trips.</p>
       </header>
 
-      <div class="photo-section stack-main section-gap-top">
+      <div class="stack-main section-gap-top">
         ${countryGroups}
-        ${renderLightbox(orderedPhotos)}
       </div>
+
+      ${renderLightbox(orderedPhotos)}
 
       ${renderFooter("section-gap-top")}
     </main>`;
