@@ -313,6 +313,17 @@ section[id] {
 }
 
 /* -- 6. Top Bar, Clock, Theme Toggle ----------------------------------------- */
+.nav-back-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-foreground);
+  transition: color 150ms var(--ease-out-quint);
+}
+
+.nav-back-icon:hover {
+  color: var(--foreground);
+}
+
 .nav-current {
   display: inline-flex;
   align-items: center;
@@ -628,12 +639,6 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.subpage-back {
-  align-self: flex-start;
-  font-size: 0.8125rem;
-  line-height: 1.4;
 }
 
 .subpage-title-row {

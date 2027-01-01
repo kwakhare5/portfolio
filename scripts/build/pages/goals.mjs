@@ -1,7 +1,7 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
-import { renderDocument, renderFooter, renderSubpageBack, renderTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderGoalsPage() {
   const { year, items, recap2026 } = DATA.goals;
@@ -43,7 +43,6 @@ export function renderGoalsPage() {
       ${renderTopbar("/goals")}
 
       <header class="subpage-header header-gap-top">
-        ${renderSubpageBack("/", "home")}
         <div class="subpage-title-row">
           <h1 class="subpage-h1">${year} goals</h1>
           <span class="text-muted tabular-nums">${completedCount} / ${resolvedItems.length} done</span>

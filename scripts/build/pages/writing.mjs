@@ -1,7 +1,7 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse } from "../components.mjs";
-import { renderDocument, renderFooter, renderSubpageBack, renderTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderWritingPage() {
   const publishedCount = DATA.posts.filter((post) => !post.comingSoon).length;
@@ -24,7 +24,6 @@ export function renderWritingPage() {
       ${renderTopbar("/writing")}
 
       <header class="subpage-header header-gap-top">
-        ${renderSubpageBack("/", "home")}
         <div class="subpage-title-row">
           <h1 class="subpage-h1">writing</h1>
           <span class="text-muted tabular-nums">${publishedCount} posts</span>
@@ -68,10 +67,9 @@ export function renderPostPage(post) {
     .join("\n\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderTopbar(`/writing/${post.slug}`)}
+      ${renderTopbar(`/writing/${post.slug}`, { backHref: "/writing", backLabel: "back to writing" })}
 
       <header class="subpage-header header-gap-top">
-        ${renderSubpageBack("/writing", "writing")}
         <h1 class="subpage-h1">${esc(post.title)}</h1>
         <p class="post-date">${esc(post.date)}</p>
         <p class="text-body">${esc(post.summary)}</p>

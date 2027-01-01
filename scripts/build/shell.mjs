@@ -54,7 +54,7 @@ const TOP_NAV_LINKS = [
   { href: "/now", label: "now" },
 ];
 
-export function renderTopbar(currentPath = "/", { showClock = false } = {}) {
+export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "back", showClock = false } = {}) {
   const navLinks = TOP_NAV_LINKS.map((item) => {
     const isCurrent =
       item.href === "/"
@@ -66,6 +66,11 @@ export function renderTopbar(currentPath = "/", { showClock = false } = {}) {
     return `<a href="${esc(item.href)}" class="link-rule focus-ring touch-hit link-nav">${esc(item.label)}</a>`;
   }).join("\n            ");
 
+  const backIcon =
+    currentPath !== "/"
+      ? `<a href="${esc(backHref)}" aria-label="${esc(backLabel)}" title="${esc(backLabel)}" class="nav-back-icon focus-ring touch-hit">←</a>\n            `
+      : "";
+
   const clock = showClock
     ? `<span class="local-clock">
               <span>Pune</span>
@@ -75,19 +80,12 @@ export function renderTopbar(currentPath = "/", { showClock = false } = {}) {
 
   return `<div class="topbar">
           <nav class="topnav" aria-label="main navigation">
-            ${navLinks}
+            ${backIcon}${navLinks}
           </nav>
           <div class="topbar-right">
             ${clock}${renderModeToggle()}
           </div>
         </div>`;
-}
-
-export function renderSubpageBack(href = "/", label = "home") {
-  return `<a href="${esc(href)}" class="subpage-back link-rule focus-ring touch-hit link-back">
-          <span aria-hidden="true">←</span>
-          <span>${esc(label)}</span>
-        </a>`;
 }
 
 export function renderFooter(extraClass = "") {
