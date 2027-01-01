@@ -70,8 +70,11 @@ function initLocalClock() {
   const timeEl = document.querySelector("[data-pune-time]");
   if (!timeEl) return;
 
+  const city = timeEl.getAttribute("data-clock-city") || "Pune";
+  const timeZone = timeEl.getAttribute("data-clock-tz") || "Asia/Kolkata";
+
   const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata",
+    timeZone,
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -83,7 +86,7 @@ function initLocalClock() {
     if (now !== last) {
       last = now;
       timeEl.textContent = now;
-      timeEl.setAttribute("aria-label", `local time in Pune: ${now}`);
+      timeEl.setAttribute("aria-label", `local time in ${city}: ${now}`);
     }
   };
 

@@ -1,8 +1,9 @@
 export default {
   slug: "why-i-built-grocer",
   title: "why i built Grocer",
-  date: "nov 12, 2026",
+  date: "draft",
   summary: "too many taps just to buy milk and bread.",
+  comingSoon: true,
   sections: [
     {
       heading: "the itch",

@@ -68,10 +68,12 @@ export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "b
       ? `<a href="${esc(backHref)}" aria-label="${esc(backLabel)}" title="${esc(backLabel)}" class="nav-back-icon focus-ring touch-hit">←</a>\n            `
       : "";
 
+  const cityLabel = (DATA.now.city || "Pune").split(",")[0].trim();
+  const timezone = DATA.now.timezone || "Asia/Kolkata";
   const clock = showClock
     ? `<span class="local-clock">
-              <span>Pune</span>
-              <span data-pune-time></span>
+              <span>${esc(cityLabel)}</span>
+              <span data-pune-time data-clock-city="${esc(cityLabel)}" data-clock-tz="${esc(timezone)}"></span>
             </span>\n            `
     : "";
 

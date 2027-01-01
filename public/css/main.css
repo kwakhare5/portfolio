@@ -1517,6 +1517,72 @@ section[id] {
   text-decoration: line-through;
 }
 
+.me-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-group) var(--space-section);
+}
+
+@media (min-width: 640px) {
+  .me-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.me-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-micro);
+}
+
+.me-group-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+.me-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--body);
+}
+
+.goal-progress {
+  display: block;
+  width: calc(100% - 22px);
+  height: 3px;
+  margin-left: 22px;
+  margin-top: 2px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  background-color: var(--border);
+}
+
+.goal-progress::-webkit-progress-bar {
+  background-color: var(--border);
+  border-radius: 999px;
+}
+
+.goal-progress::-webkit-progress-value {
+  background-color: var(--hm-dot);
+  border-radius: 999px;
+}
+
+.goal-progress::-moz-progress-bar {
+  background-color: var(--hm-dot);
+  border-radius: 999px;
+}
+
 .goal-note {
   margin-left: 22px;
   color: var(--muted-foreground);

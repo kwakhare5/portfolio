@@ -14,10 +14,8 @@ export const SITE = {
   },
   now: {
     city: "Pune, India",
+    timezone: "Asia/Kolkata",
     updated: "jan 2027",
-    lines: [
-      "looking for an AI Engineer role or paid internship at an ai startup.",
-    ],
   },
   contact: {
     socials: [
