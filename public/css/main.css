@@ -1118,11 +1118,6 @@ section[id] {
 }
 
 @media (min-width: 640px) {
-  .photo-grid--preview {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-
   .photo-grid--gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
@@ -1181,15 +1176,6 @@ section[id] {
   .photo-btn:hover .photo-caption .link-rule {
     text-decoration-color: currentColor;
   }
-}
-
-.photo-more-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 16px;
-  color: var(--muted-foreground);
 }
 
 /* Lightbox */
