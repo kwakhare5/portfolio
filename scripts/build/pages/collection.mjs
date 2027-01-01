@@ -1,7 +1,7 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { renderCollectionList } from "../components.mjs";
-import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderSubpageBack, renderTopbar } from "../shell.mjs";
 
 export function renderCollectionPage() {
   const { movies, tools, wishlist } = DATA.collection;
@@ -27,6 +27,7 @@ export function renderCollectionPage() {
       ${renderTopbar("/collection")}
 
       <header class="subpage-header header-gap-top">
+        ${renderSubpageBack("/", "home")}
         <h1 class="subpage-h1">collection</h1>
         <p class="text-body">a living list of tools i actually use and movies i love.</p>
       </header>

@@ -83,6 +83,13 @@ export function renderTopbar(currentPath = "/", { showClock = false } = {}) {
         </div>`;
 }
 
+export function renderSubpageBack(href = "/", label = "home") {
+  return `<a href="${esc(href)}" class="subpage-back link-rule focus-ring touch-hit link-back">
+          <span aria-hidden="true">←</span>
+          <span>${esc(label)}</span>
+        </a>`;
+}
+
 export function renderFooter(extraClass = "") {
   const year = new Date().getFullYear();
   const cls = extraClass ? `site-footer ${extraClass}` : "site-footer";

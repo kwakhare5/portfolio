@@ -1,6 +1,6 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
-import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderSubpageBack, renderTopbar } from "../shell.mjs";
 
 export function renderNowPage() {
   const linesMarkup = DATA.now.lines.map((line) => `<p>${esc(line)}</p>`).join("\n            ");
@@ -9,6 +9,7 @@ export function renderNowPage() {
       ${renderTopbar("/now")}
 
       <header class="subpage-header header-gap-top">
+        ${renderSubpageBack("/", "home")}
         <div class="subpage-title-row">
           <h1 class="subpage-h1">now</h1>
           <span class="text-muted">updated ${esc(DATA.now.updated)}</span>

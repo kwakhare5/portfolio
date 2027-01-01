@@ -1,7 +1,7 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { renderLightbox, renderPhotoCards } from "../components.mjs";
-import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
+import { renderDocument, renderFooter, renderSubpageBack, renderTopbar } from "../shell.mjs";
 
 export function renderPlacesPage() {
   const orderedPhotos = [];
@@ -45,6 +45,7 @@ export function renderPlacesPage() {
       ${renderTopbar("/places")}
 
       <header class="subpage-header header-gap-top">
+        ${renderSubpageBack("/", "home")}
         <div class="subpage-title-row">
           <h1 class="subpage-h1">places</h1>
           <span class="text-muted tabular-nums">${countryCount} countries · ${orderedPhotos.length} photos</span>
