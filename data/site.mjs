@@ -13,7 +13,7 @@ export const SITE = {
     clubUrl: "https://mcp.swiggy.com/builders/",
   },
   now: {
-    city: "pune, india",
+    city: "pune, India",
     updated: "jan 2027",
     lines: [
       "looking for an AI Engineer role or paid internship at an ai startup.",

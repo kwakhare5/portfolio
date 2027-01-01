@@ -8,9 +8,9 @@ export default {
       heading: "how it started",
       paragraphs: [
         "i started taking ai seriously in april 2026. before that, ai to me mostly just meant chatgpt.",
-        "my friends devang (shiva) and ashmit showed me there is a whole other side of ai beyond a chat box.",
-        "arnav chandak, my school friend and classmate, is someone i really look up to. he is the reason i am on twitter, and twitter is where i actually explored ai from the inside.",
-        "my friend atharva is another ambitious person in my circle who keeps that energy around. Grocer got me into the Swiggy Builder Club.",
+        "my friends Devang (Shiva) and Ashmit showed me there is a whole other side of ai beyond a chat box.",
+        "Arnav Chandak, my school friend and classmate, is someone i really look up to. he is the reason i am on twitter, and twitter is where i actually explored ai from the inside.",
+        "my friend Atharva is another ambitious person in my circle who keeps that energy around. Grocer got me into the Swiggy Builder Club.",
       ],
     },
     {
@@ -26,8 +26,8 @@ export default {
     {
       heading: "outside the laptop",
       bullets: [
-        "singapore (jan 2026 · solo): felt completely different from my first singapore trip in july 2024, which was my first time abroad.",
-        "dubai & abu dhabi (sep 2025, sep 5 onwards): taught me fast that if you really think you're rich, just visit dubai and the uae. bought an iphone 16 pro in abu dhabi and still kind of regret not getting a macbook instead.",
+        "Singapore (jan 2026 · solo): felt completely different from my first Singapore trip in july 2024, which was my first time abroad.",
+        "dubai & abu dhabi (sep 2025, sep 5 onwards): taught me fast that if you really think you're rich, just visit dubai and the UAE. bought an iphone 16 pro in abu dhabi and still kind of regret not getting a macbook instead.",
       ],
     },
   ],

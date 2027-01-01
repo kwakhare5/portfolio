@@ -62,7 +62,7 @@ export const builds = [
     liveUrl: "https://latchh.vercel.app/",
     githubUrl: "https://github.com/kwakhare5/Latch",
     stack: ["python", "fastapi", "postgresql", "next.js", "gemini", "Swiggy Dineout MCP"],
-    why: "Swiggy Dineout lets ai agents double-book if a request retries, and has no way to list past bookings if you lose the order ID. Latch sits in front to make every booking safe and traceable.",
+    why: "Swiggy Dineout lets ai agents double-book if a request retries, and has no way to list past bookings if you lose the order id. Latch sits in front to make every booking safe and traceable.",
     whatItDoes: [
       "blocks double-taps and retries so one request makes at most one booking.",
       "saves every booking attempt and receipt in a permanent history.",
