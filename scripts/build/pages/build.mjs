@@ -29,6 +29,13 @@ export function renderBuildPage(project) {
           </a>`
     : "";
 
+  const storyPost = DATA.posts.find((p) => !p.comingSoon && p.related?.some((r) => r.href === `/builds/${project.slug}`));
+  const storyLink = storyPost
+    ? `<a href="/writing/${esc(storyPost.slug)}" class="action-link touch-hit focus-ring">
+            <span class="link-rule">story</span>
+          </a>`
+    : "";
+
   const exampleLine = project.example
     ? `<p class="build-example">${esc(project.example)}</p>`
     : "";
@@ -55,6 +62,7 @@ export function renderBuildPage(project) {
         <div class="build-actions">
           ${liveLink}
           ${githubLink}
+          ${storyLink}
         </div>
       </header>
 

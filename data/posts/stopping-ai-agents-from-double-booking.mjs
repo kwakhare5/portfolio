@@ -19,4 +19,8 @@ export default {
       ],
     },
   ],
+  related: [
+    { label: "Latch", href: "/builds/latch" },
+    { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
+  ],
 };

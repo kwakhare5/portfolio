@@ -1,9 +1,12 @@
 import { DATA } from "../../../data/resume.mjs";
 import { escapeHtml as esc } from "../../profile-readme.mjs";
+import { linkifyProse } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
 export function renderNowPage() {
-  const linesMarkup = DATA.now.lines.map((line) => `<p>${esc(line)}</p>`).join("\n            ");
+  const bulletsMarkup = DATA.now.lines
+    .map((line) => `<li>${linkifyProse(line)}</li>`)
+    .join("\n            ");
 
   const body = `<main class="stack-sub">
       ${renderTopbar("/now")}
@@ -22,9 +25,9 @@ export function renderNowPage() {
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>what i'm doing</span>
           </h2>
-          <div class="prose-stack text-body">
-            ${linesMarkup}
-          </div>
+          <ul class="build-list text-body">
+            ${bulletsMarkup}
+          </ul>
         </section>
 
         <section class="section-block">
@@ -37,6 +40,7 @@ export function renderNowPage() {
             <a href="/goals" class="link-rule focus-ring link-blue">goals</a>
             <a href="/writing" class="link-rule focus-ring link-blue">writing</a>
             <a href="/places" class="link-rule focus-ring link-blue">places</a>
+            <a href="/collection" class="link-rule focus-ring link-blue">collection</a>
           </div>
         </section>
       </div>

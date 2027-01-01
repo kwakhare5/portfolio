@@ -51,20 +51,35 @@ export function renderPostPage(post) {
   const sectionsMarkup = post.sections
     .map((sec, idx) => {
       const color = colors[idx % colors.length];
-      const paras = sec.paragraphs
+      const paras = (sec.paragraphs || [])
         .map((p) => `<p>${linkifyProse(p)}</p>`)
         .join("\n            ");
+      const bullets = sec.bullets?.length
+        ? `\n            <ul class="build-list text-body">\n              ${sec.bullets.map((b) => `<li>${linkifyProse(b)}</li>`).join("\n              ")}\n            </ul>`
+        : "";
       return `<section class="section-block">
           <h2 class="section-heading section-heading--${color}">
             <span class="heading-hash" aria-hidden="true">#</span>
             <span>${esc(sec.heading)}</span>
           </h2>
           <div class="prose-stack text-body">
-            ${paras}
+            ${paras}${bullets}
           </div>
         </section>`;
     })
     .join("\n\n        ");
+
+  const relatedMarkup = post.related?.length
+    ? `\n\n        <section class="section-block">
+          <h2 class="section-heading section-heading--purple">
+            <span class="heading-hash" aria-hidden="true">#</span>
+            <span>related</span>
+          </h2>
+          <div class="inline-links">
+            ${post.related.map((item) => `<a href="${esc(item.href)}" class="link-rule focus-ring link-blue">${esc(item.label)}</a>`).join("\n            ")}
+          </div>
+        </section>`
+    : "";
 
   const body = `<main class="stack-sub">
       ${renderTopbar(`/writing/${post.slug}`, { backHref: "/writing", backLabel: "back to writing" })}
@@ -76,7 +91,7 @@ export function renderPostPage(post) {
       </header>
 
       <div class="stack-main section-gap-top">
-        ${sectionsMarkup}
+        ${sectionsMarkup}${relatedMarkup}
       </div>
 
       ${renderFooter("section-gap-top")}

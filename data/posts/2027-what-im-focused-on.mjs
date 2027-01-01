@@ -8,8 +8,11 @@ export default {
       heading: "what matters this year",
       paragraphs: [
         "i don't want a huge list of resolutions i'll forget by february. this year comes down to a few things i actually care about.",
-        "i want to land an AI Engineer role or paid internship at an ai startup (yc-backed teams included), or hit my first real revenue from something i shipped myself.",
-        "i also want to write more and share what i'm building on x and github instead of keeping half-finished things in my head. and i want to travel to 2 or 3 new places so my whole year isn't just staring at a screen.",
+      ],
+      bullets: [
+        "land an AI Engineer role or paid internship at an ai startup (yc-backed teams included), or hit my first real revenue from something i shipped.",
+        "write more and share what i'm building on x and github instead of keeping half-finished things in my head.",
+        "travel to 2 or 3 new places so my whole year isn't just staring at a screen.",
       ],
     },
     {
@@ -18,5 +21,10 @@ export default {
         "i learn best by building things, breaking them, and figuring out why. this year i'm going deeper on what sits underneath my projects: apis, auth, databases, and debugging.",
       ],
     },
+  ],
+  related: [
+    { label: "goals", href: "/goals" },
+    { label: "now", href: "/now" },
+    { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
   ],
 };

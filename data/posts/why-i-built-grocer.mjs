@@ -19,4 +19,9 @@ export default {
       ],
     },
   ],
+  related: [
+    { label: "Grocer", href: "/builds/grocer" },
+    { label: "Git for Prompts", href: "/builds/git-for-prompts" },
+    { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
+  ],
 };

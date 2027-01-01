@@ -10,11 +10,14 @@ export function renderPlacesPage() {
   const countryGroups = DATA.places
     .map((group) => {
       const stopsMarkup = group.stops
-        .map(
-          (stop) => `<li class="place-stop">
-              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}
-            </li>`,
-        )
+        .map((stop) => {
+          const linkMarkup = stop.link
+            ? ` (<a href="${esc(stop.link.href)}" class="link-rule focus-ring link-blue">${esc(stop.link.label)}</a>)`
+            : "";
+          return `<li class="place-stop">
+              <span class="place-stop-name">${esc(stop.name)}</span> · ${esc(stop.note)}${linkMarkup}
+            </li>`;
+        })
         .join("\n            ");
 
       const groupPhotos = group.showPhotosFor
