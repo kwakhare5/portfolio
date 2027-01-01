@@ -10,7 +10,7 @@ export default {
         "i started taking ai seriously in april 2026. before that, ai to me mostly just meant chatgpt.",
         "my friends devang (shiva) and ashmit showed me there is a whole other side of ai beyond a chat box.",
         "arnav chandak, my school friend and classmate, is someone i really look up to. he is the reason i am on twitter, and twitter is where i actually explored ai from the inside.",
-        "my friend atharva is another ambitious person in my circle who keeps that energy around. from there i just started shipping things instead of staying stuck in tutorials. Grocer got me into the Swiggy Builder Club, and that pushed me to keep going deeper.",
+        "my friend atharva is another ambitious person in my circle who keeps that energy around. Grocer got me into the Swiggy Builder Club.",
       ],
     },
     {

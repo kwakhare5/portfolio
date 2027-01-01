@@ -16,9 +16,7 @@ export const SITE = {
     city: "pune, india",
     updated: "jan 2027",
     lines: [
-      "building real ai tools and learning the engineering underneath them (apis, auth, databases, debugging).",
-      "looking for an AI Engineer role or paid internship at an ai startup (including yc-backed teams).",
-      "writing short honest posts about what i build, break, and learn.",
+      "looking for an AI Engineer role or paid internship at an ai startup.",
     ],
   },
   contact: {

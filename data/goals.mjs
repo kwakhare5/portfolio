@@ -7,7 +7,7 @@ export const goals = {
       title: "land an AI Engineer role or paid internship at an ai startup",
       current: 0,
       target: 1,
-      note: "including yc-backed teams, or hit first real product revenue.",
+      note: "or hit first real product revenue.",
     },
     {
       title: "travel to 2 to 3 new countries or places",
@@ -24,7 +24,7 @@ export const goals = {
       title: "grow audience and share builds in public on x and github",
       current: 0,
       target: 1,
-      note: "posting progress, tradeoffs, and demos as i ship.",
+      note: "sharing what i build.",
     },
   ],
   recap2026: {
