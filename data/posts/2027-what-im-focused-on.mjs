@@ -23,8 +23,8 @@ export default {
     },
   ],
   related: [
-    { label: "life · goals", href: "/life#goals" },
-    { label: "life · now", href: "/life#now" },
+    { label: "me · goals", href: "/me#goals" },
+    { label: "me · now", href: "/me#now" },
     { label: "what i built in 2026", href: "/writing/what-i-built-in-2026" },
   ],
 };

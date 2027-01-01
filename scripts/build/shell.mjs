@@ -49,7 +49,7 @@ const TOP_NAV_LINKS = [
   { href: "/", label: "home" },
   { href: "/writing", label: "writing" },
   { href: "/places", label: "places" },
-  { href: "/life", label: "life" },
+  { href: "/me", label: "me" },
 ];
 
 export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "back", showClock = false } = {}) {

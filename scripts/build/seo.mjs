@@ -12,7 +12,7 @@ export function renderSitemapXml() {
     "/writing",
     ...DATA.posts.filter((post) => !post.comingSoon).map((post) => `/writing/${post.slug}`),
     "/places",
-    "/life",
+    "/me",
     ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
   ];
 

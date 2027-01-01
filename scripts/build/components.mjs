@@ -23,7 +23,7 @@ export function linkifyProse(text, { includePages = false } = {}) {
       ? [
           { label: "places", href: "/places", external: false },
           { label: "writing", href: "/writing", external: false },
-          { label: "goals", href: "/life#goals", external: false },
+          { label: "goals", href: "/me#goals", external: false },
         ]
       : []),
   ].sort((a, b) => b.label.length - a.label.length);

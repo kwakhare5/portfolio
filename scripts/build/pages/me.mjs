@@ -3,7 +3,7 @@ import { escapeHtml as esc } from "../../profile-readme.mjs";
 import { linkifyProse, renderCollectionList } from "../components.mjs";
 import { renderDocument, renderFooter, renderTopbar } from "../shell.mjs";
 
-export function renderLifePage() {
+export function renderMePage() {
   const nowBullets = DATA.now.lines
     .map((line) => `<li>${linkifyProse(line)}</li>`)
     .join("\n            ");
@@ -63,11 +63,11 @@ export function renderLifePage() {
     .join("\n\n        ");
 
   const body = `<main class="stack-sub">
-      ${renderTopbar("/life")}
+      ${renderTopbar("/me")}
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
-          <h1 class="subpage-h1">life</h1>
+          <h1 class="subpage-h1">me</h1>
           <span class="text-muted">updated ${esc(DATA.now.updated)}</span>
         </div>
         <p class="text-body">what i'm doing now, my ${year} goals, and things i like.</p>
@@ -116,9 +116,9 @@ export function renderLifePage() {
     </main>`;
 
   return renderDocument({
-    title: `life | ${DATA.name}`,
+    title: `me | ${DATA.name}`,
     description: `what ${DATA.name} is doing now, ${year} goals, and collection.`,
-    canonicalPath: "/life",
+    canonicalPath: "/me",
     body,
   });
 }

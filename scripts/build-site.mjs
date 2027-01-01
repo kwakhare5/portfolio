@@ -7,7 +7,7 @@ import { renderHomePage } from "./build/pages/home.mjs";
 import { renderBuildPage } from "./build/pages/build.mjs";
 import { renderPostPage, renderWritingPage } from "./build/pages/writing.mjs";
 import { renderPlacesPage } from "./build/pages/places.mjs";
-import { renderLifePage } from "./build/pages/life.mjs";
+import { renderMePage } from "./build/pages/me.mjs";
 import { renderNotFoundPage } from "./build/pages/not-found.mjs";
 import { renderRobotsTxt, renderSitemapXml } from "./build/seo.mjs";
 
@@ -38,7 +38,7 @@ export function buildAllOutputs() {
     }
   }
   outputs.set("places.html", renderPlacesPage());
-  outputs.set("life.html", renderLifePage());
+  outputs.set("me.html", renderMePage());
   outputs.set("404.html", renderNotFoundPage());
   for (const project of DATA.featuredProjects) {
     outputs.set(`builds/${project.slug}.html`, renderBuildPage(project));
