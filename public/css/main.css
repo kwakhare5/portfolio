@@ -1481,32 +1481,6 @@ section[id] {
   gap: 4px 12px;
 }
 
-.goal-progress {
-  width: 100%;
-  height: 4px;
-  margin-bottom: 4px;
-  appearance: none;
-  border: 0;
-  border-radius: 9999px;
-  background-color: var(--border);
-  overflow: hidden;
-}
-
-.goal-progress::-webkit-progress-bar {
-  background-color: var(--border);
-  border-radius: 9999px;
-}
-
-.goal-progress::-webkit-progress-value {
-  background-color: var(--notion-terracotta-text);
-  border-radius: 9999px;
-}
-
-.goal-progress::-moz-progress-bar {
-  background-color: var(--notion-terracotta-text);
-  border-radius: 9999px;
-}
-
 .goal-row {
   display: flex;
   flex-direction: column;
@@ -1516,26 +1490,42 @@ section[id] {
 .goal-head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .goal-label {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
 }
 
-.goal-check {
+.goal-dot {
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--muted-foreground);
+  border-radius: 9999px;
+  border: 1px solid var(--rule);
+  transform: translateY(-1px);
+}
+
+.goal-dot--done {
+  border-color: var(--hm-dot);
+  background-color: var(--hm-dot);
+}
+
+.goal-dots {
+  display: block;
 }
 
 .goal-title {
   color: var(--foreground);
   font-weight: 500;
+}
+
+.goal-title--done {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
 }
 
 .goal-count {

@@ -141,6 +141,7 @@ export function renderDocument({
   <meta name="twitter:image" content="${esc(ogImageUrl)}" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
+  <link rel="alternate" type="application/rss+xml" title="${esc(SITE_NAME)} · writing" href="/rss.xml" />
   <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />${jsonLdTag}
   <script>${THEME_INIT_SCRIPT}</script>
   <link rel="stylesheet" href="/css/main.css" />

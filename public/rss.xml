@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Karan Wakhare · writing</title>
+    <link>https://karan30.vercel.app/writing</link>
+    <description>short honest posts by Karan Wakhare</description>
+    <item>
+      <title>2027: what i'm focused on</title>
+      <link>https://karan30.vercel.app/writing/2027-what-im-focused-on</link>
+      <guid>https://karan30.vercel.app/writing/2027-what-im-focused-on</guid>
+      <description>keeping it simple this year.</description>
+      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>what i built in 2026</title>
+      <link>https://karan30.vercel.app/writing/what-i-built-in-2026</link>
+      <guid>https://karan30.vercel.app/writing/what-i-built-in-2026</guid>
+      <description>taking ai seriously in april, the friends who got me here, and five live builds.</description>
+      <pubDate>Wed, 30 Dec 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>why i built Grocer</title>
+      <link>https://karan30.vercel.app/writing/why-i-built-grocer</link>
+      <guid>https://karan30.vercel.app/writing/why-i-built-grocer</guid>
+      <description>too many taps just to buy milk and bread.</description>
+      <pubDate>Wed, 11 Nov 2026 18:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>stopping ai agents from double-booking</title>
+      <link>https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking</link>
+      <guid>https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking</guid>
+      <description>why i put Latch in front of Swiggy Dineout MCP.</description>
+      <pubDate>Fri, 23 Oct 2026 18:30:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

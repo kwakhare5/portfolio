@@ -27,10 +27,11 @@ export function renderMePage() {
   const goalRows = resolvedGoals
     .map((item) => {
       const done = item.current >= item.target;
-      const check = done ? "[x]" : "[ ]";
+      const dotClass = done ? "goal-dot goal-dot--done" : "goal-dot";
       return `<li class="goal-row">
             <div class="goal-head">
-              <span class="goal-label"><span class="goal-check" aria-hidden="true">${check}</span><span class="goal-title">${esc(item.title)}</span></span>
+              <span class="goal-label"><span class="${dotClass}" aria-hidden="true"></span><span class="goal-title${done ? " goal-title--done" : ""}">${esc(item.title)}</span></span>
+              <span aria-hidden="true" class="row-dots goal-dots"></span>
               <span class="goal-count">${item.current}/${item.target}</span>
             </div>
             <p class="goal-note">${linkifyProse(item.note, { includePages: true })}</p>
@@ -100,7 +101,6 @@ export function renderMePage() {
             </h2>
             <span class="goal-count" data-year-countdown="${year}"></span>
           </div>
-          <progress class="goal-progress" value="${completedCount}" max="${resolvedGoals.length}" aria-label="${year} goals completed"></progress>
           <ul class="plain-list">
             ${goalRows}
           </ul>

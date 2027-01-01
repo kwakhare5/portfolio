@@ -9,7 +9,7 @@ import { renderPostPage, renderWritingPage } from "./build/pages/writing.mjs";
 import { renderPlacesPage } from "./build/pages/places.mjs";
 import { renderMePage } from "./build/pages/me.mjs";
 import { renderNotFoundPage } from "./build/pages/not-found.mjs";
-import { renderRobotsTxt, renderSitemapXml } from "./build/seo.mjs";
+import { renderRobotsTxt, renderRssXml, renderSitemapXml } from "./build/seo.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +45,7 @@ export function buildAllOutputs() {
   }
   outputs.set("robots.txt", renderRobotsTxt());
   outputs.set("sitemap.xml", renderSitemapXml());
+  outputs.set("rss.xml", renderRssXml());
   return outputs;
 }
 

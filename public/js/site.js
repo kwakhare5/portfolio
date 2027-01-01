@@ -139,8 +139,47 @@ function initYearCountdown() {
   }
 }
 
+function initKeyboardNav() {
+  const routes = {
+    h: "/",
+    w: "/writing",
+    p: "/places",
+    m: "/me",
+  };
+
+  let armed = false;
+  let timerId = null;
+
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || event.target?.isContentEditable) return;
+    if (document.body.classList.contains("lightbox-open")) return;
+
+    const key = event.key.toLowerCase();
+    if (armed && routes[key]) {
+      window.location.href = routes[key];
+      armed = false;
+      if (timerId !== null) window.clearTimeout(timerId);
+      return;
+    }
+
+    if (key === "g") {
+      armed = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+      timerId = window.setTimeout(() => {
+        armed = false;
+        timerId = null;
+      }, 1000);
+    } else {
+      armed = false;
+    }
+  });
+}
+
 initThemeToggle();
 initLocalClock();
 initCopyEmail();
 initFooterYear();
 initYearCountdown();
+initKeyboardNav();
