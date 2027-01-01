@@ -9,12 +9,10 @@ export function renderSitemapXml() {
   const lastMod = new Date().toISOString().slice(0, 10);
   const urls = [
     "",
-    "/goals",
     "/writing",
     ...DATA.posts.filter((post) => !post.comingSoon).map((post) => `/writing/${post.slug}`),
     "/places",
-    "/collection",
-    "/now",
+    "/life",
     ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
   ];
 

@@ -6,7 +6,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/artifacts", "destination": "/places", "permanent": true }
+    { "source": "/artifacts", "destination": "/places", "permanent": true },
+    { "source": "/goals", "destination": "/life#goals", "permanent": true },
+    { "source": "/collection", "destination": "/life#collection", "permanent": true },
+    { "source": "/now", "destination": "/life#now", "permanent": true }
   ],
   "headers": [
     {

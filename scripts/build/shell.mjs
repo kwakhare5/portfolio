@@ -48,10 +48,8 @@ export function renderModeToggle() {
 const TOP_NAV_LINKS = [
   { href: "/", label: "home" },
   { href: "/writing", label: "writing" },
-  { href: "/goals", label: "goals" },
   { href: "/places", label: "places" },
-  { href: "/collection", label: "collection" },
-  { href: "/now", label: "now" },
+  { href: "/life", label: "life" },
 ];
 
 export function renderTopbar(currentPath = "/", { backHref = "/", backLabel = "back", showClock = false } = {}) {

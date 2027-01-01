@@ -33,7 +33,7 @@ export default {
   ],
   related: [
     { label: "places", href: "/places" },
-    { label: "goals", href: "/goals" },
+    { label: "life · goals", href: "/life#goals" },
     { label: "why i built Grocer", href: "/writing/why-i-built-grocer" },
   ],
 };

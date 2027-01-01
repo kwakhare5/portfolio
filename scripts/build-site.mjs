@@ -5,11 +5,9 @@ import { DATA } from "../data/resume.mjs";
 import { THEME_INIT_HASH } from "./build/shell.mjs";
 import { renderHomePage } from "./build/pages/home.mjs";
 import { renderBuildPage } from "./build/pages/build.mjs";
-import { renderGoalsPage } from "./build/pages/goals.mjs";
 import { renderPostPage, renderWritingPage } from "./build/pages/writing.mjs";
 import { renderPlacesPage } from "./build/pages/places.mjs";
-import { renderCollectionPage } from "./build/pages/collection.mjs";
-import { renderNowPage } from "./build/pages/now.mjs";
+import { renderLifePage } from "./build/pages/life.mjs";
 import { renderNotFoundPage } from "./build/pages/not-found.mjs";
 import { renderRobotsTxt, renderSitemapXml } from "./build/seo.mjs";
 
@@ -33,7 +31,6 @@ export function buildAllOutputs() {
   const outputs = new Map();
   outputs.set("css/main.css", buildStylesheet());
   outputs.set("index.html", renderHomePage());
-  outputs.set("goals.html", renderGoalsPage());
   outputs.set("writing.html", renderWritingPage());
   for (const post of DATA.posts) {
     if (!post.comingSoon) {
@@ -41,8 +38,7 @@ export function buildAllOutputs() {
     }
   }
   outputs.set("places.html", renderPlacesPage());
-  outputs.set("collection.html", renderCollectionPage());
-  outputs.set("now.html", renderNowPage());
+  outputs.set("life.html", renderLifePage());
   outputs.set("404.html", renderNotFoundPage());
   for (const project of DATA.featuredProjects) {
     outputs.set(`builds/${project.slug}.html`, renderBuildPage(project));

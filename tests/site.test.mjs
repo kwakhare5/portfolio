@@ -84,12 +84,13 @@ describe("static site build & integrity", () => {
     const home = fs.readFileSync(path.join(PUBLIC_DIR, "index.html"), "utf-8");
     assert.equal(/artifacts/i.test(home), false, "index.html must not contain artifacts");
     assert.ok(sitemap.includes(`<loc>${DATA.url}</loc>`));
-    assert.ok(sitemap.includes(`<loc>${DATA.url}/goals</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/writing</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/places</loc>`));
-    assert.ok(sitemap.includes(`<loc>${DATA.url}/collection</loc>`));
-    assert.ok(sitemap.includes(`<loc>${DATA.url}/now</loc>`));
+    assert.ok(sitemap.includes(`<loc>${DATA.url}/life</loc>`));
     assert.equal(sitemap.includes("/artifacts"), false, "sitemap must not include /artifacts");
+    assert.equal(sitemap.includes("/goals"), false, "sitemap must not include /goals");
+    assert.equal(sitemap.includes("/collection"), false, "sitemap must not include /collection");
+    assert.equal(sitemap.includes("/now"), false, "sitemap must not include /now");
     for (const post of DATA.posts.filter((p) => !p.comingSoon)) {
       assert.ok(sitemap.includes(`<loc>${DATA.url}/writing/${post.slug}</loc>`));
     }
