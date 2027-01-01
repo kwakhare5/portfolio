@@ -27,7 +27,7 @@ export default {
       heading: "outside the laptop",
       bullets: [
         "Singapore (jan 2026 · solo): felt completely different from my first Singapore trip in july 2024, which was my first time abroad.",
-        "dubai & abu dhabi (sep 2025, sep 5 onwards): taught me fast that if you really think you're rich, just visit dubai and the UAE. bought an iphone 16 pro in abu dhabi and still kind of regret not getting a macbook instead.",
+        "Dubai & Abu Dhabi (sep 2025, sep 5 onwards): taught me fast that if you really think you're rich, just visit Dubai and the UAE. bought an iphone 16 pro in Abu Dhabi and still kind of regret not getting a macbook instead.",
       ],
     },
   ],
