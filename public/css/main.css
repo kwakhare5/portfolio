@@ -326,15 +326,6 @@ section[id] {
   white-space: nowrap;
 }
 
-@media (min-width: 1080px) {
-  .back-gutter {
-    position: absolute;
-    right: calc(100% + 28px);
-    top: 50%;
-    transform: translateY(-50%);
-  }
-}
-
 .nav-current {
   display: inline-flex;
   align-items: center;
