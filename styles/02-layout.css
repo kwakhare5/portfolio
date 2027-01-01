@@ -93,17 +93,6 @@
   color: var(--foreground);
 }
 
-.link-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted-foreground);
-}
-
-.link-back:hover {
-  color: var(--foreground);
-}
-
 .link-blue {
   display: inline-flex;
   align-items: center;

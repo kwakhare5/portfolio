@@ -53,7 +53,7 @@ export const places = [
     story: [
       "this was my first time outside india, and it changed how i look at things.",
       "seeing how clean, fast, and open the world outside india is gave me the dream of moving abroad one day.",
-      "the full story is a long one — i'm saving it for \"how singapore changed my thinking\" in writing.",
+      "the full story is a long one. i'm saving it for \"how singapore changed my thinking\" in writing.",
     ],
     stops: [
       { name: "singapore", note: "first international trip." },

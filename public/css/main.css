@@ -299,17 +299,6 @@ section[id] {
   color: var(--foreground);
 }
 
-.link-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted-foreground);
-}
-
-.link-back:hover {
-  color: var(--foreground);
-}
-
 .link-blue {
   display: inline-flex;
   align-items: center;
@@ -1607,12 +1596,6 @@ section[id] {
   .place-card-thumbs:hover .place-card-img {
     transform: scale(1.03);
   }
-}
-
-.place-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
 .place-stops {
