@@ -175,15 +175,30 @@
 
 .place-card-thumbs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 140px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  max-width: 340px;
   margin-top: 6px;
 }
 
-.place-card-img {
-  width: 100%;
+.place-card-frame {
+  display: block;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.place-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .place-card-thumbs:hover .place-card-img {
+    transform: scale(1.03);
+  }
 }
 
 .place-group {

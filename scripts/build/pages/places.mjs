@@ -13,12 +13,12 @@ export function renderPlacesPage() {
         : [];
       const previews = tripPhotos.slice(0, 2);
       const thumbsMarkup = previews.length
-        ? `\n          <div class="place-card-thumbs">\n            ${previews
+        ? `\n          <a href="/places/${esc(trip.slug)}" class="place-card-thumbs focus-ring" aria-label="view ${esc(trip.title)} photos">\n            ${previews
             .map(
               (photo, idx) =>
-                `<img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" class="place-card-img" />`,
+                `<span class="place-card-frame"><img src="${esc(photo.thumbUrl)}" alt="${esc(photo.caption)}" width="${photo.thumbWidth}" height="${photo.thumbHeight}" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async" class="place-card-img" /></span>`,
             )
-            .join("\n            ")}\n          </div>`
+            .join("\n            ")}\n          </a>`
         : "";
 
       return `<article class="place-card">
