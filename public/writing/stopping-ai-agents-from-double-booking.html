@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>stopping ai agents from double-booking | Karan Wakhare</title>
-  <meta name="description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <meta name="description" content="why i put Latch in front of Swiggy Dineout MCP." />
   <link rel="canonical" href="https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
   <meta name="theme-color" content="#fdfdfc" />
   <meta property="og:title" content="stopping ai agents from double-booking | Karan Wakhare" />
-  <meta property="og:description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <meta property="og:description" content="why i put Latch in front of Swiggy Dineout MCP." />
   <meta property="og:url" content="https://karan30.vercel.app/writing/stopping-ai-agents-from-double-booking" />
   <meta property="og:site_name" content="Karan Wakhare" />
   <meta property="og:locale" content="en_US" />
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="stopping ai agents from double-booking | Karan Wakhare" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="stopping ai agents from double-booking | Karan Wakhare" />
-  <meta name="twitter:description" content="why i built Latch in front of Swiggy Dineout MCP." />
+  <meta name="twitter:description" content="why i put Latch in front of Swiggy Dineout MCP." />
   <meta name="twitter:image" content="https://karan30.vercel.app/me-og.png" />
   <meta name="twitter:creator" content="@kwakhare5" />
   <meta name="twitter:site" content="@kwakhare5" />
@@ -63,7 +63,7 @@
       <header class="subpage-header header-gap-top">
         <h1 class="subpage-h1">stopping ai agents from double-booking</h1>
         <p class="post-date">oct 24, 2026</p>
-        <p class="text-body">why i built Latch in front of Swiggy Dineout MCP.</p>
+        <p class="text-body">why i put Latch in front of Swiggy Dineout MCP.</p>
       </header>
 
       <div class="stack-main section-gap-top">
@@ -73,8 +73,8 @@
             <span>the problem</span>
           </h2>
           <div class="prose-stack text-body">
-            <p>ai agents retry when a network call is slow. with real actions like booking a table, a blind retry turns into a double-booking.</p>
-            <p>Swiggy Dineout also had no way to list past bookings if you lost the order id.</p>
+            <p>when a network call is slow, ai agents just retry. fine for reading data, bad for booking a table.</p>
+            <p>Swiggy Dineout also had no way to list past bookings if you lost the order id, so a retry could quietly book twice.</p>
           </div>
         </section>
 
@@ -85,7 +85,7 @@
           </h2>
           <div class="prose-stack text-body">
             <p><a href="/builds/latch" class="link-rule focus-ring link-prose">Latch</a> saves every booking attempt to postgres before calling Swiggy.</p>
-            <p>if a request times out or crashes, it marks the booking as unclear and never retries it blindly. both buttons and ai chat go through the same safety layer.</p>
+            <p>if a request times out or crashes, it marks it as unclear and refuses to retry blindly. buttons and ai chat both go through that same safety layer.</p>
           </div>
         </section>
       </div>
