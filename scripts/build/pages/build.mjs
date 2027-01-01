@@ -67,13 +67,7 @@ export function renderBuildPage(project) {
       </header>
 
       <div class="stack-main section-gap-top">
-        <section class="section-block">
-          <h2 class="section-heading section-heading--terracotta">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>why</span>
-          </h2>
-          <p class="text-body">${esc(project.why)}</p>
-        </section>${whatItDoesSection}
+        <p class="text-body">${esc(project.why)}</p>${whatItDoesSection}
 
         <section class="section-block">
           <h2 class="section-heading section-heading--green">

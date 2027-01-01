@@ -36,10 +36,10 @@ export function renderPlacesPage() {
 
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
-          <h1 class="subpage-h1">places</h1>
+          <h1 class="subpage-h1">places i've been</h1>
           <span class="text-muted tabular-nums">${countryCount} countries · ${DATA.photos.length} photos</span>
         </div>
-        <p class="text-body">places i've been. tap any trip for the story and photos.</p>
+        <p class="text-body">tap any trip for the story and photos.</p>
       </header>
 
       <div class="place-index section-gap-top">
@@ -107,25 +107,12 @@ export function renderPlacePage(trip) {
       </header>
 
       <div class="stack-main section-gap-top">
-        <section class="section-block">
-          <h2 class="section-heading section-heading--terracotta">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>story</span>
-          </h2>
-          <div class="prose-stack text-body">
-            ${storyMarkup}
-          </div>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-heading section-heading--green">
-            <span class="heading-hash" aria-hidden="true">#</span>
-            <span>stops</span>
-          </h2>
+        <div class="prose-stack text-body">
+          ${storyMarkup}
           <ul class="place-stops">
             ${stopsMarkup}
           </ul>
-        </section>${photosSection}${relatedMarkup}
+        </div>${photosSection}${relatedMarkup}
       </div>${lightboxMarkup}
 
       ${renderFooter("section-gap-top")}
