@@ -57,7 +57,11 @@ function renderFooter(extraClass = "") {
   const year = new Date().getFullYear();
   const cls = extraClass ? `site-footer ${extraClass}` : "site-footer";
   return `<footer class="${cls}">
-      © <span data-footer-year>${year}</span> ${esc(DATA.name)}
+      <span>© <span data-footer-year>${year}</span> ${esc(DATA.name)}</span>
+      <nav class="footer-links" aria-label="more pages">
+        <a href="/collection" class="link-rule focus-ring">collection</a>
+        <a href="/now" class="link-rule focus-ring">now</a>
+      </nav>
     </footer>`;
 }
 
@@ -242,8 +246,6 @@ function renderHomePage() {
             <a href="/writing" class="link-rule focus-ring touch-hit link-nav">writing</a>
             <a href="/goals" class="link-rule focus-ring touch-hit link-nav">goals</a>
             <a href="/places" class="link-rule focus-ring touch-hit link-nav">places</a>
-            <a href="/collection" class="link-rule focus-ring touch-hit link-nav">collection</a>
-            <a href="/now" class="link-rule focus-ring touch-hit link-nav">now</a>
           </nav>
           <div class="topbar-right">
             <span class="local-clock">
@@ -267,11 +269,8 @@ function renderHomePage() {
 
           <div class="prose-stack text-body">
             <p>
-              ${esc(lead)}. i'm an AI Engineer in pune building practical ai tools like ${featuredLink}, which got me into the
+              ${esc(lead)} like ${featuredLink}, which got me into the
               <a href="${esc(clubUrl)}" target="_blank" rel="noopener noreferrer" class="brand-inline link-rule focus-ring link-prose"><img src="/icons/swiggy.svg" alt="" width="16" height="16" class="brand-icon" />${esc(clubName)}</a>.
-            </p>
-            <p>
-              outside builds, i keep my <a href="/goals" class="link-rule focus-ring link-prose">2027 goals</a>, <a href="/writing" class="link-rule focus-ring link-prose">notes</a>, and <a href="/now" class="link-rule focus-ring link-prose">what i'm doing now</a> here.
             </p>
             <p class="socials-line">
               <span>find me on</span>
