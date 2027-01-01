@@ -11,8 +11,6 @@ export const DATA = {
     clubName: "Swiggy Builder Club",
     clubUrl: "https://mcp.swiggy.com/builders/",
   },
-  artifactsDescription:
-    "photos from my trips to dubai, singapore, abu dhabi, udaipur, and pune.",
   avatarUrl: "/me-avatar.webp",
 
   now: {
@@ -21,7 +19,7 @@ export const DATA = {
     lines: [
       "building practical ai tools that solve problems i actually hit.",
       "focusing on either landing a strong AI Engineer role or getting my first real product revenue.",
-      "writing short honest notes about what i build, break, and learn.",
+      "writing short honest posts about what i build, break, and learn.",
     ],
   },
 
@@ -38,13 +36,13 @@ export const DATA = {
         title: "travel to 2 to 3 new countries or places",
         current: 0,
         target: 3,
-        note: "see where i have been on /places.",
+        note: "see where i have been on places.",
       },
       {
-        title: "write and publish essays regularly",
+        title: "write and publish posts regularly",
         current: 4,
         target: 12,
-        note: "4 starter notes live on /writing.",
+        note: "4 posts live in writing.",
       },
       {
         title: "grow audience and share builds in public on x and github",

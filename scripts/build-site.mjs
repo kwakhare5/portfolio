@@ -84,13 +84,8 @@ function renderProjectRow(project) {
         </div>`;
 }
 
-function renderPhotoGrid(photos, variant) {
-  const preview = variant === "preview";
-  const previewCount = 4;
-  const gridPhotos = preview ? photos.slice(0, previewCount) : photos;
-  const gridClass = preview ? "photo-grid photo-grid--preview" : "photo-grid photo-grid--gallery";
-
-  const cards = gridPhotos
+function renderPhotoGrid(photos) {
+  const cards = photos
     .map(
       (photo, index) => `<figure>
           <button type="button" data-photo-trigger data-photo-index="${index}" data-full-src="${esc(photo.url)}" data-caption="${esc(photo.caption)}" class="photo-btn focus-ring">
@@ -105,23 +100,14 @@ function renderPhotoGrid(photos, variant) {
     )
     .join("\n        ");
 
-  const moreRow = preview
-    ? `\n      <div class="photo-more-row">
-        <span>showing ${previewCount} of ${photos.length} photos</span>
-        <a href="/places" class="link-rule focus-ring touch-hit link-blue">
-          <span>see all ${photos.length} photos</span>
-        </a>
-      </div>`
-    : "";
-
   const lightboxPhotosJson = esc(
     JSON.stringify(photos.map((p) => ({ url: p.url, caption: p.caption }))),
   );
 
   return `<div class="photo-section">
-      <div class="${gridClass}">
+      <div class="photo-grid photo-grid--gallery">
         ${cards}
-      </div>${moreRow}
+      </div>
       <div hidden role="dialog" aria-modal="true" aria-label="enlarged photo preview" data-lightbox data-photos="${lightboxPhotosJson}" class="lightbox lightbox-backdrop">
         <div class="lightbox-topbar">
           <span data-lightbox-counter class="lightbox-counter">1 / ${photos.length}</span>
@@ -310,16 +296,7 @@ function renderHomePage() {
         </div>
       </section>
 
-      <!-- 4. Artifacts -->
-      <section id="artifacts" class="section-block">
-        <h2 class="section-heading section-heading--purple">
-          <span class="heading-hash" aria-hidden="true">#</span>
-          <span>artifacts<sup class="heading-sup">${DATA.photos.length}</sup></span>
-        </h2>
-        ${renderPhotoGrid(DATA.photos, "preview")}
-      </section>
-
-      <!-- 5. Footer -->
+      <!-- 4. Footer -->
       ${renderFooter()}
     </main>`;
 
@@ -348,45 +325,8 @@ function renderHomePage() {
     description: SITE_DESCRIPTION,
     canonicalPath: "/",
     body,
-    scripts: ["/js/heatmap.js", "/js/lightbox.js"],
+    scripts: ["/js/heatmap.js"],
     jsonLd: structuredData,
-  });
-}
-
-function renderArtifactsPage() {
-  const description = DATA.artifactsDescription;
-  const title = `artifacts | ${DATA.name}`;
-
-  const body = `<main class="stack-sub">
-      <div class="topbar">
-        <a href="/" class="link-rule focus-ring touch-hit link-back">
-          <span aria-hidden="true">←</span>
-          <span>back to home</span>
-        </a>
-        ${renderModeToggle()}
-      </div>
-
-      <header class="subpage-header header-gap-top">
-        <div class="subpage-title-row">
-          <h1 class="subpage-h1">artifacts</h1>
-          <span class="text-muted">${DATA.photos.length} photos</span>
-        </div>
-        <p class="text-body">${esc(description)}</p>
-      </header>
-
-      <div class="section-gap-top">
-        ${renderPhotoGrid(DATA.photos, "gallery")}
-      </div>
-
-      ${renderFooter("section-gap-top")}
-    </main>`;
-
-  return renderDocument({
-    title,
-    description,
-    canonicalPath: "/artifacts",
-    body,
-    scripts: ["/js/lightbox.js"],
   });
 }
 
@@ -620,9 +560,9 @@ function renderWritingPage() {
       <header class="subpage-header header-gap-top">
         <div class="subpage-title-row">
           <h1 class="subpage-h1">writing</h1>
-          <span class="text-muted tabular-nums">${DATA.posts.length} notes</span>
+          <span class="text-muted tabular-nums">${DATA.posts.length} posts</span>
         </div>
-        <p class="text-body">short honest notes on what i build, what breaks, and where i'm headed.</p>
+        <p class="text-body">short honest posts on what i build, what breaks, and where i'm headed.</p>
       </header>
 
       <div class="post-list section-gap-top">
@@ -634,7 +574,7 @@ function renderWritingPage() {
 
   return renderDocument({
     title: `writing | ${DATA.name}`,
-    description: `notes and essays by ${DATA.name}.`,
+    description: `writing by ${DATA.name}.`,
     canonicalPath: "/writing",
     body,
   });
@@ -731,7 +671,7 @@ function renderPlacesPage() {
           <span class="heading-hash" aria-hidden="true">#</span>
           <span>photos<sup class="heading-sup">${DATA.photos.length}</sup></span>
         </h2>
-        ${renderPhotoGrid(DATA.photos, "gallery")}
+        ${renderPhotoGrid(DATA.photos)}
       </section>
 
       ${renderFooter("section-gap-top")}
@@ -870,7 +810,6 @@ function renderSitemapXml() {
     "/places",
     "/collection",
     "/now",
-    "/artifacts",
     ...DATA.featuredProjects.map((project) => `/builds/${project.slug}`),
   ];
 
@@ -901,7 +840,6 @@ export function buildAllOutputs() {
   outputs.set("places.html", renderPlacesPage());
   outputs.set("collection.html", renderCollectionPage());
   outputs.set("now.html", renderNowPage());
-  outputs.set("artifacts.html", renderArtifactsPage());
   outputs.set("404.html", renderNotFoundPage());
   for (const project of DATA.featuredProjects) {
     outputs.set(`builds/${project.slug}.html`, renderBuildPage(project));

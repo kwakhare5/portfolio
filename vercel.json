@@ -5,6 +5,9 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/artifacts", "destination": "/places", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

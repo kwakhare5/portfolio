@@ -79,15 +79,17 @@ describe("static site build & integrity", () => {
     );
   });
 
-  it("includes all routes in sitemap.xml", () => {
+  it("includes all routes in sitemap.xml and omits removed artifacts route", () => {
     const sitemap = fs.readFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), "utf-8");
+    const home = fs.readFileSync(path.join(PUBLIC_DIR, "index.html"), "utf-8");
+    assert.equal(/artifacts/i.test(home), false, "index.html must not contain artifacts");
     assert.ok(sitemap.includes(`<loc>${DATA.url}</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/goals</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/writing</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/places</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/collection</loc>`));
     assert.ok(sitemap.includes(`<loc>${DATA.url}/now</loc>`));
-    assert.ok(sitemap.includes(`<loc>${DATA.url}/artifacts</loc>`));
+    assert.equal(sitemap.includes("/artifacts"), false, "sitemap must not include /artifacts");
     for (const post of DATA.posts) {
       assert.ok(sitemap.includes(`<loc>${DATA.url}/writing/${post.slug}</loc>`));
     }
